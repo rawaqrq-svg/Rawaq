@@ -191,6 +191,8 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
     );
   };
 
+  if (!settings.enabled) return null;
+
   return (
     <section
       className="relative isolate overflow-hidden select-none group/carousel focus:outline-none bg-[#1a1a1a]"
@@ -342,12 +344,6 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
 
         {/* Global Carousel Indicators & Controls */}
         <div className="absolute bottom-6 md:bottom-10 left-0 right-0 z-30 flex items-center justify-center gap-6 px-6 pointer-events-none">
-          {settings.showNavigation && activeSlides.length > 1 && (
-            <button onClick={handlePrev} className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-colors border border-white/30">
-              {isAr ? '→' : '←'}
-            </button>
-          )}
-
           {settings.showIndicators && activeSlides.length > 1 && (
             <div className="flex gap-2.5 items-center pointer-events-auto" role="tablist">
               {slidesToRender.map((_, dotIndex) => (
@@ -365,11 +361,6 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
             </div>
           )}
 
-          {settings.showNavigation && activeSlides.length > 1 && (
-            <button onClick={handleNext} className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-colors border border-white/30">
-              {isAr ? '←' : '→'}
-            </button>
-          )}
         </div>
 
       </div>

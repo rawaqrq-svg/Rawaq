@@ -36,6 +36,7 @@ interface SupplierData {
   obligationFils: number;
   paidFils: number;
   remainingBalanceFils: number;
+  platformProfitFils: number;
 }
 
 export interface ProductData {
@@ -250,7 +251,7 @@ export default function SupplierProfileClient({ supplier, products }: Props) {
             </div>
 
             {/* Financial Status Summary Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
               <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 text-right">
                 <span className="text-[10px] font-bold text-zinc-500 block">إجمالي المبيعات</span>
                 <strong className="text-sm font-black text-zinc-900 font-mono block mt-0.5">
@@ -273,6 +274,12 @@ export default function SupplierProfileClient({ supplier, products }: Props) {
                 <span className="text-[10px] font-bold text-amber-900 block">الرصيد المتبقي</span>
                 <strong className="text-sm font-black text-amber-950 font-mono block mt-0.5">
                   {filsToDisplay(supplier.remainingBalanceFils)} د.أ
+                </strong>
+              </div>
+              <div className="rounded-xl border border-emerald-300 bg-emerald-50/70 p-3 text-right col-span-2 sm:col-span-1">
+                <span className="text-[10px] font-bold text-emerald-800 block">ربح المنصة</span>
+                <strong className="text-sm font-black text-emerald-950 font-mono block mt-0.5">
+                  {filsToDisplay(supplier.platformProfitFils)} د.أ
                 </strong>
               </div>
             </div>

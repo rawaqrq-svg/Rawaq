@@ -21,6 +21,7 @@ export interface SupplierReportSummary {
   eligiblePayoutFils: number;
   totalPaidFils: number;
   remainingBalanceFils: number;
+  totalPlatformProfitFils: number;
 }
 
 export interface SupplierReportRow {
@@ -34,6 +35,7 @@ export interface SupplierReportRow {
   deliveryStatus: string;
   eligibilityStatus: string;
   totalDueFils: number;
+  platformProfitFils: number;
   date: string;
 }
 
@@ -44,6 +46,7 @@ export interface SupplierReportOrderItem {
   unitCostFils: number;
   totalCostFils: number;
   totalDueFils: number;
+  platformProfitFils: number;
 }
 
 export interface SupplierReportGroupedOrder {
@@ -55,6 +58,7 @@ export interface SupplierReportGroupedOrder {
   totalQuantity: number;
   totalCostFils: number;
   totalDueFils: number;
+  platformProfitFils: number;
   items: SupplierReportOrderItem[];
 }
 
@@ -114,6 +118,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
         total: true,
         unitCostSnapshot: true,
         supplierAmountSnapshot: true,
+        platformProductProfitSnapshot: true,
         supplierIdSnapshot: true,
         supplierNameSnapshot: true,
         isRemoved: true,
@@ -160,6 +165,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
   let totalProductCostFils = 0;
   let totalAccountingObligationFils = 0;
   let deliveredDueFils = 0;
+  let totalPlatformProfitFils = 0;
 
   const statusFilter = (filter.itemStatus || '').toUpperCase().trim();
   const rawRows: SupplierReportRow[] = [];
@@ -190,8 +196,18 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
     const profitShare = item.supplierAmountSnapshot || 0;
     const totalDue = isCancelled ? 0 : (totalCost + profitShare);
 
+    const itemPlatformProfit = isCancelled
+      ? 0
+      : (item.platformProductProfitSnapshot !== null && item.platformProductProfitSnapshot !== undefined
+          ? item.platformProductProfitSnapshot
+          : (item.total - totalDue));
+
     totalSalesValueFils += item.total;
     totalQuantitySupplied += item.quantity;
+
+    if (!isCancelled) {
+      totalPlatformProfitFils += itemPlatformProfit;
+    }
 
     if (isDelivered) {
       totalDeliveredQuantity += item.quantity;
@@ -239,6 +255,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
       deliveryStatus: deliveryStatusLabel,
       eligibilityStatus,
       totalDueFils: totalDue,
+      platformProfitFils: itemPlatformProfit,
       date: formattedDate,
     });
 
@@ -253,6 +270,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
         totalQuantity: 0,
         totalCostFils: 0,
         totalDueFils: 0,
+        platformProfitFils: 0,
         items: [],
       });
     }
@@ -261,6 +279,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
     orderGroup.totalQuantity += item.quantity;
     orderGroup.totalCostFils += totalCost;
     orderGroup.totalDueFils += totalDue;
+    orderGroup.platformProfitFils += itemPlatformProfit;
     orderGroup.items.push({
       productName: productTitle,
       specs: sizeVal && sizeVal !== 'افتراضي' && sizeVal !== 'Default' ? sizeVal : undefined,
@@ -268,6 +287,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
       unitCostFils: unitCost,
       totalCostFils: totalCost,
       totalDueFils: totalDue,
+      platformProfitFils: itemPlatformProfit,
     });
   }
 
@@ -295,7 +315,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
   const isDetailed = filter.isDetailed ?? true;
 
   const columns = isDetailed
-    ? ['اسم المنتج', 'رقم الطلب', 'الكمية', 'سعر الشراء (للقطعة)', 'إجمالي التكلفة', 'حالة الطلب والتجهيز', 'حالة الاستحقاق والصرف', 'المستحق النهائي', 'التاريخ']
+    ? ['اسم المنتج', 'رقم الطلب', 'الكمية', 'سعر الشراء (للقطعة)', 'إجمالي التكلفة', 'حالة الطلب والتجهيز', 'حالة الاستحقاق والصرف', 'المستحق النهائي', 'ربح المنصة', 'التاريخ']
     : ['المؤشر المالي للمحل', 'القيمة المعتمدة'];
 
   const rows = isDetailed
@@ -308,6 +328,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
         r.deliveryStatus,
         r.eligibilityStatus,
         filsToDisplay(r.totalDueFils),
+        filsToDisplay(r.platformProfitFils),
         r.date,
       ])
     : [
@@ -333,6 +354,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
         ['المبلغ القابل للصرف حالياً (للطلبات المسلمة)', filsToDisplay(eligiblePayoutFils)],
         ['إجمالي الدفعات المسددة للمحل', filsToDisplay(totalPaidFils)],
         ['صافي الرصيد المتبقي بذمة رَواق للمحل', filsToDisplay(remainingBalanceFils)],
+        ['إجمالي ربح المنصة من مبيعات المحل', filsToDisplay(totalPlatformProfitFils)],
       ];
 
   const reportTitle = isDetailed
@@ -380,6 +402,7 @@ export async function generateSupplierReport(filter: SupplierReportFilter = {}):
       eligiblePayoutFils,
       totalPaidFils,
       remainingBalanceFils,
+      totalPlatformProfitFils,
     },
     columns,
     rows,

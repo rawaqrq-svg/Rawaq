@@ -126,6 +126,7 @@ export default async function SupplierProfilePage({ params }: Props) {
         obligationFils,
         paidFils,
         remainingBalanceFils,
+        platformProfitFils: Math.max(0, totalSalesFils - obligationFils),
       }}
       products={groupedProducts}
     />

@@ -328,7 +328,7 @@ export default async function SuppliersPage() {
                     </p>
                     <p className="font-mono">
                       مبيعات: {filsToDisplay(sourcedSales)} · الالتزام: {filsToDisplay(owed)} · المدفوع:{' '}
-                      {filsToDisplay(paid)} · المتبقي: {filsToDisplay(owed - paid)}
+                      {filsToDisplay(paid)} · المتبقي: {filsToDisplay(owed - paid)} · <span className="text-emerald-800 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">ربح المنصة: {filsToDisplay(Math.max(0, sourcedSales - owed))}</span>
                     </p>
                   </div>
                 </div>

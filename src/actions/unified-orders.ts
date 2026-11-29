@@ -178,10 +178,40 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
           },
         },
       },
+      items: {
+        select: {
+          id: true,
+          total: true,
+          quantity: true,
+          unitCostSnapshot: true,
+          supplierAmountSnapshot: true,
+          platformProductProfitSnapshot: true,
+          isRemoved: true,
+        },
+      },
       _count: {
         select: { items: true },
       },
     },
+  });
+
+  const ordersWithProfit = orders.map((ord) => {
+    const platformProfitFils = ord.items
+      ? ord.items
+          .filter((it) => !it.isRemoved)
+          .reduce((sum, it) => {
+            const profit =
+              it.platformProductProfitSnapshot !== null && it.platformProductProfitSnapshot !== undefined
+                ? it.platformProductProfitSnapshot
+                : it.total - (it.unitCostSnapshot ?? 0) * it.quantity - (it.supplierAmountSnapshot ?? 0);
+            return sum + profit;
+          }, 0)
+      : 0;
+
+    return {
+      ...ord,
+      platformProfitFils,
+    };
   });
 
   return {
@@ -192,7 +222,7 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
       readyDeliveryCount,
       telegramFailedCount,
     },
-    orders,
+    orders: ordersWithProfit,
   };
 }
 
@@ -288,8 +318,47 @@ export async function getOrderFullDetailsAction(orderId: string, customOrigin?: 
     templateContent: orderConfTemplate.content,
   });
 
+  // حساب الأرباح المالية للطلب والمحلات
+  const activeItems = order.items.filter((it) => !it.isRemoved);
+  let totalSupplierCostFils = 0;
+  let totalSupplierProfitShareFils = 0;
+  let totalPlatformProfitFils = 0;
+
+  for (const it of activeItems) {
+    const itemCost = (it.unitCostSnapshot ?? 0) * it.quantity;
+    const itemSupplierProfitShare = it.supplierAmountSnapshot ?? 0;
+    const itemSupplierDue = itemCost + itemSupplierProfitShare;
+
+    const itemProfit =
+      it.platformProductProfitSnapshot !== null && it.platformProductProfitSnapshot !== undefined
+        ? it.platformProductProfitSnapshot
+        : it.total - itemSupplierDue;
+
+    totalSupplierCostFils += itemCost;
+    totalSupplierProfitShareFils += itemSupplierProfitShare;
+    totalPlatformProfitFils += itemProfit;
+  }
+
+  const totalSupplierDueFils = totalSupplierCostFils + totalSupplierProfitShareFils;
+  const productsSubtotalFils = activeItems.reduce((acc, it) => acc + it.total, 0);
+  const profitMarginPercentage = productsSubtotalFils > 0
+    ? Math.round((totalPlatformProfitFils / productsSubtotalFils) * 100)
+    : 0;
+
+  const orderWithFinancialSummary = {
+    ...order,
+    financialSummary: {
+      totalSupplierCostFils,
+      totalSupplierProfitShareFils,
+      totalSupplierDueFils,
+      totalPlatformProfitFils,
+      productsSubtotalFils,
+      profitMarginPercentage,
+    },
+  };
+
   return {
-    order,
+    order: orderWithFinancialSummary,
     invoice,
     customerWhatsApp,
     shippingZone,

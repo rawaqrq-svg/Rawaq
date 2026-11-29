@@ -289,7 +289,7 @@ export function BackupsClient({ initialData }: { initialData: BackupOverviewData
 
         {data.retainedBackups.length === 0 ? (
           <div className="text-center py-8 text-zinc-500 text-sm">
-            لا توجد نسخ مسجلة حالياً. يمكنك الضغط على "نسخ احتياطي الآن" لإنشاء النسخة الأولى.
+            لا توجد نسخ مسجلة حالياً. يمكنك الضغط على «نسخ احتياطي الآن» لإنشاء النسخة الأولى.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

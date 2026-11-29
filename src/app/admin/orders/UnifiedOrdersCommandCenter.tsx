@@ -190,6 +190,41 @@ export default function UnifiedOrdersCommandCenter({
   const [isLoadingDetails, setIsLoadingDetails] = useState(false);
   const [isPending, startTransition] = useTransition();
 
+  // Financial summary for selected order
+  const selectedOrderFinancial = React.useMemo(() => {
+    if (!selectedOrderDetails?.order) return null;
+    if (selectedOrderDetails.order.financialSummary) {
+      return selectedOrderDetails.order.financialSummary;
+    }
+    const activeItems = (selectedOrderDetails.order.items || []).filter((it: any) => !it.isRemoved);
+    let totalCost = 0;
+    let totalProfitShare = 0;
+    let totalProfit = 0;
+    for (const it of activeItems) {
+      const c = (it.unitCostSnapshot ?? 0) * it.quantity;
+      const ps = it.supplierAmountSnapshot ?? 0;
+      const due = c + ps;
+      const p =
+        it.platformProductProfitSnapshot !== null && it.platformProductProfitSnapshot !== undefined
+          ? it.platformProductProfitSnapshot
+          : it.total - due;
+      totalCost += c;
+      totalProfitShare += ps;
+      totalProfit += p;
+    }
+    const dueFils = totalCost + totalProfitShare;
+    const subtotal = activeItems.reduce((acc: number, it: any) => acc + it.total, 0);
+    const margin = subtotal > 0 ? Math.round((totalProfit / subtotal) * 100) : 0;
+    return {
+      totalSupplierCostFils: totalCost,
+      totalSupplierProfitShareFils: totalProfitShare,
+      totalSupplierDueFils: dueFils,
+      totalPlatformProfitFils: totalProfit,
+      productsSubtotalFils: subtotal,
+      profitMarginPercentage: margin,
+    };
+  }, [selectedOrderDetails]);
+
   // Modals & Drawers
   const [isDeliveryDrawerOpen, setIsDeliveryDrawerOpen] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
@@ -1178,9 +1213,16 @@ export default function UnifiedOrdersCommandCenter({
                         </span>
                       ) : null}
                     </div>
-                    <span className="text-xs font-black text-[#3F4832] font-mono" dir="ltr">
-                      {filsToDisplay(ord.totalAmount)}
-                    </span>
+                    <div className="flex flex-col items-end">
+                      <span className="text-xs font-black text-[#3F4832] font-mono" dir="ltr">
+                        {filsToDisplay(ord.totalAmount)}
+                      </span>
+                      {(ord as any).platformProfitFils !== undefined && (
+                        <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded mt-0.5" dir="ltr">
+                          ربح: {filsToDisplay((ord as any).platformProfitFils)}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="text-xs text-stone-700 font-bold flex items-center justify-between">
@@ -1237,7 +1279,7 @@ export default function UnifiedOrdersCommandCenter({
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-xl font-black text-stone-900 font-mono">
                         الطلب #{selectedOrderDetails.order.reference}
                       </h2>
@@ -1258,6 +1300,19 @@ export default function UnifiedOrdersCommandCenter({
                       >
                         {smartAction?.badge}
                       </span>
+                      {selectedOrderFinancial && (
+                        <div className="flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-xl">
+                          <span className="text-[11px] font-bold text-emerald-700">ربح المنصة:</span>
+                          <span className="font-mono font-black text-sm text-emerald-800" dir="ltr">
+                            {filsToDisplay(selectedOrderFinancial.totalPlatformProfitFils)} د.أ
+                          </span>
+                          {selectedOrderFinancial.profitMarginPercentage > 0 && (
+                            <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded font-bold font-mono">
+                              ({selectedOrderFinancial.profitMarginPercentage}%)
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <p className="text-xs text-stone-400 font-mono">
                       تاريخ الإنشاء:{' '}
@@ -1328,7 +1383,7 @@ export default function UnifiedOrdersCommandCenter({
                 </div>
 
                 {/* Customer, City, Totals Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-stone-50 p-4 rounded-2xl text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-stone-50 p-4 rounded-2xl text-xs">
                   <div>
                     <span className="text-[11px] text-stone-400 block font-medium">العميلة</span>
                     <span className="font-bold text-stone-900 block mt-0.5">
@@ -1374,6 +1429,18 @@ export default function UnifiedOrdersCommandCenter({
                       الدفع عند الاستلام (COD)
                     </span>
                   </div>
+
+                  {selectedOrderFinancial && (
+                    <div className="bg-emerald-50/90 border border-emerald-200/90 rounded-xl p-2.5 col-span-2 sm:col-span-1">
+                      <span className="text-[11px] text-emerald-800 block font-bold">ربح المنصة من الطلب</span>
+                      <span className="font-black text-emerald-900 font-mono text-sm block mt-0.5" dir="ltr">
+                        {filsToDisplay(selectedOrderFinancial.totalPlatformProfitFils)} د.أ
+                      </span>
+                      <span className="text-[10px] text-emerald-700 font-bold block">
+                        هامش ربح {selectedOrderFinancial.profitMarginPercentage}%
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* THE SMART ACTION HERO CARD (الزر الرئيسي الذكي أو شريط الاكتمال) */}
@@ -1638,7 +1705,7 @@ export default function UnifiedOrdersCommandCenter({
                 )}
 
                 {/* Items & Financial Table */}
-                <div className="border border-stone-100 rounded-2xl overflow-hidden">
+                <div className="border border-stone-100 rounded-2xl overflow-x-auto">
                   <table className="w-full text-right text-xs">
                     <thead className="bg-stone-50 border-b border-stone-100 text-stone-500 font-bold">
                       <tr>
@@ -1646,6 +1713,8 @@ export default function UnifiedOrdersCommandCenter({
                         <th className="p-3 text-center">الكمية</th>
                         <th className="p-3 text-left">السعر</th>
                         <th className="p-3 text-left">الإجمالي</th>
+                        <th className="p-3 text-left">سعر التكلفة</th>
+                        <th className="p-3 text-left text-emerald-950">ربح المنصة</th>
                         {!isDeliveredOrClosed && (
                           <th className="p-3 text-center">إجراءات النواقص</th>
                         )}
@@ -1714,6 +1783,30 @@ export default function UnifiedOrdersCommandCenter({
                                 <span className="line-through text-stone-400">0.00 د.أ</span>
                               ) : (
                                 filsToDisplay(item.total)
+                              )}
+                            </td>
+                            <td className="p-3 text-left font-mono text-stone-600" dir="ltr">
+                              {item.unitCostSnapshot ? (
+                                <span title={`تكلفة القطعة: ${filsToDisplay(item.unitCostSnapshot)} د.أ`}>
+                                  {filsToDisplay((item.unitCostSnapshot ?? 0) * item.quantity)}
+                                </span>
+                              ) : (
+                                '—'
+                              )}
+                            </td>
+                            <td className="p-3 text-left font-mono font-bold text-emerald-800" dir="ltr">
+                              {isRemoved ? (
+                                <span className="line-through text-stone-400">0.00 د.أ</span>
+                              ) : (
+                                (() => {
+                                  const cost = (item.unitCostSnapshot ?? 0) * item.quantity;
+                                  const ps = item.supplierAmountSnapshot ?? 0;
+                                  const profit =
+                                    item.platformProductProfitSnapshot !== null && item.platformProductProfitSnapshot !== undefined
+                                      ? item.platformProductProfitSnapshot
+                                      : item.total - cost - ps;
+                                  return filsToDisplay(profit);
+                                })()
                               )}
                             </td>
                             {!isDeliveredOrClosed && (
@@ -1825,6 +1918,34 @@ export default function UnifiedOrdersCommandCenter({
                       {filsToDisplay(selectedOrderDetails.order.totalAmount)}
                     </span>
                   </div>
+
+                  {selectedOrderFinancial && (
+                    <div className="mt-3 pt-3 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="p-3 rounded-xl bg-white border border-stone-200 text-right">
+                        <span className="text-[11px] font-bold text-stone-500 block">
+                          تكلفة شراء البضاعة (حقوق المحلات)
+                        </span>
+                        <span className="font-mono font-bold text-sm text-stone-800 block mt-0.5" dir="ltr">
+                          {filsToDisplay(selectedOrderFinancial.totalSupplierDueFils)} د.أ
+                        </span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-right">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold text-emerald-900">
+                            صافي ربح المنصة من الطلب
+                          </span>
+                          {selectedOrderFinancial.profitMarginPercentage > 0 && (
+                            <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-950 font-mono">
+                              {selectedOrderFinancial.profitMarginPercentage}% هامش
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-mono font-black text-base text-emerald-900 block mt-0.5" dir="ltr">
+                          {filsToDisplay(selectedOrderFinancial.totalPlatformProfitFils)} د.أ
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
