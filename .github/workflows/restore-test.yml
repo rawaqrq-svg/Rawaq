@@ -11,6 +11,9 @@ on:
         required: false
         default: 'اختبار دوري لسلامة وجاهزية الاستعادة'
 
+permissions:
+  contents: read
+
 jobs:
   test-restore:
     name: Verify Latest Backup Restore Capability
@@ -46,14 +49,4 @@ jobs:
           NEON_BACKUP_DATABASE_URL: ${{ secrets.NEON_BACKUP_DATABASE_URL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ADMIN_NOTIFICATION_EMAIL: ${{ secrets.ADMIN_NOTIFICATION_EMAIL }}
-        run: |
-          pnpm tsx -e "
-            import { testRestoreAction } from './src/actions/backups';
-            testRestoreAction().then(res => {
-              console.log('Monthly Restore Test Result:', res);
-              if (!res.success) process.exit(1);
-            }).catch(err => {
-              console.error(err);
-              process.exit(1);
-            });
-          "
+        run: pnpm tsx scripts/backup/run-restore-test.ts

@@ -873,6 +873,26 @@ export default function ShopOperationsClient({ initialData }: Props) {
                             <span className="font-bold text-[#3F4832] font-mono" dir="ltr">
                               الإجمالي: {filsToDisplay(fOrder.order.totalAmount)}
                             </span>
+                            {(() => {
+                              const shopItems = (fOrder.order?.items || []).filter(
+                                (it: any) => it.supplierIdSnapshot === fOrder.supplierId && !it.isRemoved
+                              );
+                              const shopProfit = shopItems.reduce((sum: number, it: any) => {
+                                const p =
+                                  it.platformProductProfitSnapshot !== null && it.platformProductProfitSnapshot !== undefined
+                                    ? it.platformProductProfitSnapshot
+                                    : it.total - (it.unitCostSnapshot ?? 0) * it.quantity - (it.supplierAmountSnapshot ?? 0);
+                                return sum + p;
+                              }, 0);
+                              return (
+                                <>
+                                  <span>•</span>
+                                  <span className="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono" dir="ltr">
+                                    ربح المنصة: {filsToDisplay(shopProfit)}
+                                  </span>
+                                </>
+                              );
+                            })()}
                           </div>
                         </div>
 
@@ -1258,6 +1278,22 @@ export default function ShopOperationsClient({ initialData }: Props) {
                     <span>إجمالي الطلب المطلوب تحصيله (COD):</span>
                     <span className="font-mono" dir="ltr">{filsToDisplay(selectedOrderModal.totalAmount)}</span>
                   </div>
+                  {(() => {
+                    const activeItems = (selectedOrderModal.items || []).filter((it: any) => !it.isRemoved);
+                    const totalProfit = activeItems.reduce((sum: number, it: any) => {
+                      const p =
+                        it.platformProductProfitSnapshot !== null && it.platformProductProfitSnapshot !== undefined
+                          ? it.platformProductProfitSnapshot
+                          : it.total - (it.unitCostSnapshot ?? 0) * it.quantity - (it.supplierAmountSnapshot ?? 0);
+                      return sum + p;
+                    }, 0);
+                    return (
+                      <div className="flex justify-between font-bold text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl mt-1">
+                        <span>ربح المنصة من هذا الطلب:</span>
+                        <span className="font-mono font-black" dir="ltr">{filsToDisplay(totalProfit)} د.أ</span>
+                      </div>
+                    );
+                  })()}
                   <div className="flex justify-between text-[11px] text-stone-500 pt-1">
                     <span>حالة الدفع:</span>
                     <span className="font-bold text-stone-800">{selectedOrderModal.paymentStatus}</span>
@@ -1293,32 +1329,46 @@ export default function ShopOperationsClient({ initialData }: Props) {
                       <th className="p-3 text-center">الكمية</th>
                       <th className="p-3 text-left">السعر</th>
                       <th className="p-3 text-left">الإجمالي</th>
+                      <th className="p-3 text-left text-emerald-950">ربح المنصة</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-100">
-                    {selectedOrderModal.items?.map((it: any) => (
-                      <tr key={it.id} className={it.isRemoved ? 'bg-rose-50/50' : ''}>
-                        <td className="p-3">
-                          <span className={`font-bold text-stone-800 ${it.isRemoved ? 'line-through text-stone-400' : ''}`}>
-                            {it.name}
-                          </span>
-                          {it.size && it.size !== 'افتراضي' && (
-                            <div className="text-[10px] text-stone-500">
-                              المقاس: {it.size}
-                            </div>
-                          )}
-                        </td>
-                        <td className="p-3 text-center font-bold font-mono">
-                          {it.quantity}
-                        </td>
-                        <td className="p-3 text-left font-mono" dir="ltr">
-                          {filsToDisplay(it.unitPrice)}
-                        </td>
-                        <td className="p-3 text-left font-bold font-mono text-[#3F4832]" dir="ltr">
-                          {filsToDisplay(it.total)}
-                        </td>
-                      </tr>
-                    ))}
+                    {selectedOrderModal.items?.map((it: any) => {
+                      const itemCost = (it.unitCostSnapshot ?? 0) * it.quantity;
+                      const itemProfitShare = it.supplierAmountSnapshot ?? 0;
+                      const itemProfit = it.isRemoved
+                        ? 0
+                        : it.platformProductProfitSnapshot !== null && it.platformProductProfitSnapshot !== undefined
+                        ? it.platformProductProfitSnapshot
+                        : it.total - itemCost - itemProfitShare;
+
+                      return (
+                        <tr key={it.id} className={it.isRemoved ? 'bg-rose-50/50' : ''}>
+                          <td className="p-3">
+                            <span className={`font-bold text-stone-800 ${it.isRemoved ? 'line-through text-stone-400' : ''}`}>
+                              {it.name}
+                            </span>
+                            {it.size && it.size !== 'افتراضي' && (
+                              <div className="text-[10px] text-stone-500">
+                                المقاس: {it.size}
+                              </div>
+                            )}
+                          </td>
+                          <td className="p-3 text-center font-bold font-mono">
+                            {it.quantity}
+                          </td>
+                          <td className="p-3 text-left font-mono" dir="ltr">
+                            {filsToDisplay(it.unitPrice)}
+                          </td>
+                          <td className="p-3 text-left font-bold font-mono text-[#3F4832]" dir="ltr">
+                            {filsToDisplay(it.total)}
+                          </td>
+                          <td className="p-3 text-left font-bold font-mono text-emerald-800" dir="ltr">
+                            {it.isRemoved ? <span className="line-through text-stone-400">0.00 د.أ</span> : filsToDisplay(itemProfit)}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

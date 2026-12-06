@@ -151,5 +151,9 @@ describe('generateSupplierReport itemStatus filter', () => {
     expect(result.ordersGrouped![0].totalQuantity).toBe(3);
     expect(result.ordersGrouped![0].items[0].productName).toBe('فستان زيتوني');
     expect(result.ordersGrouped![0].items[1].productName).toBe('شال حرير');
+    // ORD-101 has items: 25000-15000 = 10000, and 10000-(4000*2) = 2000 -> Total 12000 fils
+    expect(result.ordersGrouped![0].platformProfitFils).toBe(12000);
+    expect(result.summary.totalPlatformProfitFils).toBe(12000);
+    expect(result.columns).toContain('ربح المنصة');
   });
 });

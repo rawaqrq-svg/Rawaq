@@ -1,5 +1,6 @@
 import { vi, it, expect } from 'vitest';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
 let currentToken: string | undefined;
@@ -44,7 +45,7 @@ it('rbac matrix', async () => {
 
   const dir = path.resolve(__dirname, '../src/actions');
   const rows: any[] = [];
-  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.ts') && !SKIP.has(f))) {
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.ts') && !f.endsWith('.test.ts') && !SKIP.has(f))) {
     const mod: any = await import(path.join(dir, f));
     for (const [name, fn] of Object.entries(mod)) {
       if (typeof fn !== 'function') continue;
@@ -75,7 +76,7 @@ it('rbac matrix', async () => {
     const created = await prisma.warehouse.count({ where: { code } });
     ctl.push({ who, op: 'createWarehouse', res, dbRowsCreated: created });
   }
-  fs.writeFileSync('/tmp/rbac-matrix.json', JSON.stringify({ rows, ctl }, null, 1));
+  fs.writeFileSync(path.join(os.tmpdir(), 'rbac-matrix.json'), JSON.stringify({ rows, ctl }, null, 1));
   console.log('CONTROL', JSON.stringify(ctl));
   console.log('NOT_BLOCKED count', rows.filter(r => r.outcome.startsWith('NOT_BLOCKED')).length, 'of', rows.length);
 }, 600000);

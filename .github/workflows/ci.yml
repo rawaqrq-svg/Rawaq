@@ -7,9 +7,18 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege: CI only needs to read the repository.
+permissions:
+  contents: read
+
+# Cancel superseded runs of the same branch/PR to save minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  typecheck-and-verify:
-    name: Verify Types & Build Integrity
+  verify:
+    name: Types, Lint, Audit & Unit Tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -17,15 +26,16 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 12.15.0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -33,5 +43,80 @@ jobs:
       - name: Generate Prisma Client
         run: pnpm prisma generate
 
-      - name: Run Typecheck
+      - name: Typecheck
         run: pnpm typecheck
+
+      - name: Typecheck (e2e)
+        run: pnpm typecheck:e2e
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Dependency Audit (production, fail on any known vulnerability)
+        run: pnpm audit --prod
+
+      - name: Unit Tests
+        run: pnpm test:unit
+
+  integration:
+    name: Database Migrations & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Newly added gate: reports problems without blocking merges until it has
+    # been observed green on main. Remove this line once it is stable.
+    continue-on-error: true
+    needs: verify
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: makeup_test
+        ports:
+          - 51214:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Isolated, throw-away database that only exists for this job.
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:51214/makeup_test?sslmode=disable
+      DIRECT_URL: postgres://postgres:postgres@127.0.0.1:51214/makeup_test?sslmode=disable
+      TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:51214/makeup_test?sslmode=disable
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm prisma generate
+
+      - name: Full Test Suite (migrates the throw-away DB first)
+        run: pnpm test
+
+      - name: Production Build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://dummy.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: test-only
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: test-only
+          PUBLIC_APP_URL: http://127.0.0.1:3000
+          NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+        run: pnpm build

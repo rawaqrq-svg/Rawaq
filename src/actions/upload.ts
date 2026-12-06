@@ -1,23 +1,9 @@
 'use server';
 
-import { requireAuth, getEmployeePermissions } from '@/lib/dal';
+import { isValidBucketName, requireUploadPermission, sanitizeUploadFolder } from '@/lib/upload-permission';
 import { createClient } from '@supabase/supabase-js';
 import { uploadAndOptimizeFile } from '@/lib/storage/image-service';
 import path from 'path';
-
-async function requireUploadPermission() {
-  const session = await requireAuth();
-  const roleName = session.employee.role.name.trim().toUpperCase().replace(/[_-]+/g, ' ');
-  if (roleName === 'ADMIN' || roleName === 'SUPER ADMIN' || roleName === 'أدمن رئيسي' || roleName === 'ادمن رئيسي') {
-    return session;
-  }
-  const granted = await getEmployeePermissions(session.employeeId);
-  const allowed = ['manage:settings', 'manage:products', 'manage:categories', 'manage:brands', 'manage:cms'];
-  if (allowed.some(p => granted.includes(p))) {
-    return session;
-  }
-  throw new Error(`Unauthorized Access: ${roleName} does not have upload permission`);
-}
 
 // Setup Supabase admin client for direct signed URL generation if needed
 const getSupabaseAdmin = () => {
@@ -107,8 +93,11 @@ export async function uploadMedia(formData: FormData): Promise<{
       return { success: false, error: 'صيغة الملف غير مدعومة' };
     }
 
-    const bucket = (formData.get('bucket') as string) || 'uploads';
-    const folder = String(formData.get('folder') || '').trim() || undefined;
+    const bucket = String(formData.get('bucket') || 'uploads');
+    if (!isValidBucketName(bucket)) {
+      return { success: false, error: 'اسم حاوية التخزين غير صالح' };
+    }
+    const folder = sanitizeUploadFolder(String(formData.get('folder') || ''));
 
     // Upload with automated Sharp WebP conversion
     const result = await uploadAndOptimizeFile({

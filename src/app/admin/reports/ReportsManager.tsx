@@ -343,10 +343,11 @@ export function ReportsManager({
         return [
           { label: 'المحل التجاري الشريك', value: summary?.supplierName || 'كافة المحلات' },
           { label: 'القطع الموردة المباعة', value: summary?.totalQuantitySupplied?.toString() || '0' },
-          { label: 'المستحق المحاسبي العام للمحل', value: filsToDisplay(summary?.totalAccountingObligationFils || 0) },
-          { label: 'المبلغ القابل للصرف حالياً', value: filsToDisplay(summary?.eligiblePayoutFils || 0) },
-          { label: 'إجمالي المسدد للمحل سابقاً', value: filsToDisplay(summary?.totalPaidFils || 0) },
-          { label: 'صافي الرصيد المتبقي بذمة رَواق', value: filsToDisplay(summary?.remainingBalanceFils || 0) },
+          { label: 'المستحق المحاسبي العام للمحل', value: `${filsToDisplay(summary?.totalAccountingObligationFils || 0)} د.أ` },
+          { label: 'المبلغ القابل للصرف حالياً', value: `${filsToDisplay(summary?.eligiblePayoutFils || 0)} د.أ` },
+          { label: 'إجمالي المسدد للمحل سابقاً', value: `${filsToDisplay(summary?.totalPaidFils || 0)} د.أ` },
+          { label: 'صافي الرصيد المتبقي بذمة رَواق', value: `${filsToDisplay(summary?.remainingBalanceFils || 0)} د.أ` },
+          { label: 'إجمالي ربح المنصة من مبيعات المحل', value: `${filsToDisplay(summary?.totalPlatformProfitFils || 0)} د.أ`, hint: 'صافي أرباح المنصة من طلبات المحل' },
         ];
       case 'EXPENSES':
         return [

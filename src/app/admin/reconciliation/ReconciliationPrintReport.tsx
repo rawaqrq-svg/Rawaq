@@ -33,6 +33,7 @@ export type ReconciliationPrintReportProps = {
     totalQuantity: number;
     totalCostFils: number;
     totalDueFils: number;
+    platformProfitFils?: number;
     items: Array<{
       productName: string;
       specs?: string;
@@ -40,6 +41,7 @@ export type ReconciliationPrintReportProps = {
       unitCostFils: number;
       totalCostFils: number;
       totalDueFils: number;
+      platformProfitFils?: number;
     }>;
   }>;
   department?: string;
@@ -271,14 +273,20 @@ export function ReconciliationPrintReport({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-3 text-xs">
                     <span className="text-zinc-600 text-[11px]">
                       إجمالي القطع: <strong className="font-mono text-zinc-900">{grp.totalQuantity}</strong>
                     </span>
                     <span className="text-zinc-700 text-[11px]">
-                      صافي المستحق للطلب:{' '}
-                      <strong className="font-mono font-black text-emerald-950 text-xs" dir="ltr">
+                      مستحق المحل:{' '}
+                      <strong className="font-mono font-bold text-zinc-900 text-xs" dir="ltr">
                         {filsToDisplay(grp.totalDueFils)} د.أ
+                      </strong>
+                    </span>
+                    <span className="text-emerald-900 text-[11px] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      ربح المنصة من الطلب:{' '}
+                      <strong className="font-mono font-black text-emerald-800 text-xs" dir="ltr">
+                        {filsToDisplay(grp.platformProfitFils ?? 0)} د.أ
                       </strong>
                     </span>
                   </div>
@@ -294,7 +302,8 @@ export function ReconciliationPrintReport({
                         <th className="py-2 px-3 font-bold text-[11px] text-center w-16">الكمية</th>
                         <th className="py-2 px-3 font-bold text-[11px]">سعر الشراء (للقطعة)</th>
                         <th className="py-2 px-3 font-bold text-[11px]">إجمالي التكلفة</th>
-                        <th className="py-2 px-3 font-bold text-[11px]">المستحق النهائي</th>
+                        <th className="py-2 px-3 font-bold text-[11px]">المستحق للمحل</th>
+                        <th className="py-2 px-3 font-bold text-[11px] text-emerald-950">ربح المنصة</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-100 bg-white">
@@ -313,8 +322,11 @@ export function ReconciliationPrintReport({
                           <td className="py-2 px-3 text-[11px] font-mono text-zinc-700" dir="ltr">
                             {filsToDisplay(prod.totalCostFils)} د.أ
                           </td>
-                          <td className="py-2 px-3 text-[11px] font-mono font-bold text-emerald-950" dir="ltr">
+                          <td className="py-2 px-3 text-[11px] font-mono font-bold text-zinc-900" dir="ltr">
                             {filsToDisplay(prod.totalDueFils)} د.أ
+                          </td>
+                          <td className="py-2 px-3 text-[11px] font-mono font-bold text-emerald-800" dir="ltr">
+                            {filsToDisplay(prod.platformProfitFils ?? 0)} د.أ
                           </td>
                         </tr>
                       ))}
