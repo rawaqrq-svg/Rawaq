@@ -11,6 +11,9 @@ on:
         required: false
         default: 'تشغيل يدوي من لوحة الإدارة أو GitHub'
 
+permissions:
+  contents: read
+
 # Prevent concurrent backup runs to protect database and retention state
 concurrency:
   group: rawaq-backup-job

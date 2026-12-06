@@ -127,10 +127,10 @@ describe('Profits & Payroll Acceptance Tests (اختبارات القبول لم
     expect(resolveProfitTab('salaries')).toBe('PAYROLL');
     expect(resolveProfitTab('رواتب')).toBe('PAYROLL');
 
-    // 3. إغلاق الفترة والاعتماد الثنائي
-    expect(resolveProfitTab('close')).toBe('CLOSE');
-    expect(resolveProfitTab('approval')).toBe('CLOSE');
-    expect(resolveProfitTab('إغلاق')).toBe('CLOSE');
+    // 3. تبويب إغلاق الفترة أُلغي (commit 1c65644)، فتعود الروابط القديمة إلى النظرة العامة
+    expect(resolveProfitTab('close')).toBe('OVERVIEW');
+    expect(resolveProfitTab('approval')).toBe('OVERVIEW');
+    expect(resolveProfitTab('إغلاق')).toBe('OVERVIEW');
 
     // 4. توزيع أرباح الشركاء (50% / 50%)
     expect(resolveProfitTab('partners')).toBe('PARTNERS');

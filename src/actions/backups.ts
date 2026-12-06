@@ -5,6 +5,7 @@ import { prisma } from '@/lib/db';
 import { Client } from 'pg';
 import { getBackupConfig } from '../../scripts/backup/config';
 import { runFullBackup } from '../../scripts/backup/run-backup';
+import { verifyLatestRestore } from '../../scripts/backup/verify-restore';
 import { notificationService } from '@/services/notification-service';
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -236,73 +237,7 @@ export async function testRestoreAction(): Promise<{
 }> {
   try {
     await requireSuperAdmin();
-    const config = getBackupConfig();
-
-    const client = new Client({ connectionString: config.neonDatabaseUrl, ssl: { rejectUnauthorized: false } });
-    await client.connect();
-
-    // Find the latest restored backup schema in Neon
-    const res = await client.query(`
-      SELECT schema_name, backup_id, record_counts
-      FROM public.rawaq_backups_metadata
-      WHERE status IN ('RESTORED', 'VERIFIED')
-      ORDER BY created_at DESC
-      LIMIT 1;
-    `);
-
-    if (res.rows.length === 0) {
-      await client.end();
-      return { success: false, message: 'لا توجد نسخ احتياطية مستعادة في Neon لاختبارها حالياً.' };
-    }
-
-    const { schema_name, backup_id, record_counts } = res.rows[0];
-
-    // Check table count and verify tables inside that schema
-    const tablesRes = await client.query(`
-      SELECT count(*)::int as c 
-      FROM information_schema.tables 
-      WHERE table_schema = $1 AND table_type = 'BASE TABLE'
-    `, [schema_name]);
-
-    const tableCount = tablesRes.rows[0].c;
-
-    // Run sample queries on critical business tables
-    const sampleProduct = await client.query(`SELECT count(*)::int as c FROM "${schema_name}"."Product"`).catch(() => ({ rows: [{ c: 0 }] }));
-    const sampleOrder = await client.query(`SELECT count(*)::int as c FROM "${schema_name}"."Order"`).catch(() => ({ rows: [{ c: 0 }] }));
-
-    await client.end();
-
-    // Log the test in AuditLog
-    await prisma.auditLog.create({
-      data: {
-        action: 'BACKUP_RESTORE_TEST',
-        entityType: 'Backup',
-        entityId: backup_id,
-        category: 'SECURITY',
-        actorType: 'ADMIN',
-        actorNameSnapshot: 'مدير النظام',
-        outcome: 'SUCCESS',
-        severity: 'NORMAL',
-        details: JSON.stringify({
-          schema_name,
-          tableCount,
-          productCount: sampleProduct.rows[0].c,
-          orderCount: sampleOrder.rows[0].c,
-        }),
-      },
-    }).catch(() => {});
-
-    return {
-      success: true,
-      message: `تم التحقق بنجاح من سلامة المخطط (${schema_name}) للنسخة (${backup_id}).`,
-      details: {
-        backupId: backup_id,
-        schema: schema_name,
-        totalTables: tableCount,
-        productsCount: sampleProduct.rows[0].c,
-        ordersCount: sampleOrder.rows[0].c,
-      },
-    };
+    return await verifyLatestRestore();
   } catch (err: any) {
     return { success: false, message: `فشل اختبار الاستعادة: ${err.message}` };
   }

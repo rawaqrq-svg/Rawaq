@@ -51,6 +51,7 @@ beforeEach(() => {
   mocks.tx.supplier.findUnique.mockResolvedValue({ id: supplierId, isActive: true, profitMargin: 10 });
   mocks.tx.supplierOffer.findUnique.mockResolvedValue({ id: 'offer', stock: 5, updatedAt });
   mocks.tx.supplierOffer.upsert.mockResolvedValue({ id: 'offer' });
+  mocks.tx.productVariant.update.mockResolvedValue({ id: 'variant' });
 });
 
 describe('editing the store supplying a product', () => {
