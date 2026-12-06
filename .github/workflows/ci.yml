@@ -62,9 +62,6 @@ jobs:
     name: Database Migrations & Production Build
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # Newly added gate: reports problems without blocking merges until it has
-    # been observed green on main. Remove this line once it is stable.
-    continue-on-error: true
     needs: verify
 
     services:
