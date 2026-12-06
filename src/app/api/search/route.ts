@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { enforcePublicRateLimit } from '@/lib/public-rate-limit';
 
 export async function GET(req: NextRequest) {
+  const limited = enforcePublicRateLimit(req, 'search', { limit: 60, windowMs: 60_000 });
+  if (limited) return limited;
+
   const { searchParams } = new URL(req.url);
   const q = (searchParams.get('q') || '').trim();
   const locale = searchParams.get('locale') || 'ar';

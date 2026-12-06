@@ -1,9 +1,14 @@
 import { prisma } from '@/lib/db';
+import { enforcePublicRateLimit } from '@/lib/public-rate-limit';
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ reference: string }> },
 ) {
+  // Order references are short; throttle lookups to make enumeration impractical.
+  const limited = enforcePublicRateLimit(request, 'order-status', { limit: 30, windowMs: 60_000 });
+  if (limited) return limited;
+
   const { reference } = await params;
   const order = await prisma.order.findUnique({
     where: { reference: decodeURIComponent(reference) },

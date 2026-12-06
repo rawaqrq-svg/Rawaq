@@ -11,9 +11,27 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self), payment=()' },
   // إجبار HTTPS (HSTS) - 1 سنة
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
-  // XSS Protection
-  { key: 'X-XSS-Protection', value: '1; mode=block' },
 ];
+
+
+// Content-Security-Policy. Shipped in REPORT-ONLY mode first: violations show up in the
+// browser console without blocking anything. Once the console is clean on the real
+// site, switch the header key below to 'Content-Security-Policy' to enforce it.
+// ('unsafe-inline' is required until nonce-based CSP is adopted for Next.js inline scripts.)
+export const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.com https://placehold.co https://api.qrserver.com",
+  "media-src 'self' blob: https://*.supabase.co https://*.supabase.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "frame-src https://maps.google.com https://www.google.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
 
 const nextConfig: NextConfig = {
   // السماح بالتطوير من الجهاز الآخر على الشبكة المحلية
@@ -62,13 +80,17 @@ const nextConfig: NextConfig = {
       {
         // تطبيق Security Headers على كل الصفحات العامة
         source: '/((?!admin|pos|api).*)',
-        headers: securityHeaders,
+        headers: [
+          ...securityHeaders,
+          { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
+        ],
       },
       {
         // تطبيق Security Headers على الصفحات الإدارية أيضاً
         source: '/(admin|pos)(.*)',
         headers: [
           ...securityHeaders,
+          { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
           // منع فهرسة الصفحات الإدارية
           { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
         ],
