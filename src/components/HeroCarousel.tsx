@@ -285,6 +285,11 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                           {ctaLabel}
                         </Link>
                       )}
+                      {hasText && (
+                        <Link href={`/${locale}/about`} className="ms-3 mt-5 hidden rounded-full border border-[#3F4832]/50 px-8 py-3.5 text-base font-bold text-[#3F4832] transition-colors hover:bg-[#3F4832]/5 md:inline-block">
+                          {isAr ? 'حكاية رَواق' : 'Our Story'}
+                        </Link>
+                      )}
                     </div>
                   )}
                 </>
