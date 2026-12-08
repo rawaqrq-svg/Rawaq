@@ -11,6 +11,8 @@ import { getBackupConfig } from '../../scripts/backup/config';
 
 import { checkoutSchema, cartItemsSchema } from '@/lib/schemas';
 import { getOrCreateOrderInvoice } from '@/lib/invoices/invoice-service';
+import { isMaintenanceEnabled, isStoreClosedFor, MAINTENANCE_MESSAGE_AR } from '@/lib/maintenance';
+import { cookies } from 'next/headers';
 
 // Used only when the CMS setting has not been configured yet. The persisted
 // setting remains the primary source so the number can still be managed from
@@ -77,6 +79,12 @@ async function buildOrderWhatsAppResponse(order: any, itemsOverride?: any[], isD
 }
 
 export async function processCheckout(prevState: any, formData: FormData) {
+  // cookies() is only needed while the store is closed, to let signed-in staff test it.
+  if (await isMaintenanceEnabled({ fresh: true })
+    && await isStoreClosedFor((await cookies()).get('makeup_session')?.value)) {
+    return { error: MAINTENANCE_MESSAGE_AR };
+  }
+
   const parsed = checkoutSchema.safeParse(Object.fromEntries(formData));
   
   if (!parsed.success) {

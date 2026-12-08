@@ -5,7 +5,7 @@ import { AdminSidebar } from '@/components/AdminSidebar';
 
 import { getInventorySettings } from '@/actions/settings-crud';
 import { AdminProductsClient } from './AdminProductsClient';
-import { filsToDisplay } from '@/lib/money';
+import { getVariantPricing } from '@/lib/product-pricing';
 
 
 export default async function AdminProductsPage() {
@@ -18,11 +18,21 @@ export default async function AdminProductsPage() {
   try {
     const [inventorySettings, productRows, categoryRows] = await Promise.all([
       getInventorySettings(),
-      prisma.product.findMany({ orderBy: { createdAt: 'desc' }, include: { category: true, variants: true, images: { orderBy: { order: 'asc' } } } }),
+      prisma.product.findMany({ orderBy: { createdAt: 'desc' }, include: {
+        category: true,
+        images: { orderBy: { order: 'asc' } },
+        variants: { include: { supplierOffers: { orderBy: [{ unitCost: 'asc' }, { createdAt: 'asc' }], include: { supplier: { select: { isActive: true } } } } } },
+      } }),
       prisma.category.findMany(),
     ]);
     lowStockThreshold = inventorySettings.lowStockThreshold;
-    products = productRows;
+    products = productRows.map((product) => ({
+      ...product,
+      variants: product.variants.map(({ supplierOffers, ...variant }) => ({
+        ...variant,
+        pricing: getVariantPricing({ ...variant, supplierOffers }),
+      })),
+    }));
     categories = categoryRows;
   } catch (error) {
     console.error('Unable to load product administration:', error);

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { updateSession } from './utils/supabase/middleware';
+import { getStoreWhatsAppNumber, isStorefrontPath, isStoreClosedFor, renderMaintenancePage } from './lib/maintenance';
 
 const SESSION_COOKIE_NAME = 'makeup_session';
 
@@ -86,6 +87,23 @@ export default async function proxy(request: NextRequest) {
     const localeMatch = pathname.match(/^\/(ar|en)(\/|$)/);
     if (!localeMatch) {
       return redirectWithCookies(new URL(`/ar${pathname}`, request.url));
+    }
+  }
+
+  if (isStorefrontPath(pathname)) {
+    const isPreview = request.nextUrl.searchParams.has('maintenance_preview');
+    // Server actions pass through so an open checkout gets a readable error from the action itself.
+    const isServerAction = request.method === 'POST' && request.headers.has('next-action');
+    if (isPreview || (!isServerAction && await isStoreClosedFor(sessionToken))) {
+      const locale = pathname.startsWith('/en') ? 'en' : 'ar';
+      return new NextResponse(renderMaintenancePage(locale, await getStoreWhatsAppNumber()), {
+        status: isPreview ? 200 : 503,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          ...(!isPreview && { 'Retry-After': '3600' }),
+        },
+      });
     }
   }
 

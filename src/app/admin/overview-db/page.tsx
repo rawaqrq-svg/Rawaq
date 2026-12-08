@@ -3,6 +3,9 @@ import { prisma } from '@/lib/db';
 import { AdminSidebar } from '@/components/AdminSidebar';
 import { connection } from 'next/server';
 import Link from 'next/link';
+import { isMainAdminRole } from '@/lib/admin-permissions';
+import { isMaintenanceEnabled } from '@/lib/maintenance';
+import { MaintenanceToggle } from './MaintenanceToggle';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +27,7 @@ function quota(name: string, used: number) {
 export default async function OverviewDbPage() {
   const session = await requirePermission('section:settings');
   await connection();
+  const maintenanceEnabled = await isMaintenanceEnabled({ fresh: true });
   const [databaseSize, storageSize, products, variants, categories, orders, customers, images, tables] = await Promise.all([
     prisma.$queryRaw<Array<{ size: bigint }>>`SELECT pg_database_size(current_database())::bigint AS size`,
     prisma.$queryRaw<Array<{ size: bigint }>>`SELECT COALESCE(SUM((metadata->>'size')::bigint), 0)::bigint AS size FROM storage.objects WHERE metadata->>'size' ~ '^[0-9]+$'`.catch(() => null),
@@ -47,6 +51,7 @@ export default async function OverviewDbPage() {
     <AdminSidebar employeeName={session.employee.name} roleName={session.employee.role.name} />
     <main className="min-w-0 w-full flex-1 space-y-6 p-4 md:p-8">
       <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-3xl font-bold">overview db</h1><p className="mt-1 text-sm text-zinc-600">قراءة مباشرة من قاعدة البيانات عند كل فتح أو تحديث للصفحة.</p></div><Link href="/admin/overview-db" className="rounded border bg-white px-4 py-2 text-sm">تحديث البيانات</Link></header>
+      <MaintenanceToggle enabled={maintenanceEnabled} canManage={isMainAdminRole(session.employee.role.name)} />
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <article className="rounded-lg border bg-white p-5"><h2 className="text-sm text-zinc-500">حجم قاعدة البيانات المستخدم</h2><p className="mt-2 text-2xl font-bold">{dbQuota.used}</p><p className="mt-2 text-sm">المتبقي من الخطة: {dbQuota.remaining}</p>{dbQuota.percent !== null && <progress className="mt-3 w-full" value={dbQuota.percent} max="100" />}</article>
         <article className="rounded-lg border bg-white p-5"><h2 className="text-sm text-zinc-500">حجم ملفات Supabase Storage</h2><p className="mt-2 text-2xl font-bold">{storageQuota?.used || 'غير متاح'}</p><p className="mt-2 text-sm">المتبقي من الخطة: {storageQuota?.remaining || 'غير متاح'}</p>{storageQuota?.percent !== null && storageQuota?.percent !== undefined && <progress className="mt-3 w-full" value={storageQuota.percent} max="100" />}</article>

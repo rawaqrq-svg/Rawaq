@@ -3,6 +3,33 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { filsToDisplay } from '@/lib/money';
+import type { VariantPricing } from '@/lib/product-pricing';
+
+const money = (fils: number | null) =>
+  fils === null ? <span className="text-zinc-400" title="لا يوجد مورد محدد لهذا الخيار">—</span> : filsToDisplay(fils, 'ar');
+
+function Profit({ pricing }: { pricing: VariantPricing }) {
+  const { platformProfitFils, supplierShareFils } = pricing;
+  if (platformProfitFils === null) return money(null);
+  return (
+    <span
+      className={platformProfitFils > 0 ? 'text-emerald-700' : 'text-red-700'}
+      title={supplierShareFils ? `بعد خصم حصة المورد من الربح: ${filsToDisplay(supplierShareFils, 'ar')}` : undefined}
+    >
+      <bdi dir="ltr">{platformProfitFils < 0 ? '−' : ''}</bdi>{filsToDisplay(Math.abs(platformProfitFils), 'ar')}
+    </span>
+  );
+}
+
+/** One line per variant, same height in every column so the rows stay aligned. */
+function VariantColumn({ variants, render }: { variants: any[]; render: (variant: any) => React.ReactNode }) {
+  return (
+    <td className="px-3 py-3 text-sm font-bold whitespace-nowrap">
+      {variants.map(variant => <div key={variant.id} className="h-7 leading-7">{render(variant)}</div>)}
+      {variants.length === 0 && <span className="text-xs text-zinc-400">—</span>}
+    </td>
+  );
+}
 
 export function AdminProductsClient({
   products,
@@ -71,6 +98,10 @@ export function AdminProductsClient({
         </div>
       </div>
 
+      <p className="-mt-3 text-xs text-zinc-500">
+        ربح المنصة للقطعة = سعر البيع − سعر التكلفة − حصة المورد من الربح، قبل خصومات العروض والتوصيل. تظهر «—» عندما لا يكون للخيار مورد محدد.
+      </p>
+
       <div className="space-y-3 md:hidden">
         {filteredProducts.map(product => (
           <article key={product.id} className="rounded-xl border border-[var(--color-ivory-200)] bg-white p-4 shadow-sm">
@@ -107,11 +138,16 @@ export function AdminProductsClient({
               )}
               {product.images?.length > 5 && <span className="shrink-0 text-xs text-zinc-500">+{product.images.length - 5}</span>}
             </div>
-            <div className="mt-3 flex flex-wrap gap-1">
+            <div className="mt-3 space-y-2">
               {product.variants.map((variant: any) => (
-                <span key={variant.id} className="rounded bg-[var(--color-ivory-200)] px-2 py-1 text-[10px] font-bold text-[#2d3623]">
-                  {variant.name || variant.size}: {filsToDisplay(variant.price, 'ar')}
-                </span>
+                <div key={variant.id} className="rounded-lg bg-zinc-50 p-2">
+                  <p className="text-xs font-bold text-[#2d3623]">{variant.name || variant.size}</p>
+                  <dl className="mt-1 grid grid-cols-3 gap-1 text-center text-[11px] font-bold">
+                    <div><dt className="font-normal text-zinc-500">التكلفة</dt><dd>{money(variant.pricing.costFils)}</dd></div>
+                    <div><dt className="font-normal text-zinc-500">البيع</dt><dd>{money(variant.price)}</dd></div>
+                    <div><dt className="font-normal text-zinc-500">ربح المنصة</dt><dd><Profit pricing={variant.pricing} /></dd></div>
+                  </dl>
+                </div>
               ))}
             </div>
             <Link href={`/admin/products/${product.id}`} className="mt-3 block rounded-lg bg-[#3F4832] px-4 py-2 text-center text-sm font-bold text-white">
@@ -124,10 +160,10 @@ export function AdminProductsClient({
 
       <div className="hidden overflow-x-auto rounded-lg border border-[var(--color-ivory-200)] bg-white shadow-sm md:block">
         <div className="overflow-x-auto w-full max-w-[90vw] md:max-w-full pb-4">
-          <table className="w-full text-right border-collapse min-w-[800px]">
+          <table className="w-full text-right border-collapse min-w-[920px]">
             <thead className="bg-zinc-50 border-b border-zinc-200">
               <tr className="text-sm font-bold text-zinc-700">
-                <th className="px-4 py-4 w-12 text-center">
+                <th className="px-3 py-4 w-12 text-center">
                   <input
                     type="checkbox"
                     checked={filteredProducts.length > 0 && selectedIds.length === filteredProducts.length}
@@ -135,12 +171,15 @@ export function AdminProductsClient({
                     className="w-4 h-4 text-[#3F4832] rounded border-zinc-300 focus:ring-[#3F4832]"
                   />
                 </th>
-                <th className="px-4 py-4 w-14">صورة</th>
-                <th className="px-4 py-4">اسم المنتج</th>
-                <th className="px-4 py-4">التصنيف</th>
-                <th className="px-4 py-4">الخيارات والأسعار</th>
-                <th className="px-4 py-4">الحالة</th>
-                <th className="px-4 py-4 text-center">إجراءات</th>
+                <th className="px-3 py-4 w-14">صورة</th>
+                <th className="px-3 py-4">اسم المنتج</th>
+                <th className="px-3 py-4">التصنيف</th>
+                <th className="px-3 py-4 whitespace-nowrap">الخيار</th>
+                <th className="px-3 py-4 whitespace-nowrap">سعر التكلفة</th>
+                <th className="px-3 py-4 whitespace-nowrap">سعر البيع</th>
+                <th className="px-3 py-4 whitespace-nowrap">ربح المنصة</th>
+                <th className="px-3 py-4 whitespace-nowrap">الحالة</th>
+                <th className="px-3 py-4 text-center">إجراءات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100">
@@ -155,7 +194,7 @@ export function AdminProductsClient({
                       isSelected ? 'bg-blue-50/30' : ''
                     }`}
                   >
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-3 py-3 text-center">
                       <input
                         type="checkbox"
                         checked={isSelected}
@@ -163,7 +202,7 @@ export function AdminProductsClient({
                         className="w-4 h-4 text-[#3F4832] rounded border-zinc-300 focus:ring-[#3F4832]"
                       />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <div className="w-12 h-12 rounded-lg border bg-zinc-50 overflow-hidden flex items-center justify-center">
                         {mainImage ? (
                           <img
@@ -180,27 +219,19 @@ export function AdminProductsClient({
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <div className="font-bold text-zinc-900">{product.nameAr}</div>
                       <div className="text-xs text-zinc-400 font-normal">{product.nameEn}</div>
                     </td>
-                    <td className="px-4 py-3 text-sm font-medium">{product.category?.name}</td>
-                    <td className="px-4 py-3 text-sm">
-                      <div className="flex flex-wrap gap-1">
-                        {product.variants.map((v: any) => (
-                          <span
-                            key={v.id}
-                            className="bg-[var(--color-ivory-200)] px-2 py-0.5 rounded text-xs font-bold text-[#2d3623]"
-                          >
-                            {v.size || v.name}: {filsToDisplay(v.price, 'ar')}
-                          </span>
-                        ))}
-                        {product.variants.length === 0 && (
-                          <span className="text-xs text-zinc-400">لا توجد خيارات</span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 text-sm font-medium">{product.category?.name}</td>
+                    <VariantColumn
+                      variants={product.variants}
+                      render={v => <span className="rounded bg-[var(--color-ivory-200)] px-2 py-0.5 text-xs text-[#2d3623]">{v.size || v.name}</span>}
+                    />
+                    <VariantColumn variants={product.variants} render={v => money(v.pricing.costFils)} />
+                    <VariantColumn variants={product.variants} render={v => money(v.price)} />
+                    <VariantColumn variants={product.variants} render={v => <Profit pricing={v.pricing} />} />
+                    <td className="px-3 py-3">
                       <span
                         className={`inline-flex px-2 py-0.5 rounded text-xs font-bold ${
                           product.isVisible ? 'bg-green-100 text-green-800' : 'bg-zinc-100 text-zinc-600'
@@ -209,7 +240,7 @@ export function AdminProductsClient({
                         {product.isVisible ? 'نشط' : 'مخفي'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-center text-sm font-bold">
+                    <td className="px-3 py-3 text-center text-sm font-bold">
                       <Link
                         href={`/admin/products/${product.id}`}
                         className="text-[#3F4832] hover:underline"
@@ -223,7 +254,7 @@ export function AdminProductsClient({
 
               {filteredProducts.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-6 py-16 text-center">
+                  <td colSpan={10} className="px-6 py-16 text-center">
                     <p className="text-zinc-500 mb-4">لا توجد منتجات تطابق البحث.</p>
                   </td>
                 </tr>

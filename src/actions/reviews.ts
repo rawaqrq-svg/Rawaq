@@ -5,6 +5,8 @@ import { prisma } from '@/lib/db';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
+import { cookies } from 'next/headers';
+import { isMaintenanceEnabled, isStoreClosedFor, MAINTENANCE_MESSAGE_AR } from '@/lib/maintenance';
 
 export async function approveReview(reviewId: string) {
   await requirePermission('manage:products');
@@ -53,6 +55,11 @@ const reviewSchema = z.object({
 });
 
 export async function submitReview(rawProductId: string, rawRating: number, rawComment: string, rawPhone: string, rawFirstName: string) {
+  if (await isMaintenanceEnabled({ fresh: true })
+    && await isStoreClosedFor((await cookies()).get('makeup_session')?.value)) {
+    throw new Error(MAINTENANCE_MESSAGE_AR);
+  }
+
   const parsed = reviewSchema.safeParse({
     productId: rawProductId,
     rating: rawRating,
