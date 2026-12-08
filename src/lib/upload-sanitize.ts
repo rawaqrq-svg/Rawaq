@@ -10,6 +10,17 @@ export function isValidBucketName(name: string): boolean {
   return BUCKET_NAME_PATTERN.test(name);
 }
 
+/**
+ * Readable part of a storage file name. Supabase Storage rejects non-ASCII keys
+ * ("Invalid key"), so Arabic and other characters are dropped; may return ''.
+ */
+export function toStorageBaseName(name: string): string {
+  return name
+    .replace(/[^A-Za-z0-9_-]+/g, '_')
+    .slice(0, 40)
+    .replace(/^[_-]+|[_-]+$/g, '');
+}
+
 /** Strip path traversal and unsafe characters from an upload folder. */
 export function sanitizeUploadFolder(folder: string | null | undefined): string | undefined {
   if (!folder) return undefined;
@@ -17,7 +28,8 @@ export function sanitizeUploadFolder(folder: string | null | undefined): string 
     .split(/[\\/]+/)
     .map((part) => part.trim())
     .filter((part) => part && part !== '.' && part !== '..')
-    .map((part) => part.replace(/[^\p{L}\p{N}_.-]/gu, '_'))
+    .map((part) => part.replace(/[^A-Za-z0-9_.-]/g, '_'))
+    .filter((part) => /[A-Za-z0-9]/.test(part))
     .join('/');
   return cleaned || undefined;
 }

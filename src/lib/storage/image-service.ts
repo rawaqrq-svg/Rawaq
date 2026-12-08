@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import path from 'path';
 import { setDefaultResultOrder } from 'node:dns';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { toStorageBaseName } from '../upload-sanitize';
 
 // Vercel can prefer an unreachable IPv6 route for Supabase's Cloudflare endpoint.
 // Storage uploads then surface only the unhelpful `fetch failed` message.
@@ -241,9 +242,7 @@ export async function uploadAndOptimizeFile(options: UploadOptions): Promise<Upl
     }
 
     // 2. Generate clean, collision-free filename
-    const baseName = path.basename(options.filename, path.extname(options.filename))
-      .replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, '_')
-      .slice(0, 40);
+    const baseName = toStorageBaseName(path.basename(options.filename, path.extname(options.filename)));
     const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}`;
     const finalFileName = `${folder}${baseName ? `${baseName}-` : ''}${uniqueSuffix}${processResult.extension}`;
 
