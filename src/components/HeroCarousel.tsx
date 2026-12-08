@@ -195,7 +195,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
 
   return (
     <section
-      className="relative isolate overflow-hidden select-none group/carousel focus:outline-none bg-[#1a1a1a]"
+      className="relative isolate overflow-hidden select-none focus:outline-none bg-[#F7F3EA]"
       onMouseEnter={() => settings.pauseOnHover && setIsPaused(true)}
       onMouseLeave={() => settings.pauseOnHover && setIsPaused(false)}
       onKeyDown={handleKeyDown}
@@ -204,7 +204,8 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
       tabIndex={0}
       aria-label="Hero Carousel"
     >
-      <div className="relative w-full aspect-[16/9] min-h-0 max-h-none md:h-[85vh] md:min-h-[600px] md:max-h-[900px]">
+      {/* All slides share one grid cell, so the banner is as tall as its artwork needs. */}
+      <div className="grid w-full">
         {slidesToRender.map((slide, index) => {
           const isActive = index === currentIndex;
           const slideUrl = resolveSlideUrl(slide as any);
@@ -223,98 +224,87 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
           // For now, Video is always full-bleed, others alternate or stay full-bleed for max impact.
           const layoutVariant = slide.textPosition === 'SPLIT' ? 'SPLIT' : 'FULL_BLEED';
 
+          const hasText = Boolean(title?.trim() || description?.trim());
+          const ctaLabel = cta || (isAr ? 'تسوّقي الآن' : 'Shop Now');
+          const isLinked = hasAction && slideUrl !== '#';
+          const linkTarget = slide.openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+          const alt = (isAr ? slide.altAr : slide.altEn) || title || (isAr ? 'إعلان رَواق' : 'RAWAQ banner');
+          // Natural proportions, never cropped; very tall artwork is only height-limited on desktop.
+          const mediaClass = 'block h-auto w-full object-contain md:max-h-[85vh]';
+          const media = isVideoMedia ? (
+            <>
+              <video src={mobileMediaPath} autoPlay loop muted playsInline className={`${mediaClass} md:hidden`} />
+              <video src={desktopMediaPath} autoPlay loop muted playsInline className={`${mediaClass} !hidden md:!block`} />
+            </>
+          ) : (
+            <>
+              <Image
+                src={mobileMediaPath} alt={alt} width={1920} height={1080} sizes="100vw" priority={index === 0}
+                unoptimized={isRemoteMediaUrl(mobileMediaPath)}
+                className={`${mediaClass} md:hidden`}
+              />
+              <Image
+                src={desktopMediaPath} alt={alt} width={1920} height={1080} sizes="100vw" priority={index === 0}
+                unoptimized={isRemoteMediaUrl(desktopMediaPath)}
+                className={`${mediaClass} !hidden md:!block`}
+              />
+            </>
+          );
+
           return (
-            <div 
+            <div
               key={slide.id}
-              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
+              inert={!isActive}
+              className={`[grid-area:1/1] flex min-w-0 flex-col justify-center transition-opacity duration-1000 ease-in-out ${
                 isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
               {layoutVariant === 'FULL_BLEED' ? (
                 /* -------------------------------------------------------------
-                   VARIANT: FULL BLEED (IMAGE OR VIDEO)
+                   VARIANT: FULL WIDTH — artwork shown whole, text underneath it
                    ------------------------------------------------------------- */
                 <>
-                  <div className="absolute inset-0 bg-[#2b2b2b]">
-                    {desktopMediaPath ? (
-                      isVideoMedia ? (
-                        <>
-                          <video
-                            src={mobileMediaPath} autoPlay loop muted playsInline
-                            className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[10000ms] ease-out scale-105 group-hover/carousel:scale-100 md:hidden"
-                          />
-                          <video
-                            src={desktopMediaPath} autoPlay loop muted playsInline
-                            className="absolute inset-0 hidden h-full w-full object-cover opacity-90 transition-transform duration-[10000ms] ease-out scale-105 group-hover/carousel:scale-100 md:block"
-                          />
-                        </>
-                      ) : (
-                        <>
-                          <Image
-                            src={mobileMediaPath} alt={isAr ? slide.altAr : slide.altEn} fill priority={index === 0}
-                            unoptimized={isRemoteMediaUrl(mobileMediaPath)}
-                            className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[10000ms] ease-out scale-105 group-hover/carousel:scale-100 md:hidden"
-                          />
-                          <Image
-                            src={desktopMediaPath} alt={isAr ? slide.altAr : slide.altEn} fill priority={index === 0}
-                            unoptimized={isRemoteMediaUrl(desktopMediaPath)}
-                            className="absolute inset-0 hidden h-full w-full object-cover opacity-90 transition-transform duration-[10000ms] ease-out scale-105 group-hover/carousel:scale-100 md:block"
-                          />
-                        </>
-                      )
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#3F4832]"><span className="text-white/20 text-6xl">✦</span></div>
-                    )}
-                  </div>
-                  
-                  {/* Dynamic Dark Overlays for Text Legibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute inset-0 bg-black/20" />
-
-                  <div className="relative z-20 flex h-full w-full max-w-7xl mx-auto flex-col justify-end px-4 pb-5 md:px-12 md:pb-32 lg:px-20">
-                    <div className={`transform transition-all duration-[1000ms] delay-300 ${isActive ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
-                      <p className="mb-4 hidden text-[11px] font-bold uppercase tracking-[0.25em] text-[#D9C6A8] md:mb-5 md:block md:text-sm">
-                        {eyebrow || 'RAWAQ'}
-                      </p>
-                      <h1 className="max-w-3xl font-heading text-xl font-bold leading-[1.15] text-white drop-shadow-lg sm:text-5xl md:text-6xl lg:text-[4.5rem]">
-                        {renderTitle(title)}
-                      </h1>
-                      {description && (
-                        <p className="mt-6 hidden max-w-xl text-base leading-relaxed text-white/90 drop-shadow-md md:block md:text-lg">
-                          {description}
-                        </p>
+                  {desktopMediaPath && (
+                    isLinked ? <Link href={slideUrl} {...linkTarget} className="block">{media}</Link> : media
+                  )}
+                  {(!desktopMediaPath || hasText || (isLinked && cta)) && (
+                    <div className="mx-auto w-full max-w-7xl px-5 py-6 text-center md:px-12 md:py-10">
+                      {hasText && eyebrow && (
+                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#8a6a3b] md:text-sm">{eyebrow}</p>
                       )}
-                      
-                      <div className="mt-3 flex flex-wrap items-center gap-3 md:mt-10 md:gap-4">
-                        {hasAction && (
-                          <Link href={slideUrl} className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#2B2B2B] shadow-xl transition-all hover:-translate-y-1 hover:bg-[#F7F3EA] md:px-8 md:py-3.5 md:text-base hover:shadow-2xl">
-                            {cta || (isAr ? 'تسوّقي الآن' : 'Shop Now')}
-                          </Link>
-                        )}
-                        <Link href={`/${locale}/about`} className="hidden rounded-full border border-white/50 bg-transparent px-8 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10 md:inline-flex md:text-base">
-                          {isAr ? 'حكاية رَواق' : 'Our Story'}
+                      {title?.trim() && (
+                        <h1 className="mx-auto max-w-3xl font-heading text-2xl font-bold leading-[1.35] text-[#242424] md:text-4xl lg:text-5xl">
+                          {renderTitle(title)}
+                        </h1>
+                      )}
+                      {description && (
+                        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#626262] md:text-lg">{description}</p>
+                      )}
+                      {isLinked && (
+                        <Link href={slideUrl} {...linkTarget} className="mt-5 inline-block rounded-full bg-[#3F4832] px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#2A3321] md:px-8 md:py-3.5 md:text-base">
+                          {ctaLabel}
                         </Link>
-                      </div>
+                      )}
                     </div>
-                  </div>
+                  )}
                 </>
               ) : (
                 /* -------------------------------------------------------------
                    VARIANT: SPLIT (IMAGE LEFT/RIGHT + TEXT)
                    ------------------------------------------------------------- */
-                <div className="relative w-full h-full bg-[#F7F3EA] flex flex-col md:flex-row">
-                  <div className="w-full md:w-1/2 h-1/2 md:h-full relative overflow-hidden">
+                <div className="relative w-full min-h-[560px] md:h-[85vh] md:min-h-[600px] md:max-h-[900px] bg-[#F7F3EA] flex flex-col md:flex-row">
+                  <div className="w-full md:w-1/2 h-72 md:h-full relative overflow-hidden">
                      {slide.imageDesktopPath ? (
                         <Image
                           src={desktopMediaPath} alt={isAr ? slide.altAr : slide.altEn} fill priority={index === 0}
                           unoptimized={isRemoteMediaUrl(desktopMediaPath)}
-                          className="absolute inset-0 h-full w-full object-cover"
+                          className="absolute inset-0 h-full w-full object-contain"
                         />
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center bg-[#E9DDCC]"><span className="text-white/50 text-6xl">✦</span></div>
                       )}
                   </div>
-                  <div className="w-full md:w-1/2 h-1/2 md:h-full flex flex-col justify-center px-8 md:px-16 lg:px-24">
+                  <div className="w-full md:w-1/2 flex-1 py-8 md:h-full flex flex-col justify-center px-8 md:px-16 lg:px-24">
                     <div className={`transform transition-all duration-[1000ms] delay-300 ${isActive ? 'translate-x-0 opacity-100' : (isAr ? '-translate-x-12 opacity-0' : 'translate-x-12 opacity-0')}`}>
                       <p className="text-[#A69A8C] text-[11px] md:text-sm font-bold tracking-[0.25em] uppercase mb-4">
                         {eyebrow || 'RAWAQ'}
@@ -342,28 +332,25 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
           );
         })}
 
-        {/* Global Carousel Indicators & Controls */}
-        <div className="absolute bottom-6 md:bottom-10 left-0 right-0 z-30 flex items-center justify-center gap-6 px-6 pointer-events-none">
-          {settings.showIndicators && activeSlides.length > 1 && (
-            <div className="flex gap-2.5 items-center pointer-events-auto" role="tablist">
-              {slidesToRender.map((_, dotIndex) => (
-                <button
-                  key={dotIndex}
-                  role="tab"
-                  aria-selected={dotIndex === currentIndex}
-                  aria-label={`Slide ${dotIndex + 1}`}
-                  onClick={() => { setIsPaused(true); setCurrentIndex(dotIndex); }}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${
-                    dotIndex === currentIndex ? 'w-10 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-
-        </div>
-
       </div>
+
+      {/* Indicators sit below the banner so they never cover the artwork */}
+      {settings.showIndicators && activeSlides.length > 1 && (
+        <div className="flex items-center justify-center gap-2.5 py-3" role="tablist">
+          {slidesToRender.map((_, dotIndex) => (
+            <button
+              key={dotIndex}
+              role="tab"
+              aria-selected={dotIndex === currentIndex}
+              aria-label={`Slide ${dotIndex + 1}`}
+              onClick={() => { setIsPaused(true); setCurrentIndex(dotIndex); }}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                dotIndex === currentIndex ? 'w-10 bg-[#3F4832]' : 'w-2 bg-[#3F4832]/30 hover:bg-[#3F4832]/60'
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
