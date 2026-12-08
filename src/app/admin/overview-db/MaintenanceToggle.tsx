@@ -48,7 +48,7 @@ export function MaintenanceToggle({ enabled, canManage }: { enabled: boolean; ca
         </div>
       </div>
       <p className="mt-3 text-xs text-zinc-500">
-        الموظف المسجّل دخوله يرى المتجر بشكل طبيعي. صفحات الإدارة والموردين والتوصيل لا تتأثر. قد يستغرق التغيير حتى 10 ثوانٍ.{' '}
+        تظهر الرسالة لكل من يفتح المتجر، بمن فيهم الموظفون. صفحات الإدارة والموردين والتوصيل لا تتأثر. قد يستغرق التغيير حتى 10 ثوانٍ.{' '}
         <a href="/ar?maintenance_preview=1" target="_blank" rel="noreferrer" className="font-bold text-[#3F4832] underline">معاينة رسالة الاعتذار</a>
       </p>
       {!canManage && <p className="mt-2 text-xs text-zinc-500">تغيير هذا الإعداد متاح للأدمن الرئيسي فقط.</p>}

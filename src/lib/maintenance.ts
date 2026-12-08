@@ -1,4 +1,3 @@
-import { createHash } from 'crypto';
 import { prisma } from './db';
 import { STORE_WHATSAPP_NUMBER } from './contact';
 
@@ -9,7 +8,7 @@ export const MAINTENANCE_MESSAGE_AR = 'المتجر تحت الصيانة حال
 const CACHE_TTL_MS = 10_000;
 let cache = { enabled: false, readAt: 0 };
 
-/** Customer pages that open without signing in. Staff, supplier and courier pages stay available. */
+/** Customer pages that open without signing in. Admin, supplier and courier pages stay available. */
 export function isStorefrontPath(pathname: string) {
   return /^\/(?:ar|en)(?:\/|$)/.test(pathname) || pathname.startsWith('/invoice/view/');
 }
@@ -27,31 +26,6 @@ export async function isMaintenanceEnabled({ fresh = false } = {}) {
   return cache.enabled;
 }
 
-// Read-only twin of validateSessionToken (lib/auth.ts): browsing the storefront must
-// not extend or delete an admin session.
-async function isSignedInStaff(token: string) {
-  try {
-    const session = await prisma.session.findUnique({
-      where: { id: createHash('sha256').update(token).digest('hex') },
-      include: { employee: { include: { role: true } } },
-    });
-    if (!session?.employee.isActive) return false;
-    const now = Date.now();
-    const isCashier = session.employee.role.name === 'Cashier';
-    if (now >= session.expiresAt.getTime()) return false;
-    if (now - session.createdAt.getTime() >= (isCashier ? 15 : 12) * 60 * 60 * 1000) return false;
-    return isCashier || now - session.lastActivityAt.getTime() < 30 * 60 * 1000;
-  } catch {
-    return false;
-  }
-}
-
-/** True when this visitor must not use the store. Signed-in staff are let through. */
-export async function isStoreClosedFor(sessionToken: string | undefined, options?: { fresh?: boolean }) {
-  if (!(await isMaintenanceEnabled(options))) return false;
-  return !sessionToken || !(await isSignedInStaff(sessionToken));
-}
-
 export async function getStoreWhatsAppNumber() {
   try {
     const setting = await prisma.siteSettings.findUnique({ where: { key: 'whatsapp_number' } });
@@ -67,7 +41,7 @@ const COPY = {
   ar: {
     dir: 'rtl',
     title: 'نعود إليكم قريباً | رَواق',
-    heading: 'نعتذر منكم، الرَّواق قيد التجديد',
+    heading: 'نعتذر منكم، رَواق قيد التجديد',
     body: 'نعمل الآن على تحسين المتجر لتكون زيارتكم القادمة أجمل. لن يطول غيابنا بإذن الله.',
     thanks: 'شكراً لصبركم وثقتكم',
     contact: 'تواصلوا معنا عبر واتساب',

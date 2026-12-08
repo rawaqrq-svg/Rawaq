@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { updateSession } from './utils/supabase/middleware';
-import { getStoreWhatsAppNumber, isStorefrontPath, isStoreClosedFor, renderMaintenancePage } from './lib/maintenance';
+import { getStoreWhatsAppNumber, isMaintenanceEnabled, isStorefrontPath, renderMaintenancePage } from './lib/maintenance';
 
 const SESSION_COOKIE_NAME = 'makeup_session';
 
@@ -94,7 +94,7 @@ export default async function proxy(request: NextRequest) {
     const isPreview = request.nextUrl.searchParams.has('maintenance_preview');
     // Server actions pass through so an open checkout gets a readable error from the action itself.
     const isServerAction = request.method === 'POST' && request.headers.has('next-action');
-    if (isPreview || (!isServerAction && await isStoreClosedFor(sessionToken))) {
+    if (isPreview || (!isServerAction && await isMaintenanceEnabled())) {
       const locale = pathname.startsWith('/en') ? 'en' : 'ar';
       return new NextResponse(renderMaintenancePage(locale, await getStoreWhatsAppNumber()), {
         status: isPreview ? 200 : 503,
