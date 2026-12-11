@@ -76,8 +76,15 @@ export async function uploadBackup(
         success: true,
       };
     } catch (err: any) {
+      if (process.env.VERCEL) {
+        return { storageType: 's3', remoteKey, bucketOrDir: config.s3Bucket, success: false, error: `S3 upload failed: ${err.message}` };
+      }
       console.warn(`[Upload Backup] S3 upload failed, falling back to local archive storage: ${err.message}`);
     }
+  }
+
+  if (process.env.VERCEL) {
+    return { storageType: 's3', remoteKey, bucketOrDir: config.s3Bucket, success: false, error: 'S3 backup storage is not configured' };
   }
 
   // Local fallback storage

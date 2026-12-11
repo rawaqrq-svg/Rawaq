@@ -44,11 +44,11 @@ export function getBackupConfig(): BackupConfig {
     process.env.DATABASE_URL_BACKUP ||
     '';
 
-  const s3Endpoint = process.env.BACKUP_S3_ENDPOINT || undefined;
-  const s3Bucket = process.env.BACKUP_S3_BUCKET || 'rawaq-backups';
-  const s3Region = process.env.BACKUP_S3_REGION || 'auto';
-  const s3AccessKeyId = process.env.BACKUP_S3_ACCESS_KEY_ID || undefined;
-  const s3SecretAccessKey = process.env.BACKUP_S3_SECRET_ACCESS_KEY || undefined;
+  const s3Endpoint = process.env.BACKUP_S3_ENDPOINT || process.env.AWS_ENDPOINT_URL_S3 || undefined;
+  const s3Bucket = process.env.BACKUP_S3_BUCKET || process.env.S3_UPLOAD_BUCKET || 'rawaq-backups';
+  const s3Region = process.env.BACKUP_S3_REGION || process.env.AWS_REGION || 'auto';
+  const s3AccessKeyId = process.env.BACKUP_S3_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID || undefined;
+  const s3SecretAccessKey = process.env.BACKUP_S3_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY || undefined;
 
   // Use configured key or default project encryption salt
   const encryptionKey =

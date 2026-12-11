@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
+import { randomUUID } from 'node:crypto';
 import { getBackupConfig } from './config';
 import { dumpDatabase } from './dump-database';
 import { backupStorage } from './backup-storage';
@@ -16,7 +18,7 @@ function generateBackupId(): string {
   const yyyy = now.getUTCFullYear();
   const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
   const dd = String(now.getUTCDate()).padStart(2, '0');
-  const rand = Math.floor(100 + Math.random() * 900);
+  const rand = randomUUID();
   return `BKP-${yyyy}${mm}${dd}-${rand}`;
 }
 
@@ -31,9 +33,9 @@ export async function runFullBackup(): Promise<{ success: boolean; backupId: str
   console.log(`=======================================================`);
 
   // Staging directories
-  const baseWorkDir = path.resolve(process.cwd(), 'backups', 'temp', backupId);
+  const baseWorkDir = path.join(os.tmpdir(), 'rawaq-backups', backupId);
   const stageDir = path.join(baseWorkDir, 'stage');
-  const archivesDir = path.resolve(process.cwd(), 'backups', 'archives');
+  const archivesDir = path.join(baseWorkDir, 'archives');
   const tempVerifyDir = path.join(baseWorkDir, 'verify');
 
   await fs.mkdir(stageDir, { recursive: true });
@@ -110,6 +112,7 @@ export async function runFullBackup(): Promise<{ success: boolean; backupId: str
     console.log(`[6/7] Uploading archive to independent storage...`);
     failedStage = 'حفظ الأرشيف في التخزين الخارجي';
     const uploadResult = await uploadBackup(config, archiveResult.encryptedZipPath, backupId);
+    if (!uploadResult.success) throw new Error(uploadResult.error || 'Backup archive upload failed');
     console.log(`✓ Upload complete via ${uploadResult.storageType}: ${uploadResult.remoteKey}`);
 
     // 8. Enforce Strict 2-Backup Retention Policy
