@@ -79,7 +79,7 @@ export default async function DeliveryBatchPage({
     if (order.fulfillmentOrders && order.fulfillmentOrders.length > 0) {
       for (const fo of order.fulfillmentOrders) {
         const stopKey = fo.locationId || fo.supplierId || `supplier-${fo.supplier?.id}`;
-        const supplierName = fo.supplier?.name || 'محل رَواق';
+        const supplierName = fo.supplier?.name || 'محل بُقجة';
         const locationLabel = fo.location?.label || 'المقر الرئيسي';
         const contactPerson = fo.supplier?.ownerName || fo.location?.contactPerson || supplierName;
         const contactPhone = fo.location?.contactPhone || fo.supplier?.phone || '';
@@ -158,7 +158,7 @@ export default async function DeliveryBatchPage({
       if (!pickupStopsMap.has(stopKey)) {
         pickupStopsMap.set(stopKey, {
           shopKey: stopKey,
-          supplierName: 'مستودع رَواق المركزي',
+          supplierName: 'مستودع بُقجة المركزي',
           locationLabel: 'المقر الرئيسي',
           contactPerson: 'إدارة العمليات',
           contactPhone: '0790924636',
@@ -233,7 +233,7 @@ export default async function DeliveryBatchPage({
   const manifestUrl = `${baseUrl}/delivery/${batch.reference}${batch.secureToken ? `?token=${encodeURIComponent(batch.secureToken)}` : ''}`;
 
   let formattedWhatsAppText =
-    `📋 *كشف إرسالية شركة التوصيل - رَواق (RAWAQ)*\n` +
+    `📋 *كشف إرسالية شركة التوصيل - بُقجة (BUQJA)*\n` +
     `رقم الإرسالية: *${batch.reference}*\n` +
     `📦 عدد الطلبات: ${batch.orders.length} طلبات\n` +
     `🏪 المحلات المطلوب زيارتها: *${pickupStops.length} محلات*\n` +
@@ -266,7 +266,7 @@ export default async function DeliveryBatchPage({
       `🏷️ الطرود: ${drop.packageCodes.join('، ')}\n`;
   });
 
-  formattedWhatsAppText += `\n✨ بالتوفيق في التوصيل - فريق رَواق اللوجستي`;
+  formattedWhatsAppText += `\n✨ بالتوفيق في التوصيل - فريق بُقجة اللوجستي`;
 
   return (
     <DeliveryManifestClient

@@ -28,7 +28,7 @@ export default async function OrderSuccessPage({
 
   // Re-generate WhatsApp URL in case client redirect failed
   const phoneNumber = STORE_WHATSAPP_NUMBER;
-  let msg = `مرحباً بُقجة،\nأود تأكيد طلبي الجديد رقم: ${order.reference}\n\n`;
+  let msg = `مرحبا بُقجة،\nأود تأكيد طلبي الجديد رقم: ${order.reference}\n\n`;
   msg += `الاسم: ${order.customerName}\n`;
   msg += `رقم الهاتف: ${order.customerPhone}\n\n`;
   msg += `تفاصيل الطلب:\n`;

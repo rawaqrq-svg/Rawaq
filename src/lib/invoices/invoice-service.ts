@@ -262,7 +262,7 @@ export function buildCustomerConfirmationWhatsAppMessage(params: {
     });
   } else {
     text =
-      `أهلاً فيكِ بعالم رَواق 🤍\n\n` +
+      `يا هلا فيكي ببُقجة 🤍\n\n` +
       `شكراً لاختياركِ وثقتكِ فينا، يسعدنا نكون جزء من أناقتكِ. ✨\n\n` +
       `تم تأكيد طلبكِ بنجاح! 🌿\n\n` +
       `🛍️ **رقم الطلب:** #${cleanRef}\n` +
@@ -271,7 +271,7 @@ export function buildCustomerConfirmationWhatsAppMessage(params: {
       `🧾 **تفاصيل طلبكِ وفاتورتكِ:**\n` +
       `${invoiceUrl}\n\n` +
       `رح نبلغكِ أول ما يكون طلبكِ بطريقه إلكِ.\n\n` +
-      `**رَواق | أناقة من روح الأصالة 🤎**`;
+      `**بُقجة | كل زينتك بصُرّة وحدة 🎀**`;
   }
 
   // تجهيز رابط wa.me

@@ -190,7 +190,7 @@ export async function batchConfirmShopPackagesPickupAction(packageCodes: string[
   try {
     const results = [];
     for (const code of packageCodes) {
-      const res = await verifyCourierPackagePickup(code, 'إدارة رَواق', {
+      const res = await verifyCourierPackagePickup(code, 'إدارة بُقجة', {
         employeeId: session.employeeId,
         role: 'ADMIN',
       });
@@ -282,7 +282,7 @@ export async function generateShopPickupManifestAction(supplierId: string) {
     }))
   );
 
-  let whatsappText = `📦 *رَواق | كشف استلام من محل: ${supplier.name}*\n`;
+  let whatsappText = `📦 *بُقجة | كشف استلام من محل: ${supplier.name}*\n`;
   if (supplier.ownerName) {
     whatsappText += `👤 المسؤول: ${supplier.ownerName}\n`;
   }

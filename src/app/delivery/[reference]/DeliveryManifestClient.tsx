@@ -310,7 +310,7 @@ export default function DeliveryManifestClient({
                 كشف تسليم واستلام المندوب
               </h1>
               <p className="text-xs text-zinc-500 font-mono">
-                {batch.reference} • منصة رَواق
+                {batch.reference} • منصة بُقجة
               </p>
             </div>
           </div>
@@ -338,7 +338,7 @@ export default function DeliveryManifestClient({
           <div className="bg-zinc-900 text-white p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xl sm:text-2xl font-black tracking-tight">رَواق</span>
+                <span className="text-xl sm:text-2xl font-black tracking-tight">بُقجة</span>
                 <span className="text-[11px] font-bold text-zinc-300 bg-zinc-800 px-2.5 py-0.5 rounded-md">
                   كشف التوصيل الرسمي
                 </span>
@@ -815,7 +815,7 @@ export default function DeliveryManifestClient({
           )}
 
           <div className="p-4 bg-zinc-50 border-t border-zinc-200 text-center text-xs text-zinc-500">
-            رَواق • كشف التوصيل والتنفيذ اللوجستي
+            بُقجة • كشف التوصيل والتنفيذ اللوجستي
           </div>
         </div>
       </div>

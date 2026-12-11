@@ -70,8 +70,8 @@ export class ResendService {
     }
 
     // Format sender display name
-    const formattedFrom = `رَواق | RAWAQ <${primaryFrom}>`;
-    const fallbackFrom = `رَواق | RAWAQ <${config.resendFallbackFrom}>`;
+    const formattedFrom = `بُقجة | Buqja <${primaryFrom}>`;
+    const fallbackFrom = `بُقجة | Buqja <${config.resendFallbackFrom}>`;
 
     const recipients = Array.isArray(options.to) ? options.to : [options.to];
 

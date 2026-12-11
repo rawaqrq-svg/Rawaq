@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     select: { name: true, ownerName: true },
   });
 
-  if (!supplier) return { title: 'بيانات المحل غير موجودة · رَواق' };
+  if (!supplier) return { title: 'بيانات المحل غير موجودة · بُقجة' };
 
   return {
-    title: `بيانات المحل والأصناف: ${supplier.name} · رَواق`,
-    description: `كشف بيانات المحل الشريك، الأصناف، أسعار التكلفة وسعر البيع وحالة العرض في المتجر · رَواق`,
+    title: `بيانات المحل والأصناف: ${supplier.name} · بُقجة`,
+    description: `كشف بيانات المحل الشريك، الأصناف، أسعار التكلفة وسعر البيع وحالة العرض في المتجر · بُقجة`,
   };
 }
 

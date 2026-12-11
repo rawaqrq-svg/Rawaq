@@ -79,7 +79,7 @@ export async function sendTelegramNewOrderNotification(payload: OrderNotificatio
   }
 
   // 2. Format rich HTML notification message (resilient against special characters)
-  let text = `🛍️ <b>طلب جديد في متجر رَواق!</b>\n\n`;
+  let text = `🛍️ <b>طلب جديد في بُقجة!</b>\n\n`;
   text += `📋 <b>رقم الطلب:</b> <code>${escapeHtml(payload.reference)}</code>\n`;
   text += `👤 <b>العميل:</b> ${escapeHtml(payload.customerName)}\n`;
   text += `📞 <b>الهاتف:</b> <code>${escapeHtml(payload.customerPhone)}</code>\n`;

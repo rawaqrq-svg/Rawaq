@@ -34,7 +34,7 @@ describe('maintenance mode', () => {
     await isMaintenanceEnabled({ fresh: true });
     const response = await proxy(new NextRequest('http://localhost/ar', { headers: { cookie: 'makeup_session=staff' } }));
     expect(response.status).toBe(503);
-    expect(await response.text()).toContain('رَواق قيد التجديد');
+    expect(await response.text()).toContain('بُقجة عم تتجهّز');
   });
 
   it('keeps the last known state when the database read fails', async () => {

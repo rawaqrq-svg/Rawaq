@@ -32,7 +32,7 @@ export default async function SupplierPortalPage({ params }: PageProps) {
             {errorMessage}
           </p>
           <div className="text-xs text-zinc-500 bg-zinc-100 p-3 rounded-lg">
-            يرجى التواصل مع إدارة رَواق عبر واتساب لإصدار رابط جلسة جديد.
+            يرجى التواصل مع إدارة بُقجة عبر واتساب لإصدار رابط جلسة جديد.
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default async function SupplierPortalPage({ params }: PageProps) {
               ر
             </div>
             <div>
-              <div className="text-xs text-zinc-500 font-medium">رَواق | منصة تجهيز المحل</div>
+              <div className="text-xs text-zinc-500 font-medium">بُقجة | منصة تجهيز المحل</div>
               <div className="text-sm font-bold text-zinc-900 flex items-center gap-2">
                 <span>{portalData.supplier.name}</span>
                 {portalData.supplier.ownerName && (
@@ -74,7 +74,7 @@ export default async function SupplierPortalPage({ params }: PageProps) {
 
       {/* Footer */}
       <footer className="text-center py-6 text-xs text-zinc-500 border-t border-zinc-200 mt-12">
-        نظام رَواق الذكي لإدارة الموردين والتنفيذ © {new Date().getFullYear()}
+        نظام بُقجة الذكي لإدارة الموردين والتنفيذ © {new Date().getFullYear()}
       </footer>
     </div>
   );

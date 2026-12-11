@@ -88,7 +88,7 @@ export async function executeOrderFulfillmentSplit(orderId: string): Promise<Spl
       };
     }
 
-    // 4. التأكد من وجود مورد افتراضي ومستودع لرَواق
+    // 4. التأكد من وجود مورد افتراضي ومستودع لبُقجة
     let defaultSupplier = await tx.supplier.findFirst({
       where: { isActive: true },
       include: {
@@ -101,7 +101,7 @@ export async function executeOrderFulfillmentSplit(orderId: string): Promise<Spl
     if (!defaultSupplier) {
       defaultSupplier = await tx.supplier.create({
         data: {
-          name: 'المستودع الرئيسي - رَواق',
+          name: 'المستودع الرئيسي - بُقجة',
           phone: '0790000000',
           notes: 'المستودع المركزي للبضائع الداخلية',
           isActive: true,

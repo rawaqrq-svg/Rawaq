@@ -138,8 +138,8 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
 <body>
   <div class="container">
     <div class="header">
-      <div class="header-logo">رَواق | RAWAQ</div>
-      <div class="header-tagline">أناقة من روح الأصالة</div>
+      <div class="header-logo">بُقجة | BUQJA</div>
+      <div class="header-tagline">كل زينتك بصُرّة وحدة</div>
     </div>
     <div class="title-banner">
       <h1 class="title-text">${title}</h1>
@@ -149,8 +149,8 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
       ${contentHtml}
     </div>
     <div class="footer">
-      <p>تم إرسال هذا الإشعار تلقائياً من نظام رَواق الإداري الموحد.</p>
-      <p>رَواق · حماية البيانات والإشعارات الإلكترونية © ${new Date().getFullYear()}</p>
+      <p>تم إرسال هذا الإشعار تلقائياً من نظام بُقجة الإداري الموحد.</p>
+      <p>بُقجة · حماية البيانات والإشعارات الإلكترونية © ${new Date().getFullYear()}</p>
     </div>
   </div>
 </body>
@@ -181,7 +181,7 @@ export function formatFils(fils: number): string {
 }
 
 export function renderNewOrderEmail(data: NewOrderEmailData): { subject: string; html: string; text: string } {
-  const subject = `طلب جديد | #${data.reference} | رَواق`;
+  const subject = `طلب جديد | #${data.reference} | بُقجة`;
 
   const itemsRows = data.items
     .map(
@@ -203,7 +203,7 @@ export function renderNewOrderEmail(data: NewOrderEmailData): { subject: string;
 
   const content = `
     <p style="font-size: 15px; margin-top: 0; line-height: 1.6;">
-      وصلك طلب جديد تم تسجيله في متجر رَواق وبانتظار مراجعتك وتجهيزه للتسليم.
+      وصلك طلب جديد تم تسجيله في متجر بُقجة وبانتظار مراجعتك وتجهيزه للتسليم.
     </p>
 
     <table class="info-table">
@@ -285,10 +285,10 @@ export function renderNewOrderEmail(data: NewOrderEmailData): { subject: string;
     }
   `;
 
-  const html = wrapBaseEmail('وصلك طلب جديد!', 'تم تسجيل طلب جديد في متجر رَواق وبانتظار مراجعتك.', content);
+  const html = wrapBaseEmail('وصلك طلب جديد!', 'تم تسجيل طلب جديد في متجر بُقجة وبانتظار مراجعتك.', content);
 
   const text = `
-طلب جديد في متجر رَواق!
+طلب جديد في بُقجة!
 رقم الطلب: #${data.reference}
 العميلة: ${data.customerName} (${data.customerPhone})
 المدينة: ${data.city}
@@ -327,13 +327,13 @@ export function formatBytes(bytes: number): string {
 }
 
 export function renderBackupSuccessEmail(data: BackupSuccessEmailData): { subject: string; html: string; text: string } {
-  const subject = `نجاح النسخ الاحتياطي | RAWAQ | ${data.backupId}`;
+  const subject = `نجاح النسخ الاحتياطي | BUQJA | ${data.backupId}`;
   const durationText = `${Math.floor(data.durationSeconds / 60)} دقيقة و ${Math.floor(data.durationSeconds % 60)} ثانية`;
 
   const content = `
     <div style="background-color: ${BRAND.successBg}; border: 1px solid ${BRAND.successBorder}; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px;">
       <strong style="color: ${BRAND.success}; font-size: 15px;">✓ تم النسخ الاحتياطي بنجاح</strong>
-      <p style="margin: 4px 0 0; font-size: 13px; color: #166534;">تم حفظ بيانات رَواق والتحقق من سلامة واستعادة النسخة الجديدة بالكامل.</p>
+      <p style="margin: 4px 0 0; font-size: 13px; color: #166534;">تم حفظ بيانات بُقجة والتحقق من سلامة واستعادة النسخة الجديدة بالكامل.</p>
     </div>
 
     <table class="info-table">
@@ -419,10 +419,10 @@ export function renderBackupSuccessEmail(data: BackupSuccessEmailData): { subjec
     </p>
   `;
 
-  const html = wrapBaseEmail('نجاح النسخ الاحتياطي', 'تم حفظ وتشفير واختبار بيانات رَواق بنجاح.', content);
+  const html = wrapBaseEmail('نجاح النسخ الاحتياطي', 'تم حفظ وتشفير واختبار بيانات بُقجة بنجاح.', content);
 
   const text = `
-نجاح النسخ الاحتياطي | RAWAQ
+نجاح النسخ الاحتياطي | BUQJA
 رقم النسخة: ${data.backupId}
 الحجم: ${formatBytes(data.totalSizeBytes)}
 المدة: ${durationText}
@@ -442,12 +442,12 @@ export interface BackupFailureEmailData {
 }
 
 export function renderBackupFailureEmail(data: BackupFailureEmailData): { subject: string; html: string; text: string } {
-  const subject = `تنبيه مهم | فشل النسخ الاحتياطي | RAWAQ`;
+  const subject = `تنبيه مهم | فشل النسخ الاحتياطي | BUQJA`;
 
   const content = `
     <div style="background-color: ${BRAND.dangerBg}; border: 1px solid ${BRAND.dangerBorder}; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px;">
       <strong style="color: ${BRAND.danger}; font-size: 15px;">⚠ لم تكتمل النسخة الاحتياطية</strong>
-      <p style="margin: 4px 0 0; font-size: 13px; color: #991B1B;">حدث خطأ أثناء تنفيذ عملية النسخ الاحتياطي المجدولة لبيانات رَواق.</p>
+      <p style="margin: 4px 0 0; font-size: 13px; color: #991B1B;">حدث خطأ أثناء تنفيذ عملية النسخ الاحتياطي المجدولة لبيانات بُقجة.</p>
     </div>
 
     <table class="info-table">
@@ -472,7 +472,7 @@ export function renderBackupFailureEmail(data: BackupFailureEmailData): { subjec
     <div style="background-color: #FEFCE8; border: 1px solid #FEF08A; border-radius: 8px; padding: 14px 18px; margin: 20px 0;">
       <strong style="color: #854D0E; font-size: 14px;">النسختان السابقتان محفوظتان ومحميتان</strong>
       <p style="margin: 4px 0 0; font-size: 13px; color: #713F12;">
-        بناءً على سياسة رَواق الصارمة، لم يتم حذف أي نسخة سليمة سابقة نتيجة فشل العملية الجديدة. النسخ المتاحة للاستعادة هي:
+        بناءً على سياسة بُقجة الصارمة، لم يتم حذف أي نسخة سليمة سابقة نتيجة فشل العملية الجديدة. النسخ المتاحة للاستعادة هي:
       </p>
       <ul style="margin: 8px 0 0; padding-right: 20px; font-size: 13px; color: #713F12;">
         ${data.retainedBackups.map((b) => `<li><strong>${b}</strong></li>`).join('')}
@@ -483,7 +483,7 @@ export function renderBackupFailureEmail(data: BackupFailureEmailData): { subjec
   const html = wrapBaseEmail('تنبيه أمان | فشل النسخ الاحتياطي', 'حدث خطأ في عملية النسخ الاحتياطي المجدولة.', content);
 
   const text = `
-تنبيه: فشل النسخ الاحتياطي في رَواق
+تنبيه: فشل النسخ الاحتياطي في بُقجة
 رقم العملية: ${data.backupId}
 المرحلة: ${data.stage}
 السبب: ${data.errorMessage}

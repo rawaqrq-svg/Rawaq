@@ -94,7 +94,7 @@ export async function generateDeliveryManifest(orderId: string): Promise<Deliver
   };
 
   // صياغة نص واتساب منسق وجاهز للإرسال لمندوب شركة التوصيل فوراً
-  let whatsapp = `📦 *رَواق | كشف استلام وتسليم شحنة*\n`;
+  let whatsapp = `📦 *بُقجة | كشف استلام وتسليم شحنة*\n`;
   whatsapp += `رقم الطلب: #${order.reference}\n`;
   whatsapp += `إجمالي الطرود المطلوب جمعها: ${totalPackagesExpected} طرد\n`;
   whatsapp += `------------------------------------\n`;

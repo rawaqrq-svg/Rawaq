@@ -29,7 +29,7 @@ async function buildOrderWhatsAppResponse(order: any, itemsOverride?: any[], isD
   }
   if (!number) number = FALLBACK_WHATSAPP_NUMBER;
 
-  let msg = `مرحباً رَواق،\nأود تأكيد طلبي الجديد رقم: ${order.reference}\n\n`;
+  let msg = `مرحبا بُقجة،\nأود تأكيد طلبي الجديد رقم: ${order.reference}\n\n`;
   msg += `الاسم: ${order.customerName}\n`;
   msg += `رقم الهاتف: ${order.customerPhone}\n`;
   if (order.shippingZoneNameSnapshot) {
@@ -135,7 +135,7 @@ export async function processCheckout(prevState: any, formData: FormData) {
 
   if (recentOrdersCount >= 5) {
     return {
-      error: 'تم تسجيل عدة طلبات مؤخراً من هذا الرقم. لحمايتكِ، يرجى الانتظار قليلاً قبل إرسال طلب جديد أو التواصل مع إدارة رَواق مباشرة.',
+      error: 'تم تسجيل عدة طلبات مؤخراً من هذا الرقم. لحمايتكِ، يرجى الانتظار قليلاً قبل إرسال طلب جديد أو التواصل مع إدارة بُقجة مباشرة.',
     };
   }
 
@@ -610,7 +610,7 @@ export async function processCheckout(prevState: any, formData: FormData) {
     }).catch(() => {});
   }
 
-  // 4. إرسال إشعار فوري موثوق للإدارة عبر Resend بالهوية الرسمية لرَواق
+  // 4. إرسال إشعار فوري موثوق للإدارة عبر Resend بالهوية الرسمية لبُقجة
   try {
     const backupCfg = getBackupConfig();
     const adminOrderUrl = `${backupCfg.appUrl}/admin/orders?search=${encodeURIComponent(order.reference)}`;

@@ -117,7 +117,7 @@ export default function SupplierProfileClient({ supplier, products }: Props) {
   };
 
   const shareText = encodeURIComponent(
-    `مرحباً ${supplier.ownerName || supplier.name}،\nإليك رابط بيانات المحل والأصناف والأسعار المعتمدة على منصة رَواق:\n${typeof window !== 'undefined' ? window.location.href : ''}\n\nإجمالي الأصناف: ${products.length} صنف\nنسبة الربح: ${supplier.profitMargin}%`
+    `مرحباً ${supplier.ownerName || supplier.name}،\nإليك رابط بيانات المحل والأصناف والأسعار المعتمدة على منصة بُقجة:\n${typeof window !== 'undefined' ? window.location.href : ''}\n\nإجمالي الأصناف: ${products.length} صنف\nنسبة الربح: ${supplier.profitMargin}%`
   );
 
   return (
@@ -152,7 +152,7 @@ export default function SupplierProfileClient({ supplier, products }: Props) {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-black text-emerald-950">رَواق للتجارة الإلكترونية</h1>
+                <h1 className="text-sm font-black text-emerald-950">بُقجة للتجارة الإلكترونية</h1>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-mono">
                   PARTNER STORE PROFILE
                 </span>
@@ -452,7 +452,7 @@ export default function SupplierProfileClient({ supplier, products }: Props) {
         {/* ── Official Footer Stamp ── */}
         <footer className="pt-6 border-t border-zinc-200 flex flex-wrap items-center justify-between text-xs text-zinc-500 gap-4">
           <div className="space-y-0.5">
-            <strong className="text-zinc-800 font-bold block">منظومة رَواق للتجارة الإلكترونية والتسويات</strong>
+            <strong className="text-zinc-800 font-bold block">منظومة بُقجة للتجارة الإلكترونية والتسويات</strong>
             <span>المملكة الأردنية الهاشمية · عمان</span>
           </div>
           <div className="text-[11px] text-zinc-400 font-mono">

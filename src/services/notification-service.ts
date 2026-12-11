@@ -36,7 +36,7 @@ export class NotificationService {
           entityId: data.reference,
           category: 'ORDERS',
           actorType: 'SYSTEM',
-          actorNameSnapshot: 'نظام إشعارات رَواق',
+          actorNameSnapshot: 'نظام إشعارات بُقجة',
           outcome: result.success ? 'SUCCESS' : 'FAILED',
           severity: result.success ? 'NORMAL' : 'HIGH',
           details: JSON.stringify({
@@ -76,7 +76,7 @@ export class NotificationService {
           entityId: data.backupId,
           category: 'SECURITY',
           actorType: 'SYSTEM',
-          actorNameSnapshot: 'نظام حماية بيانات رَواق',
+          actorNameSnapshot: 'نظام حماية بيانات بُقجة',
           outcome: result.success ? 'SUCCESS' : 'FAILED',
           severity: 'NORMAL',
           details: JSON.stringify({
@@ -115,7 +115,7 @@ export class NotificationService {
           entityId: data.backupId,
           category: 'SECURITY',
           actorType: 'SYSTEM',
-          actorNameSnapshot: 'نظام حماية بيانات رَواق',
+          actorNameSnapshot: 'نظام حماية بيانات بُقجة',
           outcome: result.success ? 'SUCCESS' : 'FAILED',
           severity: 'CRITICAL',
           details: JSON.stringify({
@@ -140,7 +140,7 @@ export class NotificationService {
       <div style="background-color: #F0FDF4; border: 1px solid #86EFAC; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
         <strong style="color: #16A34A; font-size: 16px;">✓ تم التحقق من اتصال Resend بنجاح!</strong>
         <p style="margin: 6px 0 0; font-size: 14px; color: #166534;">
-          هذه رسالة تجريبية لتأكيد ضبط مفاتيح Resend وتكامل الإشعارات الإلكترونية في متجر رَواق.
+          هذه رسالة تجريبية لتأكيد ضبط مفاتيح Resend وتكامل الإشعارات الإلكترونية في متجر بُقجة.
         </p>
       </div>
       <table class="info-table">
@@ -163,9 +163,9 @@ export class NotificationService {
 
     return await resendService.sendEmail({
       to: recipient,
-      subject: 'اختبار الإشعارات | رَواق | RAWAQ Test Email',
+      subject: 'اختبار الإشعارات | بُقجة | BUQJA Test Email',
       html,
-      text: 'اختبار إشعارات متجر رَواق بنجاح.',
+      text: 'اختبار إشعارات متجر بُقجة بنجاح.',
       type: 'security',
     });
   }

@@ -1,11 +1,11 @@
 /**
- * قاموس وثوابت محرك تنفيذ الطلبات الموزع (RAWAQ Multi-Vendor Fulfillment)
+ * قاموس وثوابت محرك تنفيذ الطلبات الموزع (BUQJA Multi-Vendor Fulfillment)
  */
 
 export const FULFILLMENT_STRATEGY = {
   DIRECT_PICKUP: 'DIRECT_PICKUP',             // مورد واحد -> تسليم مباشر للزبونة
   DIRECT_MULTI_PICKUP: 'DIRECT_MULTI_PICKUP', // عدة موردين -> زيارة متتالية -> تسليم مباشر
-  CROSS_DOCK: 'CROSS_DOCK',                   // تجميع في نقطة رَواق -> فرز وفحص -> تسليم
+  CROSS_DOCK: 'CROSS_DOCK',                   // تجميع في نقطة بُقجة -> فرز وفحص -> تسليم
 } as const;
 
 export type FulfillmentStrategyType = keyof typeof FULFILLMENT_STRATEGY;
@@ -102,7 +102,7 @@ export const FULFILLMENT_STATUS_MAP: Record<string, StatusBadgeMeta> = {
     description: 'المندوب في الطريق لجمع الطرود من مواقع الموردين.',
   },
   RECEIVED_AT_HUB: {
-    label: 'في نقطة تجميع رَواق',
+    label: 'في نقطة تجميع بُقجة',
     badgeBg: 'bg-teal-50',
     badgeText: 'text-teal-800',
     borderClass: 'border-teal-300',

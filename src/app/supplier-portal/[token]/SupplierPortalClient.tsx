@@ -80,7 +80,7 @@ export default function SupplierPortalClient({ token, initialData }: Props) {
       }));
 
       setActiveItemShortage(null);
-      alert('تم إشعار إدارة رَواق بالنقص لتعديل الطلب والفاتورة.');
+      alert('تم إشعار إدارة بُقجة بالنقص لتعديل الطلب والفاتورة.');
     } catch (err: any) {
       alert(err.message || 'حدث خطأ');
     } finally {

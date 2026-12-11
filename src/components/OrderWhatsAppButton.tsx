@@ -15,7 +15,7 @@ export function OrderWhatsAppButton({
     const invoiceUrl = `${window.location.origin}/invoice/view/${orderId}`;
     const cleanRef = reference.replace(/^#/, '');
     const msg = encodeURIComponent(
-      `أهلاً فيكِ بعالم رَواق 🤍\n\n` +
+      `يا هلا فيكي ببُقجة 🤍\n\n` +
       `شكراً لاختياركِ وثقتكِ فينا، يسعدنا نكون جزء من أناقتكِ. ✨\n\n` +
       `تم تأكيد طلبكِ بنجاح! 🌿\n\n` +
       `🛍️ **رقم الطلب:** #${cleanRef}\n` +
@@ -23,7 +23,7 @@ export function OrderWhatsAppButton({
       `🧾 **تفاصيل طلبكِ وفاتورتكِ:**\n` +
       `${invoiceUrl}\n\n` +
       `رح نبلغكِ أول ما يكون طلبكِ بطريقه إلكِ.\n\n` +
-      `**رَواق | أناقة من روح الأصالة 🤎**`
+      `**بُقجة | كل زينتك بصُرّة وحدة 🎀**`
     );
     const cleanPhone = phone.replace(/\D/g, '');
     window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');

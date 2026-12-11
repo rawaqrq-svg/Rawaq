@@ -40,8 +40,8 @@ export async function getStoreWhatsAppNumber() {
 const COPY = {
   ar: {
     dir: 'rtl',
-    title: 'نعود إليكم قريباً | رَواق',
-    heading: 'نعتذر منكم، رَواق قيد التجديد',
+    title: 'راجعينلك قريب | بُقجة',
+    heading: 'بُقجة عم تتجهّز… راجعينلك قريب 🎀',
     body: 'نعمل الآن على تحسين المتجر لتكون زيارتكم القادمة أجمل. لن يطول غيابنا بإذن الله.',
     thanks: 'شكراً لصبركم وثقتكم',
     contact: 'تواصلوا معنا عبر واتساب',
@@ -49,8 +49,8 @@ const COPY = {
   },
   en: {
     dir: 'ltr',
-    title: 'Back soon | RAWAQ',
-    heading: 'Sorry, we are refreshing RAWAQ',
+    title: 'Back soon | BUQJA',
+    heading: 'Sorry, we are refreshing BUQJA',
     body: 'We are improving the store so your next visit is even better. We will not be away for long.',
     thanks: 'Thank you for your patience and trust',
     contact: 'Message us on WhatsApp',

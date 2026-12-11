@@ -72,7 +72,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
         label: 'تم التسليم بنجاح ✨',
         step: 4,
         badgeClass: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
-        description: 'تم تسليم الطلب لكِ بنجاح، نتمنى لكِ تجربة تسوق رائعة مع رَواق!',
+        description: 'تم تسليم الطلب لكِ بنجاح، نتمنى لكِ تجربة تسوق رائعة مع بُقجة!',
         icon: <Sparkles className="w-4 h-4 text-emerald-600" />,
       };
     }
@@ -141,7 +141,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
       <div className="max-w-2xl mx-auto mb-4 flex items-center justify-between print:hidden">
         <div className="flex items-center gap-2 text-xs text-stone-500">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>نسخة مالية موثقة ومعتمدة من رَواق</span>
+          <span>نسخة مالية موثقة ومعتمدة من بُقجة</span>
         </div>
         <button
           onClick={handlePrint}
@@ -158,9 +158,9 @@ export default function InvoiceViewClient({ invoice }: Props) {
         <div className="bg-brand text-white p-6 sm:p-8 flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-black tracking-tight">رَواق</span>
+              <span className="text-2xl font-black tracking-tight">بُقجة</span>
               <span className="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full text-stone-100">
-                RAWAQ BEAUTY
+                BUQJA
               </span>
             </div>
             <p className="text-xs text-stone-300">فاتورة إلكترونية معتمدة للطلب</p>
@@ -394,7 +394,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
           <div className="space-y-1 max-w-sm">
             <div className="flex items-center gap-1.5 text-xs font-bold text-stone-800">
               <ShieldCheck className="w-4 h-4 text-ink" />
-              <span>فاتورة إلكترونية رسمية موثقة ومعتمدة من رَواق</span>
+              <span>فاتورة إلكترونية رسمية موثقة ومعتمدة من بُقجة</span>
             </div>
             <p className="text-[11px] text-stone-500 leading-relaxed">
               يمكنكِ مسح رمز الاستجابة السريعة (QR) بكاميرا الهاتف لاستعراض الفاتورة المحدثة في أي وقت ومتابعة حالة التوصيل مباشرة.
@@ -425,7 +425,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
             </p>
           )}
           <p className="text-[10px] text-stone-400">
-            شكراً لثقتكِ برَواق • منصة مستحضرات العناية والتجميل الأولى في الأردن
+            شكراً لثقتكِ ببُقجة • كل زينتك بصُرّة وحدة
           </p>
         </div>
       </div>

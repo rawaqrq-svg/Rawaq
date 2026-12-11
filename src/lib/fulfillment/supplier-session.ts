@@ -158,7 +158,7 @@ export async function validateSupplierSession(rawToken: string) {
 export async function getSupplierPortalData(rawToken: string) {
   const session = await validateSupplierSession(rawToken);
   if (!session) {
-    throw new Error('الرابط غير صالح أو انتهت صلاحيته. يرجى طلب رابط جديد من إدارة رَواق.');
+    throw new Error('الرابط غير صالح أو انتهت صلاحيته. يرجى طلب رابط جديد من إدارة بُقجة.');
   }
 
   const assignedIds: string[] = session.assignedFulfillmentIds
@@ -710,7 +710,7 @@ export async function verifyCourierPackagePickup(
           actorType: actor.role,
           actorId: actor.employeeId || courierName,
           notes: isCrossDock
-            ? 'وصلت جميع الطرود إلى نقطة تجميع رَواق المركزية (Hub).'
+            ? 'وصلت جميع الطرود إلى نقطة تجميع بُقجة المركزية (Hub).'
             : 'اكتمل جمع كافة طرود الطلب من الموردين وهي بحوزة المندوب.',
         },
       });

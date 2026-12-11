@@ -21,7 +21,7 @@ export const ORDER_STATUS_MAP: Record<string, OrderStatusInfo> = {
   },
   PENDING: {
     label: 'طلب جديد',
-    explanation: 'تم استلام طلبك بنجاح وهو قيد المراجعة والتدقيق الأولي لدى فريق خدمة عملاء رَواق.',
+    explanation: 'تم استلام طلبك بنجاح وهو قيد المراجعة والتدقيق الأولي لدى فريق خدمة عملاء بُقجة.',
     badgeBg: 'bg-blue-100',
     badgeText: 'text-blue-900',
     borderClass: 'border-blue-400'
@@ -70,7 +70,7 @@ export const ORDER_STATUS_MAP: Record<string, OrderStatusInfo> = {
   },
   DELIVERED: {
     label: 'تم التسليم بنجاح',
-    explanation: 'تم تسليم الطلب لك بنجاح واستلام الدفعة. نأمل أن تنال منتجات رَواق إعجابك ورضاكِ!',
+    explanation: 'تم تسليم الطلب لك بنجاح واستلام الدفعة. نأمل أن تنال منتجات بُقجة إعجابك ورضاكِ!',
     badgeBg: 'bg-green-100',
     badgeText: 'text-green-900',
     borderClass: 'border-green-600'

@@ -21,7 +21,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
           </div>
           <h1 className="text-lg font-extrabold text-stone-900">تعذر العثور على الفاتورة</h1>
           <p className="text-xs text-stone-600 leading-relaxed">
-            الرابط غير صحيح أو تم تحديث رمز الفاتورة. يرجى مراجعة خدمة عملاء رَواق عبر واتساب للحصول على الفاتورة المحدثة.
+            الرابط غير صحيح أو تم تحديث رمز الفاتورة. يرجى مراجعة خدمة عملاء بُقجة عبر واتساب للحصول على الفاتورة المحدثة.
           </p>
           <div className="pt-2">
             <a

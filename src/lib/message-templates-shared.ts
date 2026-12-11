@@ -19,7 +19,7 @@ export const SYSTEM_MESSAGE_TEMPLATES: Record<string, MessageTemplateDef> = {
       { name: 'totalAmount', label: 'إجمالي الطلب بالدينار', example: '25.000' },
       { name: 'invoiceUrl', label: 'رابط الفاتورة الإلكترونية', example: 'https://www.rawaq-jo.online/invoice/view/inv_tok_123' },
     ],
-    defaultContent: `أهلاً فيكِ بعالم رَواق 🤍
+    defaultContent: `يا هلا فيكي ببُقجة 🤍
 
 شكراً لاختياركِ وثقتكِ فينا، يسعدنا نكون جزء من أناقتكِ. ✨
 
@@ -34,7 +34,7 @@ export const SYSTEM_MESSAGE_TEMPLATES: Record<string, MessageTemplateDef> = {
 
 رح نبلغكِ أول ما يكون طلبكِ بطريقه إلكِ.
 
-**رَواق | أناقة من روح الأصالة 🤎**`,
+**بُقجة | كل زينتك بصُرّة وحدة 🎀**`,
   },
 
   SHOP_PREP_LINK: {
@@ -49,7 +49,7 @@ export const SYSTEM_MESSAGE_TEMPLATES: Record<string, MessageTemplateDef> = {
       { name: 'expiresInHours', label: 'مدة صلاحية الرابط بالساعات', example: '72' },
     ],
     defaultContent: `مرحباً {{shopName}}،
-لديك ({{ordersCount}}) طلبات تجهيز جديدة من منصة رَواق.
+لديك ({{ordersCount}}) طلبات تجهيز جديدة من منصة بُقجة.
 
 يرجى فتح الرابط التالي عبر هاتفك لمراجعة المنتجات وبدء التجهيز وتأكيد الجاهزية:
 {{prepLink}}
@@ -67,7 +67,7 @@ export const SYSTEM_MESSAGE_TEMPLATES: Record<string, MessageTemplateDef> = {
       { name: 'profileUrl', label: 'رابط كشف بيانات المحل', example: 'https://www.rawaq-jo.online/supplier-profile/sup_123' },
     ],
     defaultContent: `مرحباً {{shopName}}،
-إليك رابط كشف بيانات محلك والأصناف وأسعار التكلفة وسعر البيع في المتجر على منصة رَواق:
+إليك رابط كشف بيانات محلك والأصناف وأسعار التكلفة وسعر البيع في المتجر على منصة بُقجة:
 {{profileUrl}}`,
   },
 
@@ -86,7 +86,7 @@ export const SYSTEM_MESSAGE_TEMPLATES: Record<string, MessageTemplateDef> = {
     defaultContent: `أهلاً {{customerName}} 🤍
 طلبكِ رقم #{{orderReference}} أصبح الآن في طريقه إليكِ مع مندوب التوصيل ({{captainName}}).
 المبلغ المطلوب عند الاستلام: {{totalAmount}} د.أ.
-شكراً لاختياركِ رَواق ✨`,
+شكراً لاختياركِ بُقجة ✨`,
   },
 };
 
