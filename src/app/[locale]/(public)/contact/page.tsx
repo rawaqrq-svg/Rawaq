@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'تواصل معنا | رَواق' : 'Contact Us | Rawaq',
+    title: isAr ? 'تواصل معنا | بُقجة' : 'Contact Us | Buqja',
   };
 }
 
@@ -45,7 +45,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap">
             <a href={socialLinks.whatsapp || STORE_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-rawaq-primary inline-flex justify-center">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:ml-2 ltr:mr-2"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
-              {isAr ? 'تواصل عبر الواتساب' : 'Chat on WhatsApp'}
+              {isAr ? 'احكي معنا عالواتساب' : 'Chat on WhatsApp'}
             </a>
             <a href={socialLinks.instagram || STORE_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-rawaq-ghost inline-flex justify-center text-ink border-brand">
               {isAr ? 'تابعينا على إنستغرام' : 'Follow us on Instagram'}

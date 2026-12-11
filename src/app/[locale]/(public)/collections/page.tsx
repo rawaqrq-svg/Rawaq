@@ -21,7 +21,7 @@ export default async function CollectionsPage({ params }: { params: Promise<{ lo
         <div className="absolute inset-0 bg-[url('/pattern.png')] opacity-10 bg-repeat" />
         <div className="relative z-10">
           <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-            {isAr ? 'تشكيلات رَواق' : 'Rawaq collections'}
+            {isAr ? 'تشكيلات بُقجة' : 'Buqja collections'}
           </h1>
           <p className="text-zinc-300 text-lg max-w-2xl mx-auto">
             {isAr 
@@ -49,7 +49,7 @@ export default async function CollectionsPage({ params }: { params: Promise<{ lo
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-zinc-100">
-                    <span className="text-zinc-400 font-heading text-lg">رَواق</span>
+                    <span className="text-zinc-400 font-heading text-lg">بُقجة</span>
                   </div>
                 )}
               </div>

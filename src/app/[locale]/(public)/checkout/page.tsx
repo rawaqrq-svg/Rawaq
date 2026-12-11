@@ -288,7 +288,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                     : `Minimum order amount is 5 JOD (Your current total: ${filsToDisplay(getSubtotal(), 'en')})`}
                 </p>
                 <Link href={`/${locale}/shop`} className="text-amber-700 underline text-xs block mt-1">
-                  {isAr ? 'اضغطي هنا لإضافة منتجات إلى سلتك ←' : 'Click here to add more items to your cart ←'}
+                  {isAr ? 'اكبسي هون وضيفي كمان على بقجتك ←' : 'Click here to add more to your bundle ←'}
                 </Link>
               </div>
             )}
@@ -347,7 +347,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                 ) : cooldown > 0 ? (
                   <span>{isAr ? `يرجى الانتظار (${cooldown} ثوانٍ) قبل إعادة المحاولة` : `Please wait (${cooldown}s) before retrying`}</span>
                 ) : (
-                  <span>{isAr ? 'تأكيد الطلب الآن' : 'Confirm Order Now'}</span>
+                  <span>{isAr ? 'أكّدي الطلب' : 'Confirm Order'}</span>
                 )}
               </button>
 
@@ -371,16 +371,16 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   onClick={clearCart}
                   className="text-sm text-red-500 hover:text-red-700 underline font-bold"
                 >
-                  {isAr ? 'إفراغ السلة' : 'Empty Cart'}
+                  {isAr ? 'فضّي البقجة' : 'Empty bundle'}
                 </button>
               )}
             </div>
             
             {cartItems.length === 0 ? (
               <div className="text-center py-8 text-zinc-500">
-                {isAr ? 'السلة فارغة.' : 'Your cart is empty.'}{' '}
+                {isAr ? 'بقجتك فاضية… يلا عبّيها.' : 'Your bundle is empty.'}{' '}
                 <Link href={`/${locale}/shop`} className="text-[var(--color-champagne-600)] underline">
-                  {isAr ? 'تسوق الآن' : 'Shop now'}
+                  {isAr ? 'تسوّقي هلأ' : 'Shop now'}
                 </Link>
               </div>
             ) : (
@@ -453,12 +453,12 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
             
             <div className="space-y-2">
               <h3 className="text-2xl font-black text-ink font-heading">
-                {isAr ? 'تم استلام طلبكِ بنجاح!' : 'Order Placed Successfully!'}
+                {isAr ? 'وصلنا طلبك 🎀' : 'We got your order 🎀'}
               </h3>
               <p className="text-sm text-stone-600 leading-relaxed">
                 {isAr
-                  ? 'شكراً لتسوقكِ من رَواق. طلبكِ الآن قيد المراجعة، وسيتم إرسال الفاتورة وتفاصيل التأكيد على واتساب قريباً.'
-                  : 'Thank you for shopping at Rawaq. Your order is under review, and details will be sent to your WhatsApp shortly.'}
+                  ? 'رح نلفّ طلبيتك ببقجة ونبعتلك رسالة لما تطلع مع المندوب.'
+                  : 'We will wrap your order in a bundle and message you when it leaves with the courier.'}
               </p>
             </div>
 
@@ -575,7 +575,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
               <div className="space-y-4">
                 <div className="border-b border-stone-150 pb-3">
                   <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 1: التعريف بالمنصة' : 'Article 1: Platform Definition'}</h4>
-                  <p className="text-xs text-stone-600">{isAr ? 'رَواق منصة إلكترونية أردنية متعددة الموردين، تتيح للعملاء شراء منتجات متنوعة من محلات وموردين مستقلين عبر موقع إلكتروني موحد، وتتولى تنظيم الفواتير والتجهيز وخدمة العملاء.' : 'Rawaq is a Jordanian multi-vendor platform connecting customers with curated merchants.'}</p>
+                  <p className="text-xs text-stone-600">{isAr ? 'بُقجة منصة إلكترونية أردنية متعددة الموردين، تتيح للعملاء شراء منتجات متنوعة من محلات وموردين مستقلين عبر موقع إلكتروني موحد، وتتولى تنظيم الفواتير والتجهيز وخدمة العملاء.' : 'Buqja is a Jordanian multi-vendor platform connecting customers with curated merchants.'}</p>
                 </div>
 
                 <div className="border-b border-stone-150 pb-3">
@@ -585,7 +585,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
 
                 <div className="border-b border-stone-150 pb-3">
                   <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 3: سياسة فتح المنتجات واستخدامها' : 'Article 3: Opened Products Policy'}</h4>
-                  <p className="text-xs text-stone-600">{isAr ? 'لا تقبل رَواق الإرجاع الاختياري للمنتجات المستخدمة أو منزوعة أختام الحماية أو التغليف الصحي، خصوصاً مستحضرات التجميل والعطور، مع حفظ حقوق العيوب المصنعية قانوناً.' : 'Opened or used cosmetic and fragrance items cannot be voluntarily returned.'}</p>
+                  <p className="text-xs text-stone-600">{isAr ? 'لا تقبل بُقجة الإرجاع الاختياري للمنتجات المستخدمة أو منزوعة أختام الحماية أو التغليف الصحي، خصوصاً مستحضرات التجميل والعطور، مع حفظ حقوق العيوب المصنعية قانوناً.' : 'Opened or used cosmetic and fragrance items cannot be voluntarily returned.'}</p>
                 </div>
 
                 <div className="border-b border-stone-150 pb-3">
@@ -595,7 +595,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
 
                 <div className="border-b border-stone-150 pb-3">
                   <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 5: إجراءات الشكاوى والتوصيل' : 'Article 5: Complaints & Delivery'}</h4>
-                  <p className="text-xs text-stone-600">{isAr ? 'يتم التوصيل عبر شركات معتمدة، ويُرجى التواصل مع خدمة عملاء رَواق برقم الطلب والصور لأي شكوى لسرعة معالجتها.' : 'Deliveries handled by licensed couriers; support available via WhatsApp.'}</p>
+                  <p className="text-xs text-stone-600">{isAr ? 'يتم التوصيل عبر شركات معتمدة، ويُرجى التواصل مع خدمة عملاء بُقجة برقم الطلب والصور لأي شكوى لسرعة معالجتها.' : 'Deliveries handled by licensed couriers; support available via WhatsApp.'}</p>
                 </div>
 
                 <div>

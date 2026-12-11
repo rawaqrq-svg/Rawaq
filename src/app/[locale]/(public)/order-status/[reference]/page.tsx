@@ -100,7 +100,7 @@ export default async function OrderStatusPage({
         <div className="flex items-center justify-between text-xs text-stone-500">
           <Link href={`/${locale}/shop`} className="hover:text-stone-900 flex items-center gap-1 font-bold">
             <ArrowRight className={`w-3.5 h-3.5 ${isAr ? '' : 'rotate-180'}`} />
-            <span>{isAr ? 'متابعة التسوق في رَواق' : 'Continue Shopping'}</span>
+            <span>{isAr ? 'متابعة التسوق في بُقجة' : 'Continue Shopping'}</span>
           </Link>
           <span className="font-mono">{new Date(order.createdAt).toLocaleDateString('ar-JO')}</span>
         </div>

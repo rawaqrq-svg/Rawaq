@@ -43,7 +43,7 @@ export default function WishlistPage({ params }: { params: Promise<{ locale: str
           <div className="rounded-3xl border border-line bg-white p-16 text-center shadow-sm">
             <span aria-hidden="true" className="block text-6xl text-brand/30 mb-6">✦</span>
             <h2 className="text-2xl font-bold text-ink mb-3">{isAr ? 'القائمة فارغة' : 'Your wishlist is empty'}</h2>
-            <p className="text-ink-muted mb-8">{isAr ? 'اكتشفي مجموعة رَواق الرائعة.' : 'Discover the beautiful Rawaq collection.'}</p>
+            <p className="text-ink-muted mb-8">{isAr ? 'في كتير أشياء حلوة بتستناكي.' : 'Lots of lovely things are waiting for you.'}</p>
             <Link href={`/${locale}/shop`} className="btn-rawaq-primary">{isAr ? 'تسوّقي الآن' : 'Shop Now'}</Link>
           </div>
         ) : (

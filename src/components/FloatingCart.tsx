@@ -35,7 +35,7 @@ export function FloatingCart({ locale = 'ar', rewardRule }: { locale?: string, r
 
   const copy = isAr
     ? {
-        rewardLabel: rewardNameAr, checkout: 'إتمام الطلب',
+        rewardLabel: rewardNameAr, checkout: 'كمّلي الطلب',
         unlockedMessage: `تهانينا! ${rewardNameAr}`,
         reachedMessage: `طلبك مؤهل للحصول على ${rewardNameAr}`,
         addForReward: 'أضيفي', remaining: 'فقط', forReward: `للحصول على ${rewardNameAr}`,

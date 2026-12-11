@@ -72,7 +72,7 @@ export function StoreLocationSection({ settings }: StoreLocationSectionProps) {
             {isAr ? 'موقعنا الرسمي' : 'Our Showroom'}
           </span>
           <h2 className="text-2xl md:text-3xl font-bold font-heading text-ink">
-            {isAr ? 'تفضل بزيارة معرض فيلورا بيوتي' : 'Visit Velora Beauty Store'}
+            {isAr ? 'تفضلي زورينا بمعرض بُقجة' : 'Visit the Buqja Store'}
           </h2>
           <div className="w-16 h-1 bg-[var(--color-champagne-600)] mx-auto rounded-full" />
         </div>
@@ -146,7 +146,7 @@ export function StoreLocationSection({ settings }: StoreLocationSectionProps) {
               <>
                 {/* Lazy loaded Iframe with guaranteed native red pin */}
                 <iframe
-                  title={isAr ? 'خريطة موقع معرض فيلورا بيوتي' : 'Velora Beauty Store Map'}
+                  title={isAr ? 'خريطة موقع معرض بُقجة' : 'Buqja Store Map'}
                   src={`https://maps.google.com/maps?q=${settings.latitude},${settings.longitude}&hl=${locale}&z=${settings.mapZoom || 15}&output=embed`}
                   width="100%"
                   height="100%"

@@ -88,7 +88,7 @@ export function ProductReviews({
           onClick={() => setShowForm(!showForm)}
           className="btn-rawaq-primary w-full md:w-auto justify-center"
         >
-          {isAr ? 'أضف تقييمك' : 'Write a Review'}
+          {isAr ? 'احكيلنا رأيك' : 'Write a Review'}
         </button>
       </div>
 
@@ -102,7 +102,7 @@ export function ProductReviews({
       {showForm && (
         <form onSubmit={handleSubmit} className="bg-white border border-line shadow-[0_4px_24px_rgba(138,28,43,.04)] p-8 rounded-2xl mb-12 space-y-6">
           <h3 className="font-bold font-heading text-2xl text-ink mb-2">
-            {isAr ? 'شاركنا رأيك' : 'Share Your Thoughts'}
+            {isAr ? 'شاركينا رأيك' : 'Share Your Thoughts'}
           </h3>
           
           {error && <div className="text-ink bg-brand/5 p-3 rounded-lg text-sm border border-brand/20 font-bold">{error}</div>}

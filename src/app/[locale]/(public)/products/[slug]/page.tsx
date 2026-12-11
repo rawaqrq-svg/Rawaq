@@ -50,27 +50,27 @@ export async function generateMetadata({
 
   const name = isAr ? product.nameAr : product.nameEn;
   const description = product.shortDescription || (isAr
-    ? `${product.nameAr} من رَواق.`
-    : `${product.nameEn} from Rawaq.`);
+    ? `${product.nameAr} من بُقجة.`
+    : `${product.nameEn} from Buqja.`);
   const rawImageUrl = normalizeMediaUrl(product.images[0]?.url?.replace('local://', '/'));
   const imageUrl = rawImageUrl
     ? (BASE_URL && rawImageUrl.startsWith('/') ? `${BASE_URL}${rawImageUrl}` : rawImageUrl)
     : BASE_URL ? `${BASE_URL}/opengraph-image.png` : '/opengraph-image.png';
 
   return {
-    title: `${name} | رَواق`,
+    title: `${name} | بُقجة`,
     description,
     keywords: [
       name,
-      'رَواق',
+      'بُقجة',
       product.category?.name || '',
       'جمال وأزياء',
-      'Rawaq',
+      'Buqja',
     ],
     ...(BASE_URL ? { alternates: { canonical: `${BASE_URL}/${locale}/products/${slug}`, languages: { ar: `${BASE_URL}/ar/products/${slug}`, en: `${BASE_URL}/en/products/${slug}` } } } : {}),
     openGraph: {
       type: 'article',
-      title: `${name} | رَواق`,
+      title: `${name} | بُقجة`,
       description,
       ...(BASE_URL ? { url: `${BASE_URL}/${locale}/products/${slug}` } : {}),
       locale: isAr ? 'ar_JO' : 'en_US',
@@ -85,7 +85,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${name} | رَواق`,
+      title: `${name} | بُقجة`,
       description,
       ...(BASE_URL || imageUrl.startsWith('http') ? { images: [imageUrl] } : {}),
     },
@@ -199,7 +199,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image: mainImageUrl,
     brand: {
       '@type': 'Brand',
-      name: 'Rawaq',
+      name: 'Buqja',
     },
     category: product.category?.name,
     ...(BASE_URL ? { url: `${BASE_URL}/${locale}/products/${product.slug}` } : {}),
@@ -211,7 +211,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       name: v.name,
       seller: {
         '@type': 'Organization',
-        name: 'Rawaq',
+        name: 'Buqja',
       },
     })),
   };

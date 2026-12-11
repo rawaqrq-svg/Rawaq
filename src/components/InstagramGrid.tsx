@@ -1,7 +1,7 @@
 import { getCMSContent } from '@/lib/cms';
 
 /**
- * InstagramGrid — القسم 11: مجتمع رَواق
+ * InstagramGrid — القسم 11: مجتمع بُقجة
  * يعرض صوراً من CMS (يُضاف يدوياً من لوحة التحكم)
  */
 export async function InstagramGrid({ locale }: { locale: string }) {
@@ -23,9 +23,9 @@ export async function InstagramGrid({ locale }: { locale: string }) {
     <section className="bg-bg py-14 sm:py-20" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-10 text-center">
-          <span className="rawaq-eyebrow">{isAr ? 'مجتمع رَواق' : 'RAWAQ COMMUNITY'}</span>
+          <span className="rawaq-eyebrow">{isAr ? 'بنات بُقجة' : 'BUQJA GIRLS'}</span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-ink">
-            {isAr ? 'رَواق على إنستغرام' : 'Rawaq on Instagram'}
+            {isAr ? 'بُقجة على إنستغرام' : 'Buqja on Instagram'}
           </h2>
           {data.handle && (
             <p className="mt-2 text-sm text-ink-muted">@{data.handle}</p>
@@ -42,7 +42,7 @@ export async function InstagramGrid({ locale }: { locale: string }) {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative aspect-square overflow-hidden rounded-[1rem] bg-line"
-              aria-label={photo.alt || (isAr ? 'صورة رَواق على إنستغرام' : 'Rawaq on Instagram')}
+              aria-label={photo.alt || (isAr ? 'صورة بُقجة على إنستغرام' : 'Buqja on Instagram')}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

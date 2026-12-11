@@ -14,8 +14,8 @@ import type { Metadata } from 'next';
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: 'رَواق | أناقة من روح الأصالة',
-  description: 'اكتشفي رَواق — عالم من العطور والتجميل والأزياء الأردنية. تسوقي بثقة من مجموعات مختارة بعناية لتناسب جمالكِ وأسلوبكِ.',
+  title: { absolute: 'بُقجة | كل زينتك بصُرّة وحدة' },
+  description: 'بُقجة متجر أونلاين للميكب والعطور ومستلزمات البنت في الأردن. توصيل لكل المحافظات، والدفع عند الاستلام، وكل طلب بيوصلك ملفوف ببقجة.',
 };
 
 export default async function StoreFrontPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -41,7 +41,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
         variants: { where: { isActive: true }, orderBy: { price: 'asc' }, take: 1 },
       },
     }),
-    // الأقسام الرئيسية في رَواق
+    // الأقسام الرئيسية في بُقجة
     prisma.category.findMany({
       where: { isVisible: true, parentId: null },
       take: 6,
@@ -73,7 +73,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
       <HeroCarousel slides={slides as any} settings={carouselSettings} />
 
       {/* ═══════════════════════════════════════════
-          04 — اكتشفي عالم رَواق (Categories)
+          04 — اكتشفي عالم بُقجة (Categories)
       ═══════════════════════════════════════════ */}
       {categories.length > 0 && (
         <section className="bg-bg py-14 sm:py-20 relative overflow-hidden">
@@ -82,11 +82,11 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
             <div className="mb-12 text-center">
               <span className="rawaq-eyebrow">{isAr ? 'اكتشفي تشكيلاتنا' : 'DISCOVER OUR WORLD'}</span>
               <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">
-                {isAr ? 'عالم رَواق، تفاصيل تشبهكِ' : 'Find your expression'}
+                {isAr ? 'كل زينتك بصُرّة وحدة' : 'All your beauty in one bundle'}
               </h2>
               <p className="mt-3 text-sm text-ink-muted max-w-md mx-auto leading-7">
                 {isAr
-                  ? 'من لمسات الجمال اليومية إلى القطع التي تحمل روح الأصالة، اكتشفي ما يليق بذوقكِ.'
+                  ? 'ميكب وعطور وعناية، كل اللي بتحبيه مجموع بمطرح واحد. نقّي اللي بيشبهك.'
                   : 'From everyday beauty to pieces that carry the spirit of heritage — discover what suits your taste.'}
               </p>
               <div className="mx-auto mt-4 h-px w-10 bg-brand" />
@@ -119,7 +119,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
                     {/* Content */}
                     <div className="absolute inset-0 flex flex-col justify-end p-4 text-center z-10">
                       <span className="block text-[8px] sm:text-[9px] font-bold tracking-[0.2em] text-linen uppercase mb-1 opacity-80 group-hover:opacity-100 transition-opacity">
-                        {isAr ? 'تشكيلة رَواق' : 'COLLECTION'}
+                        {isAr ? 'تشكيلة بُقجة' : 'COLLECTION'}
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-white drop-shadow-md group-hover:scale-105 transition-transform duration-400">
                         {cat.name}
@@ -146,15 +146,15 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
       <BestSellersSection locale={locale} />
 
       {/* ═══════════════════════════════════════════
-          06 — مختارات رَواق (Curated Picks)
+          06 — مختارات بُقجة (Curated Picks)
       ═══════════════════════════════════════════ */}
       {featured.length > 0 && (
         <ProductSection
-          title={isAr ? 'مختارات رَواق' : 'Rawaq selections'}
-          eyebrow={isAr ? 'اختيرت لكِ، بكل عناية' : 'CURATED WITH CARE'}
+          title={isAr ? 'اختيارات بُقجة' : 'Buqja picks'}
+          eyebrow={isAr ? 'نقّيناها إلك' : 'BUQJA PICKS'}
           description={isAr
-            ? 'قطع منتقاة بعناية تعكس ذوق رَواق وتناسب تفاصيل يومكِ.'
-            : 'Pieces selected to reflect the taste of Rawaq and suit your everyday details.'}
+            ? 'نقّيناها بذوق بنت البلد، عشان تلاقي اللي بيناسبك بسرعة.'
+            : 'Picked with care to suit your everyday.'}
           products={featured}
           locale={locale}
           bg="bg-blush/30"
@@ -172,16 +172,16 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
           <div className="grid md:grid-cols-[1fr_auto] gap-10 items-center">
             {/* Text */}
             <div className="max-w-xl">
-              <span className="rawaq-eyebrow text-linen">{isAr ? 'من تراثنا' : 'OUR HERITAGE'}</span>
+              <span className="rawaq-eyebrow text-linen">{isAr ? 'من إيد الأم' : 'OUR HERITAGE'}</span>
               <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.3]">
-                {isAr ? 'من تراثنا…' : 'From our heritage…'}
+                {isAr ? 'كل زينتك' : 'All your beauty'}
                 <br />
-                <span className="text-linen">{isAr ? 'إلى جمالكِ' : 'to your beauty'}</span>
+                <span className="text-linen">{isAr ? 'بصُرّة وحدة' : 'in one bundle'}</span>
               </h2>
               <p className="mt-6 text-base sm:text-lg leading-8 text-white/70 max-w-lg">
                 {isAr
-                  ? 'في كل تفصيلة من رَواق، نبحث عن ذلك التوازن الجميل بين ما نحمله من أصالة، وما نختاره لأنفسنا اليوم.'
-                  : 'In every Rawaq detail, we seek the beautiful balance between the heritage we carry and the choices we make today.'}
+                  ? 'زمان كانت الأم تجمع جهاز بنتها ببقجة مطرزة بإيدها. إحنا رجّعنا الفكرة، وكل طلبية بتوصلك ملفوفة كأنها هدية من الأهل.'
+                  : 'Mothers used to gather a bride\'s treasures in a hand-embroidered bundle. Every Buqja order arrives wrapped like a gift from home.'}
               </p>
               {/* Tatreez divider */}
               <TatreezBand color="saffron" className="my-7 max-w-[200px]" />
@@ -206,8 +206,8 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
       ═══════════════════════════════════════════ */}
       {latest.length > 0 && (
         <ProductSection
-          title={isAr ? 'وصل حديثاً إلى رَواق' : 'Just arrived'}
-          eyebrow={isAr ? 'الأحدث في رَواق' : 'NEW AT RAWAQ'}
+          title={isAr ? 'وصل جديد' : 'Just arrived'}
+          eyebrow={isAr ? 'جديد بُقجة' : 'NEW AT BUQJA'}
           products={latest}
           locale={locale}
           bg="bg-bg"
@@ -220,29 +220,29 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
       <OffersSection locale={locale} />
 
       {/* ═══════════════════════════════════════════
-          10 — لماذا رَواق؟ (Why Rawaq)
+          10 — لماذا بُقجة؟ (Why Buqja)
       ═══════════════════════════════════════════ */}
       <section className="bg-white py-14 sm:py-20 relative" dir={isAr ? 'rtl' : 'ltr'}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 text-center">
-            <span className="rawaq-eyebrow">{isAr ? 'لماذا رَواق' : 'WHY RAWAQ'}</span>
+            <span className="rawaq-eyebrow">{isAr ? 'ليش بُقجة؟' : 'WHY BUQJA'}</span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">
-              {isAr ? 'خدمة وثقة ومساعدة' : 'Service, trust & care'}
+              {isAr ? 'دلال من أول الطلب لآخره' : 'Service, trust & care'}
             </h2>
             <div className="mx-auto mt-4 h-px w-12 bg-accent" />
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {(isAr ? [
-              { icon: '✦', title: 'اختيارات متنوعة', text: 'عطور وتجميل وأزياء أردنية — كل ما يشبهكِ في مكان واحد.' },
-              { icon: '◇', title: 'روح أردنية أصيلة', text: 'تصاميم مستوحاة من التراث الأردني والتطريز الجميل.' },
-              { icon: '❋', title: 'تواصل سهل ومباشر', text: 'نحن هنا عبر واتساب وإنستغرام لمساعدتكِ في أي وقت.' },
-              { icon: '◉', title: 'سياسة واضحة', text: 'أسعار واضحة وشروط استبدال وإرجاع مفهومة بدون تعقيد.' },
+              { icon: '✦', title: 'توصيل لكل الأردن', text: 'من عمّان للعقبة، طلبيتك بتوصلك لباب البيت.' },
+              { icon: '◇', title: 'الدفع عند الاستلام', text: 'ما بتدفعي إشي إلا لما تمسكي طلبيتك بإيدك.' },
+              { icon: '❋', title: 'منتجات أصلية', text: 'بنختارها وحدة وحدة، وأسعارنا واضحة.' },
+              { icon: '◉', title: 'كل طلب ملفوف ببقجة', text: 'بيوصلك مرتب ومدلّل، كأنه هدية من الأهل.' },
             ] : [
-              { icon: '✦', title: 'A considered edit', text: 'Perfumes, beauty & Jordanian fashion — everything that feels like you.' },
-              { icon: '◇', title: 'Jordanian spirit', text: 'Designs inspired by Jordanian embroidery and local heritage.' },
-              { icon: '❋', title: 'Direct support', text: 'We\'re here on WhatsApp and Instagram to help whenever you need.' },
-              { icon: '◉', title: 'Clear policies', text: 'Honest prices and straightforward exchange & return terms.' },
+              { icon: '✦', title: 'Delivery across Jordan', text: 'From Amman to Aqaba, right to your door.' },
+              { icon: '◇', title: 'Cash on delivery', text: 'Pay only when your order is in your hands.' },
+              { icon: '❋', title: 'Authentic products', text: 'Chosen one by one, with clear prices.' },
+              { icon: '◉', title: 'Wrapped in a bundle', text: 'Every order arrives wrapped like a gift from home.' },
             ]).map(({ icon, title, text }) => (
               <article
                 key={title}
@@ -265,7 +265,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
       </section>
 
       {/* ═══════════════════════════════════════════
-          11 — مجتمع رَواق (Instagram)
+          11 — مجتمع بُقجة (Instagram)
       ═══════════════════════════════════════════ */}
       <InstagramGrid locale={locale} />
 
@@ -356,7 +356,7 @@ function ProductSection({
         ) : (
           <div className="rounded-2xl border border-dashed border-line bg-bg px-6 py-16 text-center">
             <span aria-hidden="true" className="block text-4xl text-brand/40 mb-4">✦</span>
-            <p className="text-ink-muted">{isAr ? 'تُجهّز رَواق مختاراتها الجديدة قريباً.' : 'New selections coming soon.'}</p>
+            <p className="text-ink-muted">{isAr ? 'تُجهّز بُقجة مختاراتها الجديدة قريباً.' : 'New selections coming soon.'}</p>
           </div>
         )}
 

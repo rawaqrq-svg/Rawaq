@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'سياسة الخصوصية | رَواق' : 'Privacy Policy | Rawaq',
+    title: isAr ? 'سياسة الخصوصية | بُقجة' : 'Privacy Policy | Buqja',
   };
 }
 
@@ -17,7 +17,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const defaultPrivacy = {
     titleAr: 'سياسة الخصوصية',
     titleEn: 'Privacy Policy',
-    contentAr: `في رَواق، نلتزم بحماية خصوصية زوارنا وعملائنا.
+    contentAr: `في بُقجة، نلتزم بحماية خصوصية زوارنا وعملائنا.
 
 **المعلومات التي نجمعها:**
 - نجمع المعلومات الأساسية مثل الاسم، رقم الهاتف، وعنوان التوصيل عند إجراء طلب.
@@ -29,7 +29,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
 **حماية البيانات:**
 - لا نقوم ببيع أو مشاركة معلوماتك الشخصية مع أطراف ثالثة إلا لغايات توصيل الطلبات (مثل شركات الشحن المعتمدة لدينا).`,
-    contentEn: `At Rawaq, we are committed to protecting the privacy of our visitors and customers.
+    contentEn: `At Buqja, we are committed to protecting the privacy of our visitors and customers.
 
 **Information We Collect:**
 - We collect essential information such as name, phone number, and delivery address when you place an order.

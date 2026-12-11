@@ -4,8 +4,8 @@ import { TatreezDiamond, TatreezEmbroideryIcon } from '@/components/RawaqMotifs'
 import { BuqjaLogo } from '@/components/BuqjaLogo';
 
 export const metadata: Metadata = {
-  title: 'قصتنا | رَواق — أناقة من روح الأصالة',
-  description: 'تعرّفي على قصة رَواق وروحها المستوحاة من الأردن الجميل — من التراث إلى الجمال المعاصر.',
+  title: 'قصتنا',
+  description: 'قصة بُقجة: متجر بيجمعلك كل زينتك بصُرّة وحدة، من الميكب والعطور ومستلزمات العناية.',
 };
 
 export const revalidate = 86400;
@@ -41,44 +41,44 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         {/* المحتوى التحريري الرئيسي */}
         <div className="relative z-10 mx-auto w-full max-w-4xl px-5 sm:px-8 py-20 text-center">
           <span className="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-accent/40 bg-accent/15 text-linen text-xs font-bold tracking-[0.25em] uppercase shadow-sm">
-            ✦ {isAr ? 'هوية رَواق' : 'THE ESSENCE OF RAWAQ'} ✦
+            ✦ {isAr ? 'قصة بُقجة' : 'THE STORY OF BUQJA'} ✦
           </span>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.25] mb-6 font-heading">
-            {isAr ? 'رَواق...' : 'Rawaq...'}
+            {isAr ? 'بُقجة...' : 'Buqja...'}
             <br />
             <span className="text-linen">
-              {isAr ? 'أناقة من روح الأصالة' : 'Elegance rooted in heritage'}
+              {isAr ? 'كل زينتك بصُرّة وحدة' : 'All your beauty in one bundle'}
             </span>
           </h1>
           <p className="text-base sm:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed font-light">
             {isAr
-              ? 'هناك جمال لا يرتبط بزمن، وأصالة تبقى ناضرة مهما تغيّرت تفاصيل الحياة.'
-              : 'There is a beauty untethered from time, and an authenticity that endures through every change.'}
+              ? 'من بقجة أمك لبقجتك: كل إشي غالي، مجموع ومرتب بمطرح واحد.'
+              : 'From your mother\'s bundle to yours: everything precious, gathered in one place.'}
           </p>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          المشهد 02 — لماذا رَواق؟ (الفلسفة والبداية)
+          المشهد 02 — لماذا بُقجة؟ (الفلسفة والبداية)
       ═══════════════════════════════════════════════════ */}
       <section className="bg-linen py-20 sm:py-28 relative">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-          <span className="rawaq-eyebrow text-brand">{isAr ? 'فلسفتنا' : 'OUR PHILOSOPHY'}</span>
+          <span className="rawaq-eyebrow text-brand">{isAr ? 'الحكاية' : 'THE STORY'}</span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-[1.35] font-heading">
-            {isAr ? 'لماذا رَواق؟' : 'Why Rawaq?'}
+            {isAr ? 'ليش بُقجة؟' : 'Why Buqja?'}
           </h2>
           <div className="mx-auto my-7 h-px w-14 bg-accent" />
 
           <div className="space-y-6 text-ink text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
             <p className="font-medium text-lg sm:text-xl text-ink">
               {isAr
-                ? 'نؤمن بأن الأناقة لا تحتاج إلى الصخب لتترك أثراً، وأن أجمل التفاصيل هي تلك التي تنبع من الهوية وتعبّر عنكِ بكل هدوء.'
-                : 'We believe elegance needs no noise to leave an impression; the most enduring details are those rooted in identity, expressing who you are with calm grace.'}
+                ? 'زمان، كانت الأم الأردنية تجمع جهاز بنتها ببقجة قماش مطرزة بإيدها، فيها الأواعي والعطر والكحل وكل إشي غالي.'
+                : 'Jordanian mothers used to gather their daughter\'s trousseau in a cloth bundle they embroidered by hand: her clothes, perfume, kohl and everything precious.'}
             </p>
             <p className="text-ink-muted">
               {isAr
-                ? 'في رَواق، نستلهم من ماضينا دفئه وسكينته، ومن حاضرنا حيويته وذوقه الرفيع، لنمنحكِ تجربة تسوق أردنية راقية، يشعر فيها كل اختيار بأنه صُنع ليليق بكِ.'
-                : 'At Rawaq, we draw warmth and serenity from our heritage, and modern refinement from the present, offering an authentic Jordanian shopping experience where every detail feels crafted for you.'}
+                ? 'بُقجة بترجّع هالفكرة: متجر بيجمعلك كل زينتك بصُرّة وحدة، من الميكب والعطور ومستلزمات العناية. بنختارلك المنتجات بذوق بنت البلد، وبنلفّ كل طلبية ببقجة كأنها هدية من الأهل.'
+                : 'Buqja brings that idea back: one store that gathers all your beauty in one bundle — makeup, perfume and care. We choose each product with a local eye and wrap every order like a gift from home.'}
             </p>
           </div>
         </div>
@@ -94,19 +94,19 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className={isAr ? 'order-1' : 'order-2'}>
               <span className="rawaq-eyebrow text-brand">{isAr ? 'جذورنا' : 'OUR ROOTS'}</span>
               <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-ink leading-[1.35] font-heading">
-                {isAr ? 'من أرضنا نستمد الإلهام' : 'Inspired by our land'}
+                {isAr ? 'غرزة من تراثنا' : 'A stitch from our heritage'}
               </h2>
               <div className="my-6 h-px w-12 bg-accent" />
               <div className="space-y-5 text-ink-muted leading-relaxed text-base sm:text-lg">
                 <p>
                   {isAr
-                    ? 'من حجارة عمّان الدافئة، وأشجار الزيتون الممتدة عبر تلالها، ومن الأقواس الحجرية التي تحتضن بيوتنا القديمة، وفنون التطريز التي طرزتها أيدي الأمهات جيلاً بعد جيل؛ هنا تولد روح رَواق.'
-                    : 'From the warm limestone of Amman, the olive groves across our hills, the stone arches framing historic homes, and the embroidery woven with patience across generations; this is where the spirit of Rawaq is born.'}
+                    ? 'التطريز الأردني مش بس زينة. كل غرزة فيه قعدة حلوة، وصبر أم، وحكاية بتنتقل من جيل لجيل. ومن هون أخذت بُقجة شكلها.'
+                    : 'Jordanian tatreez is more than decoration. Every stitch holds a mother\'s patience and a story passed down. That is where Buqja gets its shape.'}
                 </p>
                 <p className="text-sm sm:text-base text-ink-muted">
                   {isAr
-                    ? 'الأصالة بالنسبة لنا ليست ذكرى عابرة، بل هي نبض حيّ نحمله في جودة المنتجات، ونعومة الألوان، واحترام ذوق المرأة التي تبحث عن الفخامة الحقيقية.'
-                    : 'Heritage for us is never just a memory; it is an active pulse carried through product quality, harmonious colors, and a deep appreciation for the woman seeking true refinement.'}
+                    ? 'وعشان هيك بنهتم بالتفاصيل: منتج أصلي، سعر واضح، ولفّة بتفرّح القلب.'
+                    : 'So we care about the details: authentic products, clear prices and wrapping that makes you smile.'}
                 </p>
               </div>
             </div>
@@ -119,10 +119,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   <TatreezDiamond className="w-full h-full" />
                 </div>
                 <h3 className="font-heading font-bold text-lg mb-1 text-linen">
-                  {isAr ? 'معمار الحجر' : 'Stone Heritage'}
+                  {isAr ? 'قماشة البقجة' : 'The Bundle'}
                 </h3>
                 <p className="text-xs text-white/80 leading-relaxed max-w-[180px]">
-                  {isAr ? 'دفء الحجر الأردني وأقواسه التاريخية' : 'Warmth of Jordanian stone arches'}
+                  {isAr ? 'بتلمّ كل إشي غالي عليكي' : 'Holds everything dear to you'}
                 </p>
               </div>
 
@@ -135,7 +135,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   {isAr ? 'خيوط التطريز' : 'Living Embroidery'}
                 </h3>
                 <p className="text-xs text-ink-muted leading-relaxed max-w-[180px]">
-                  {isAr ? 'أناقة الحرفة وذاكرة المكان' : 'Craftsmanship and cultural memory'}
+                  {isAr ? 'غرزة بإيد وحكاية بقلب' : 'Craftsmanship and cultural memory'}
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <span className="hidden sm:inline-block h-px w-24 bg-accent/40" />
           <span className="flex items-center gap-2">
             <span className="text-brand font-bold">✦</span>
-            <span>{isAr ? 'غرزة تروي حكاية، وقوس يعانق الأصالة' : 'Every stitch tells a story, every arch holds identity'}</span>
+            <span>{isAr ? 'كل غرزة إلها حكاية' : 'Every stitch tells a story'}</span>
             <span className="text-brand font-bold">✦</span>
           </span>
           <span className="hidden sm:inline-block h-px w-24 bg-accent/40" />
@@ -172,39 +172,33 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             {/* Elements Description */}
             <div>
-              <span className="rawaq-eyebrow text-brand">{isAr ? 'رمزية الهوية' : 'OUR IDENTITY'}</span>
+              <span className="rawaq-eyebrow text-brand">{isAr ? 'شو بيهمنا' : 'OUR VALUES'}</span>
               <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-ink leading-[1.35] font-heading">
-                {isAr ? 'في شعارنا حكاية' : 'A story in our mark'}
+                {isAr ? 'أصالة · دفا · ثقة' : 'Authentic · Warm · Trusted'}
               </h2>
               <div className="my-6 h-px w-12 bg-accent" />
               <p className="text-ink-muted leading-relaxed mb-8 text-base sm:text-lg">
                 {isAr
-                  ? 'يجمع شعار رَواق الرسمي بين ثلاثة رموز أصيلة تختزل علاقتنا بالأرض والمعمار والمستقبل:'
-                  : 'The official Rawaq mark unites three enduring symbols reflecting our connection to the land, architecture, and future:'}
+                  ? 'شعارنا صُرّة معقودة وعليها غرزة تطريز، وفيها ثلاث أشياء ما بنتنازل عنها:'
+                  : 'Our mark is a tied bundle with a cross-stitch, standing for three things we hold to:'}
               </p>
 
               <div className="grid sm:grid-cols-3 gap-5">
                 {[
                   {
                     icon: <TatreezDiamond className="w-9 h-9" />,
-                    title: isAr ? 'القوس المعماري' : 'The Arch',
-                    desc: isAr
-                      ? 'يستحضر فناء البيت الأردني ورَواقه، حيث تتلاقى التهوية والضوء والسكينة والمداميك التاريخية.'
-                      : 'Recalling the traditional Jordanian portico (Rawaq) filled with light and calm.',
+                    title: isAr ? 'أصالة' : 'Authentic',
+                    desc: isAr ? 'منتجات مختارة بذوق بنت البلد.' : 'Products chosen with a local eye.',
                   },
                   {
                     icon: <TatreezDiamond className="w-9 h-9" />,
-                    title: isAr ? 'غصن الزيتون' : 'The Olive Branch',
-                    desc: isAr
-                      ? 'رمز النقاء والبركة والوفاء للأرض، يعبّر عن استمرارية الجمال عبر العصور وخير تلالنا.'
-                      : 'A symbol of purity, blessed land, and enduring beauty across centuries.',
+                    title: isAr ? 'دفا' : 'Warm',
+                    desc: isAr ? 'كل طلب بيوصل ملفوف كأنه هدية من الأهل.' : 'Every order arrives wrapped like a gift from home.',
                   },
                   {
                     icon: <TatreezDiamond className="w-9 h-9" />,
-                    title: isAr ? 'النجمة السباعية' : 'The Jordan Star',
-                    desc: isAr
-                      ? 'النجمة السباعية الأردنية الخالدة، لمسة إشراق وتميز تتوّج الهوية وتعلن عن روح معاصرة فخورة بأصلها.'
-                      : 'The radiant seven-pointed Jordan star representing modern distinction proud of its heritage.',
+                    title: isAr ? 'ثقة' : 'Trusted',
+                    desc: isAr ? 'منتجات أصلية وأسعار واضحة وتوصيل بموعده.' : 'Authentic products, clear prices, on-time delivery.',
                   },
                 ].map(({ icon, title, desc }) => (
                   <div
@@ -231,28 +225,28 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
           <span className="rawaq-eyebrow text-brand">{isAr ? 'عالمنا' : 'OUR OFFERING'}</span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-[1.35] font-heading">
-            {isAr ? 'عالم يشبه تفاصيلكِ' : 'A world that matches your details'}
+            {isAr ? 'شو بتلاقي بالبقجة' : 'What is in the bundle'}
           </h2>
           <div className="mx-auto my-7 h-px w-14 bg-accent" />
           <div className="space-y-5 text-ink-muted leading-relaxed max-w-2xl mx-auto text-base sm:text-lg">
             <p>
               {isAr
-                ? 'نرى الأناقة في تناغمها الكامل: في نفحة عطر ترافقكِ طوال اليوم، وفي لمسة عناية ومكياج تبرز جمالكِ الطبيعي، وفي ثوب أو عباية صُممت بذوق أردني راقٍ.'
-                : 'We perceive elegance in its complete harmony: in a fragrant note that accompanies you, in a beauty touch that elevates your natural glow, and in an embroidered dress designed with timeless grace.'}
+                ? 'عطر بيضل معك طول اليوم، وميكب بيبيّن حلاكي، وعناية بتدلّل بشرتك وشعرك.'
+                : 'Perfume that stays with you all day, makeup that shows your glow, and care for your skin and hair.'}
             </p>
           </div>
 
           {/* تبويبات سريعة للتصنيفات بحواف ناعمة */}
           <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
             <Link href={`/${locale}/shop`} className="btn-rawaq-filter active">
-              {isAr ? 'تصفحي جميع المجموعات' : 'Explore All Collections'}
+              {isAr ? 'شوفي كل التشكيلة' : 'Explore All Collections'}
             </Link>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          المشهد 06 — الخاتمة والدعوة (لكل يوم تفاصيله... ولكِ رَواقكِ)
+          المشهد 06 — الخاتمة والدعوة (لكل يوم تفاصيله... ولكِ بُقجةكِ)
       ═══════════════════════════════════════════════════ */}
       <section className="bg-brand py-20 sm:py-28 relative overflow-hidden text-white">
         <TatreezDiamond className="absolute -end-20 -bottom-20 w-80 text-white opacity-[0.06] pointer-events-none" />
@@ -260,23 +254,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 text-center">
           <span className="inline-block mb-4 text-linen text-xs font-bold tracking-[0.25em] uppercase">
-            RAWAQ
+            BUQJA
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold text-white leading-[1.35] mb-6 font-heading">
-            {isAr ? 'لكل يوم تفاصيله...' : 'Every day has its details...'}
+            {isAr ? 'جهّزي حالك...' : 'Get ready...'}
             <br />
             <span className="text-linen">
-              {isAr ? 'ولكِ رَواقكِ' : 'and you have Rawaq'}
+              {isAr ? 'وبقجتك علينا' : 'we will wrap the bundle'}
             </span>
           </h2>
           <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed mb-10">
             {isAr
-              ? 'في رَواق، نحتفي بكل سيدة تختار أسلوبها بثقة وتجد جمالها في التفاصيل التي تشبهها.'
-              : 'At Rawaq, we celebrate every woman who defines her style with confidence and finds beauty in the details that feel like her.'}
+              ? 'نقّي اللي بيعجبك، والباقي علينا لحد باب بيتك.'
+              : 'Pick what you love and we will bring it to your door.'}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href={`/${locale}/shop`} className="btn-rawaq-primary bg-white !text-ink hover:bg-linen shadow-xl">
-              {isAr ? 'اكتشفي المجموعة' : 'Discover the collection'}
+              {isAr ? 'عبّي بقجتك' : 'Start your bundle'}
             </Link>
             <Link href={`/${locale}/contact`} className="btn-rawaq-ghost btn-rawaq-ghost--on-dark">
               {isAr ? 'تواصلي معنا' : 'Contact us'}

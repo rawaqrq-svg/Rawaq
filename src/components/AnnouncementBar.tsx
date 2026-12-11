@@ -9,8 +9,8 @@ export async function AnnouncementBar({ locale = 'ar' }: AnnouncementBarProps) {
 
   const data = await getCMSContent('announcement_bar', {
     enabled: true,
-    textAr: 'أهلاً بكِ في رَواق — أناقة من روح الأصالة',
-    textEn: 'Welcome to Rawaq — Elegance rooted in heritage',
+    textAr: 'توصيل لكل محافظات الأردن، والدفع عند الاستلام',
+    textEn: 'Delivery to every governorate in Jordan, cash on delivery',
     linkAr: '',
     linkEn: '',
   });
@@ -30,7 +30,7 @@ export async function AnnouncementBar({ locale = 'ar' }: AnnouncementBarProps) {
       className="w-full bg-brand px-4 py-2.5 text-center sm:py-3"
       dir={isAr ? 'rtl' : 'ltr'}
       role="region"
-      aria-label={isAr ? 'إعلان رَواق' : 'Rawaq announcement'}
+      aria-label={isAr ? 'إعلان بُقجة' : 'Buqja announcement'}
     >
       {safeLink ? (
         <a

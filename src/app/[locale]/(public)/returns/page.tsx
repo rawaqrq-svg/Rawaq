@@ -6,10 +6,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'سياسة الاستبدال والإرجاع | رَواق' : 'Returns & Exchange Policy | Rawaq',
+    title: isAr ? 'سياسة الاستبدال والإرجاع | بُقجة' : 'Returns & Exchange Policy | Buqja',
     description: isAr
-      ? 'سياسة الاستبدال والإرجاع الرسمية لمتجر رَواق وضوابط فتح المنتجات وحماية المستهلك وفق القانون الأردني.'
-      : 'Official returns and exchange policy for Rawaq under Jordanian Consumer Protection Laws.',
+      ? 'سياسة الاستبدال والإرجاع الرسمية لمتجر بُقجة وضوابط فتح المنتجات وحماية المستهلك وفق القانون الأردني.'
+      : 'Official returns and exchange policy for Buqja under Jordanian Consumer Protection Laws.',
   };
 }
 
@@ -20,12 +20,12 @@ export default async function ReturnsPage({ params }: { params: Promise<{ locale
   const defaultReturns = {
     titleAr: 'سياسة الاستبدال والإرجاع وضوابط فتح المنتجات',
     titleEn: 'Returns, Exchanges & Product Opening Policy',
-    contentAr: `رَواق | RAWAQ
+    contentAr: `بُقجة | BUQJA
 سياسة الاستبدال والإرجاع الرسمية وضوابط فتح المنتجات
 الإصدار: JO-2026-v1.0 (المتوافق مع قانون حماية المستهلك الأردني رقم 7 لسنة 2017)
 
 أولاً: سياسة فتح المنتجات والاستخدام (الحماية الصحية وضمان الجودة)
-حرصاً على سلامة وصحة عملائنا الكرام، لا تقبل رَواق طلبات الإرجاع أو الاستبدال الاختيارية للمنتجات التي تم:
+حرصاً على سلامة وصحة عملائنا الكرام، لا تقبل بُقجة طلبات الإرجاع أو الاستبدال الاختيارية للمنتجات التي تم:
 1. استخدامها أو تجربتها بأي شكل من الأشكال.
 2. نزع أختام الحماية أو الغلاف البلاستيكي أو التغليف الصحي المفرغ من الهواء الخاص بها.
 3. إحداث أي تغيير أو تلف في علبتها أو حالتها الأصلية المسلمة.
@@ -38,17 +38,17 @@ export default async function ReturnsPage({ params }: { params: Promise<{ locale
 - لا يُعتبر مجرد فتح صندوق الشحن الخارجي سبباً لرفض الإرجاع القانوني إذا كان فتح الصندوق ضرورياً لاكتشاف العيب أو عدم المطابقة.
 
 ثالثاً: خطوات تقديم طلب الإرجاع أو الشكوى
-1. التواصل مع فريق خدمة عملاء رَواق الرسمي عبر واتساب أو قنوات الاتصال المعتمدة.
+1. التواصل مع فريق خدمة عملاء بُقجة الرسمي عبر واتساب أو قنوات الاتصال المعتمدة.
 2. تزويد الفريق برقم الطلب (#ORD) وتوضيح سبب الطلب مع صور واضحة للمنتج والتغليف.
 3. يُنظم استلام الطرد بالتنسيق مع شركة التوصيل لإجراء الفحص الفني واعتماد القرار النظامي.
 4. تُرد المبالغ المستحقة وفق الآلية المصرفية أو وسيلة الدفع المعتمدة وفق الأنظمة المعمول بها.
 
-رَواق | أناقة من روح الأصالة 🌿`,
-    contentEn: `RAWAQ | Returns, Exchanges & Product Opening Policy
+بُقجة | كل زينتك بصُرّة وحدة 🌿`,
+    contentEn: `BUQJA | Returns, Exchanges & Product Opening Policy
 Edition: JO-2026-v1.0 (Compliant with Jordanian Consumer Protection Law No. 7 of 2017)
 
 1. Opened Products & Hygiene Protection Policy
-For customer health, safety, and hygiene standards, Rawaq does not accept voluntary returns or exchanges for items that have been:
+For customer health, safety, and hygiene standards, Buqja does not accept voluntary returns or exchanges for items that have been:
 - Used or sampled.
 - Had protective, tamper-evident, or hygienic plastic seals removed or breached.
 - Altered from their original delivered condition.
@@ -60,9 +60,9 @@ Under Articles 6 and 7 of the Jordanian Consumer Protection Law No. 7 of 2017:
 - Opening the outer shipping carton does not waive statutory defect rights when necessary to inspect the goods.
 
 3. Return Procedures
-Please reach out to official Rawaq support with your order reference (#ORD) and supporting photos.
+Please reach out to official Buqja support with your order reference (#ORD) and supporting photos.
 
-Rawaq | Elegance Rooted in Heritage 🌿`
+Buqja | All your beauty in one bundle 🌿`
   };
 
   const cms = await getCMSContent('returns_policy', defaultReturns);

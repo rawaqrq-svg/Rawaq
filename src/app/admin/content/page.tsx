@@ -17,8 +17,8 @@ export default async function AdminContentPage() {
   const hero = await getCMSContent('homepage_content', {
     heroTitleAr: 'حين تُترجم الفخامة إلى جمال',
     heroTitleEn: 'When Luxury Translates to Makeup',
-    heroDescAr: 'فيلورا بيوتي.. ألوان مختارة بعناية من الشرق، لترافق هويتك وتُشعرك بالأصالة والتميز.',
-    heroDescEn: 'Velora Beauty... carefully selected shades from the East, to accompany your identity and make you feel authentic.'
+    heroDescAr: 'بُقجة.. ألوان مختارة بعناية من الشرق، لترافق هويتك وتُشعرك بالأصالة والتميز.',
+    heroDescEn: 'Buqja... carefully selected shades from the East, to accompany your identity and make you feel authentic.'
   });
 
   const socialLinks = await getCMSContent('social_links', {

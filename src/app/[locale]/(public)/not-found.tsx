@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'الصفحة غير موجودة — 404 | رَواق',
+  title: 'الصفحة غير موجودة — 404 | بُقجة',
   robots: { index: false },
 };
 
@@ -38,12 +38,12 @@ export default function NotFound() {
         </div>
 
         <h1 className="text-2xl font-bold font-heading text-ink mb-3">
-          عذراً، الصفحة غير موجودة
+          الصفحة مش موجودة… بس البقجة لسا مليانة
         </h1>
         <p className="text-zinc-500 mb-8 leading-relaxed">
-          الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.
+          يمكن الرابط تغيّر أو انكتب غلط.
           <br />
-          يمكنك العودة للمتجر واكتشاف تشكيلتنا من المكياج الفاخرة.
+          ارجعي عالمتجر وشوفي شو في جديد.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -51,7 +51,7 @@ export default function NotFound() {
             href="/ar/shop"
             className="px-8 py-3 bg-[var(--color-champagne-600)] hover:bg-[var(--color-champagne-500)] text-white font-bold rounded-lg transition-colors shadow-md"
           >
-            تصفح المتجر
+            شوفي المتجر
           </Link>
           <Link
             href="/ar"
@@ -67,7 +67,7 @@ export default function NotFound() {
           <div className="flex flex-wrap justify-center gap-4">
             {[
               { href: '/ar/shop', label: 'المتجر' },
-              { href: '/ar/about', label: 'عن رَواق' },
+              { href: '/ar/about', label: 'عن بُقجة' },
               { href: '/ar/contact', label: 'تواصل معنا' },
               { href: '/ar/store-location', label: 'موقع المعرض' },
             ].map((link) => (

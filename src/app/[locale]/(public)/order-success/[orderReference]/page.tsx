@@ -28,7 +28,7 @@ export default async function OrderSuccessPage({
 
   // Re-generate WhatsApp URL in case client redirect failed
   const phoneNumber = STORE_WHATSAPP_NUMBER;
-  let msg = `مرحباً رَواق،\nأود تأكيد طلبي الجديد رقم: ${order.reference}\n\n`;
+  let msg = `مرحباً بُقجة،\nأود تأكيد طلبي الجديد رقم: ${order.reference}\n\n`;
   msg += `الاسم: ${order.customerName}\n`;
   msg += `رقم الهاتف: ${order.customerPhone}\n\n`;
   msg += `تفاصيل الطلب:\n`;
@@ -46,14 +46,14 @@ export default async function OrderSuccessPage({
         <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto text-emerald-600 mb-6"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         
         <h1 className="text-3xl font-bold font-heading text-ink mb-4">
-          {isAr ? 'تم استلام طلبك بنجاح!' : 'Order Placed Successfully!'}
+          {isAr ? 'وصلنا طلبك 🎀' : 'We got your order 🎀'}
         </h1>
         
         <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-xl mb-6 text-sm font-bold leading-relaxed">
           <p>
             {isAr 
-              ? 'شكراً لطلبك من رَواق! تم تأكيد الطلب، وسيتم إرسال الفاتورة وتفاصيل الشحن والتوصيل على رقم واتساب الخاص بك قريباً.'
-              : 'Thank you for shopping at Rawaq! Your order is confirmed, and the invoice with delivery details will be sent to your WhatsApp shortly.'}
+              ? 'رح نلفّ طلبيتك ببقجة ونبعتلك رسالة لما تطلع مع المندوب.'
+              : 'We will wrap your order in a bundle and message you when it leaves with the courier.'}
           </p>
         </div>
 

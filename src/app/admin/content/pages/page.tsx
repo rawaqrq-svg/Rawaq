@@ -9,7 +9,7 @@ export default async function AdminPagesCMS() {
   const session = await requirePermission('section:content');
 
   // Fetch all current CMS texts for the pages
-  const about = await getCMSContent('brand_story', { titleAr: 'قصتنا', titleEn: 'Our Story', contentAr: 'تأسست فيلورا بيوتي لتقديم أفضل المكياج.', contentEn: 'Velora Beauty was founded to provide the best makeup.' });
+  const about = await getCMSContent('brand_story', { titleAr: 'قصتنا', titleEn: 'Our Story', contentAr: 'تأسست بُقجة لتقديم أفضل المكياج.', contentEn: 'Buqja was founded to provide the best makeup.' });
   const ingredients = await getCMSContent('ingredients_page', { titleAr: 'مكونات مكياجنا', titleEn: 'Our Ingredients', contentAr: 'نحن نستخدم مكونات طبيعية 100%.', contentEn: 'We use 100% natural ingredients.' });
   const privacy = await getCMSContent('privacy_policy', { titleAr: 'سياسة الخصوصية', titleEn: 'Privacy Policy', contentAr: 'نحن نحترم خصوصيتك.', contentEn: 'We respect your privacy.' });
   const terms = await getCMSContent('terms_of_service', { titleAr: 'الشروط والأحكام', titleEn: 'Terms of Service', contentAr: 'شروط استخدام الموقع.', contentEn: 'Terms of using the website.' });
@@ -55,7 +55,7 @@ export default async function AdminPagesCMS() {
   }
 
   const pages = [
-    { key: 'brand_story', label: 'عن فيلورا بيوتي / قصتنا', data: about },
+    { key: 'brand_story', label: 'عن بُقجة / قصتنا', data: about },
     { key: 'ingredients_page', label: 'مكوناتنا', data: ingredients },
     { key: 'privacy_policy', label: 'سياسة الخصوصية', data: privacy },
     { key: 'terms_of_service', label: 'الشروط والأحكام', data: terms },

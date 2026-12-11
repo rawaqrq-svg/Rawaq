@@ -115,7 +115,7 @@ export async function BestSellersSection({ locale }: { locale: string }) {
     : (isAr ? 'الأكثر طلباً' : 'Most Popular');
 
   const eyebrow = isFallback
-    ? (isAr ? 'اختيارات رَواق' : 'RAWAQ PICKS')
+    ? (isAr ? 'اختيارات بُقجة' : 'BUQJA PICKS')
     : (isAr ? 'يحبها عملاؤنا' : 'LOVED BY CUSTOMERS');
 
   return (

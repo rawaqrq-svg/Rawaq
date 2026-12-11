@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'الأسئلة الشائعة | رَواق' : 'FAQ | Rawaq',
+    title: isAr ? 'الأسئلة الشائعة | بُقجة' : 'FAQ | Buqja',
   };
 }
 
@@ -42,7 +42,7 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: st
     <main className="min-h-screen bg-linen">
       {/* Header */}
       <section className="bg-brand py-16 sm:py-24 relative overflow-hidden border-b border-accent/60 text-center text-white">
-        <p className="rawaq-eyebrow text-linen">RAWAQ SUPPORT</p>
+        <p className="rawaq-eyebrow text-linen">BUQJA SUPPORT</p>
         <h1 className="mt-4 text-4xl md:text-5xl !text-white">{isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h1>
       </section>
 

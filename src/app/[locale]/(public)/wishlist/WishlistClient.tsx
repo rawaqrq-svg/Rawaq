@@ -57,7 +57,7 @@ export default function WishlistClient({ locale }: { locale: string }) {
         </svg>
         <p className="text-xl text-zinc-500 mb-4">قائمة المفضلة فارغة.</p>
         <Link href={`/${locale}/shop`} className="inline-block bg-brand text-white px-6 py-2 rounded font-bold hover:bg-brand-hover transition-colors">
-          تصفح المتجر
+          شوفي المتجر
         </Link>
       </div>
     );

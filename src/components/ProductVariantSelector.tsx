@@ -135,7 +135,7 @@ export function ProductVariantSelector({
     // Enforce selection for multiple sizes and/or shades
     if (hasBoth) {
       if (!selectedSize && !selectedShade) {
-        setValidationError(isAr ? 'يرجى اختيار المقاس والدرجة أولاً لإضافة المنتج إلى السلة' : 'Please choose both size and shade first');
+        setValidationError(isAr ? 'اختاري المقاس والدرجة أول عشان نضيفه للبقجة' : 'Please choose both size and shade first');
         return;
       }
       if (!selectedSize) {
@@ -512,7 +512,7 @@ export function ProductVariantSelector({
           {added ? (
             <>
               <Check className="w-5 h-5" />
-              <span>{isAr ? 'تمت الإضافة إلى السلة بنجاح!' : 'Added Successfully!'}</span>
+              <span>{isAr ? 'انضافت للبقجة 🤍' : 'Added to your bundle 🤍'}</span>
             </>
           ) : !selectedVariant && variants.length > 1 ? (
             <span>
@@ -525,7 +525,7 @@ export function ProductVariantSelector({
                 : (isAr ? 'اختاري الخيار المطلوب للإضافة' : 'Select Option to Add')}
             </span>
           ) : (
-            <span>{isAr ? 'أضف إلى السلة' : 'Add to Cart'}</span>
+            <span>{isAr ? 'أضيفي للبقجة' : 'Add to bundle'}</span>
           )}
         </button>
       </div>

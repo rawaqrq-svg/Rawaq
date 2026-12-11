@@ -28,12 +28,12 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
 
             <p className="mb-6 max-w-xs leading-7 text-white/65 text-sm">
               {isAr
-                ? 'رَواق… أناقة أردنية تجمع الكوزمتكس والعبايات والأثواب والفساتين في تجربة واحدة. جمال يحمل روح المكان.'
-                : 'Rawaq brings Jordanian heritage to modern beauty, fashion and elegance. A brand with a sense of place.'}
+                ? 'بُقجة متجر أردني بيجمعلك الميكب والعطور ومستلزمات العناية، وبيوصلّك كل طلبية ملفوفة ببقجة.'
+                : 'Buqja gathers makeup, perfume and care, and delivers every order wrapped in a bundle.'}
             </p>
 
             <p className="mb-7 text-[11px] tracking-[.18em] text-white/50 font-bold uppercase">
-              {isAr ? 'من تراثنا… إلى جمالك' : 'FROM OUR HERITAGE · TO YOUR BEAUTY'}
+              {isAr ? 'كل زينتك بصُرّة وحدة' : 'ALL YOUR BEAUTY IN ONE BUNDLE'}
             </p>
 
             {/* Social icons */}
@@ -86,7 +86,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
             <ul className="space-y-3 text-sm text-white/65">
               <li><Link href={`/${locale}/shop`} className="transition-colors hover:text-white">{isAr ? 'جميع المنتجات' : 'All products'}</Link></li>
               <li><Link href={`/${locale}/offers`} className="transition-colors hover:text-white">{isAr ? 'العروض والتخفيضات' : 'Offers & discounts'}</Link></li>
-              <li><Link href={`/${locale}/about`} className="transition-colors hover:text-white">{isAr ? 'قصة رَواق' : 'Our story'}</Link></li>
+              <li><Link href={`/${locale}/about`} className="transition-colors hover:text-white">{isAr ? 'قصة بُقجة' : 'Our story'}</Link></li>
               <li><Link href={`/${locale}/wishlist`} className="transition-colors hover:text-white">{isAr ? 'قائمة الأمنيات' : 'Wishlist'}</Link></li>
             </ul>
           </div>
@@ -110,12 +110,12 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
         <div className="mt-12 border-t border-white/10 pt-6 text-center sm:flex sm:items-center sm:justify-between">
           <p className="mb-3 text-xs text-white/40 sm:mb-0">
             {isAr
-              ? `© ${new Date().getFullYear()} رَواق — جميع الحقوق محفوظة`
-              : `© ${new Date().getFullYear()} Rawaq — All rights reserved`}
+              ? `© ${new Date().getFullYear()} بُقجة — جميع الحقوق محفوظة`
+              : `© ${new Date().getFullYear()} Buqja — All rights reserved`}
           </p>
           <p className="flex items-center justify-center gap-2 text-xs text-white/40">
             <span className="text-accent" aria-hidden="true">✦</span>
-            {isAr ? 'بروح أردنية' : 'Jordanian at heart'}
+            {isAr ? 'صُنع بحُب في الأردن' : 'Made with love in Jordan'}
             <span className="text-accent" aria-hidden="true">✦</span>
           </p>
         </div>

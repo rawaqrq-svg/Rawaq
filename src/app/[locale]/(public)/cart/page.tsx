@@ -90,16 +90,16 @@ export default function CartPage({ params }: { params: Promise<{ locale: string 
     <div className="min-h-screen bg-linen pb-24">
       {/* Header Pattern */}
       <div className="bg-brand py-16 relative overflow-hidden border-b border-accent/60 text-center text-white">
-        <p className="rawaq-eyebrow text-linen">SHOPPING CART</p>
-        <h1 className="mt-4 text-4xl md:text-5xl !text-white">{isAr ? 'سلة المشتريات' : 'Your Cart'}</h1>
+        <p className="rawaq-eyebrow text-linen">BUQJA</p>
+        <h1 className="mt-4 text-4xl md:text-5xl !text-white">{isAr ? 'البقجة' : 'Your Bundle'}</h1>
       </div>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8 -mt-8 relative z-10">
         {cart.length === 0 ? (
           <div className="rounded-3xl border border-line bg-white p-16 text-center shadow-sm">
             <span aria-hidden="true" className="block text-6xl text-brand/30 mb-6">✦</span>
-            <h2 className="text-2xl font-bold text-ink mb-3">{isAr ? 'سلتك فارغة' : 'Your cart is empty'}</h2>
-            <p className="text-ink-muted mb-8">{isAr ? 'اكتشفي مجموعة رَواق الرائعة.' : 'Discover the beautiful Rawaq collection.'}</p>
+            <h2 className="text-2xl font-bold text-ink mb-3">{isAr ? 'بقجتك فاضية… يلا عبّيها' : 'Your bundle is empty'}</h2>
+            <p className="text-ink-muted mb-8">{isAr ? 'في كتير أشياء حلوة بتستناكي.' : 'Lots of lovely things are waiting for you.'}</p>
             <Link href={`/${locale}/shop`} className="btn-rawaq-primary">{isAr ? 'تسوّقي الآن' : 'Shop Now'}</Link>
           </div>
         ) : (
@@ -125,7 +125,7 @@ export default function CartPage({ params }: { params: Promise<{ locale: string 
                       <p className="text-sm text-ink-muted mt-1">
                         {rewardProgress >= 100 
                           ? (isAr ? 'لقد حصلت على المكافأة بنجاح.' : 'You have unlocked this reward.')
-                          : nextReward && (isAr ? `أضف بقيمة ${filsToDisplay(nextReward.minimumAmount - subtotal, 'ar')} للحصول عليها.` : `Add ${filsToDisplay(nextReward.minimumAmount - subtotal, 'en')} more to unlock.`)}
+                          : nextReward && (isAr ? `ضيفي بقيمة ${filsToDisplay(nextReward.minimumAmount - subtotal, 'ar')} للحصول عليها.` : `Add ${filsToDisplay(nextReward.minimumAmount - subtotal, 'en')} more to unlock.`)}
                       </p>
                     </div>
                   </div>
@@ -216,12 +216,12 @@ export default function CartPage({ params }: { params: Promise<{ locale: string 
                     href={`/${locale}/shop`} 
                     className="btn-rawaq-primary w-full justify-center text-center block"
                   >
-                    {isAr ? 'متابعة التسوق' : 'Continue Shopping'}
+                    {isAr ? 'كمّلي تسوّق' : 'Continue Shopping'}
                   </Link>
                 </div>
               ) : (
                 <Link href={`/${locale}/checkout`} className="btn-rawaq-primary w-full justify-center text-center block">
-                  {isAr ? 'إتمام الطلب بأمان' : 'Secure Checkout'}
+                  {isAr ? 'كمّلي الطلب' : 'Secure Checkout'}
                 </Link>
               )}
             </div>

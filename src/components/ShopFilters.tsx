@@ -109,7 +109,7 @@ export function ShopFilters({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isAr ? 'ابحث عن منتج...' : 'Search products...'}
+            placeholder={isAr ? 'دوّري على منتج...' : 'Search products...'}
             className="w-full border-b-2 border-line bg-transparent py-2.5 pe-4 ps-1 text-sm text-ink transition-colors focus:border-accent focus:outline-none placeholder:text-ink-muted"
           />
           <svg className="absolute end-1 top-3 h-4 w-4 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>

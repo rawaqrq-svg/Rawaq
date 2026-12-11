@@ -75,8 +75,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
               <img src="/brand/buqja-mark-burgundy.svg" alt="بُقجة" className="max-w-full max-h-full object-contain" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold font-heading mb-1">رَواق</h1>
-              <p className="text-zinc-300 text-sm">Rawaq - فاتورة الطلب</p>
+              <h1 className="text-3xl font-bold font-heading mb-1">بُقجة</h1>
+              <p className="text-zinc-300 text-sm">Buqja - فاتورة الطلب</p>
             </div>
           </div>
           <div className="bg-white/10 p-3 rounded-lg border border-white/20">
@@ -158,7 +158,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
 
         {/* Footer */}
         <div className="bg-zinc-50 p-6 text-center border-t border-zinc-200">
-          <p className="text-zinc-600 font-bold mb-2">شكراً لثقتكم برَواق 🌟</p>
+          <p className="text-zinc-600 font-bold mb-2">شكراً لثقتكم ببُقجة 🌟</p>
           <p className="text-xs text-zinc-400">للاستفسارات، يرجى التواصل معنا عبر وسائل التواصل المعتمدة.</p>
         </div>
       </div>

@@ -13,13 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale !== 'en';
   return {
-    title: isAr ? 'المتجر | رَواق' : 'Shop | Rawaq',
+    title: isAr ? 'المتجر | بُقجة' : 'Shop | Buqja',
     description: isAr
-      ? 'تصفحي تشكيلات رَواق في الجمال والأزياء والعطور، واكتشفي المنتجات المتاحة.'
-      : 'Browse Rawaq beauty, fashion, and perfumes, and discover the available collection.',
+      ? 'تصفحي تشكيلات بُقجة في الجمال والأزياء والعطور، واكتشفي المنتجات المتاحة.'
+      : 'Browse Buqja beauty, fashion, and perfumes, and discover the available collection.',
     openGraph: {
-      title: isAr ? 'متجر رَواق' : 'Rawaq Shop',
-      description: isAr ? 'تصفحي تشكيلات رَواق' : 'Explore the Rawaq collection',
+      title: isAr ? 'متجر بُقجة' : 'Buqja Shop',
+      description: isAr ? 'تصفحي تشكيلات بُقجة' : 'Explore the Buqja collection',
       locale: isAr ? 'ar_JO' : 'en_US',
     },
   };
@@ -212,7 +212,7 @@ export default async function ShopPage({
     }
   }
 
-  // أيقونات تمييز الأقسام الرئيسية في رَواق
+  // أيقونات تمييز الأقسام الرئيسية في بُقجة
   const categoryIcons: Record<string, string> = {
     'makeup': '💄',
     'fashion-abayas': '👗',
@@ -227,9 +227,9 @@ export default async function ShopPage({
       {/* ── Header Banner ── */}
       <div className="relative overflow-hidden border-b border-accent/60 bg-brand py-14 text-center text-white sm:py-20">
         <TatreezDiamond className="absolute -start-20 -bottom-20 w-80 text-white opacity-10 pointer-events-none scale-x-[-1]" />
-        <p className="relative z-10 rawaq-eyebrow text-linen">RAWAQ · SMART CATALOG & DISCOVERY</p>
+        <p className="relative z-10 rawaq-eyebrow text-linen">BUQJA</p>
         <h1 className="relative z-10 mt-3 text-4xl !text-white font-heading md:text-5xl">
-          {activeCatName ? activeCatName : (isAr ? 'تسوّقي رَواق' : 'Shop Rawaq')}
+          {activeCatName ? activeCatName : (isAr ? 'تسوّقي بُقجة' : 'Shop Buqja')}
         </h1>
         <p className="relative mx-auto mt-3 max-w-xl px-5 text-sm leading-7 text-white/80">
           {isAr ? 'عالم من الجمال والأزياء والعطور، مختار بعناية ليلائم ذوقكِ الراقي.' : 'Beauty, fashion, and perfumes, carefully curated for your refined taste.'}

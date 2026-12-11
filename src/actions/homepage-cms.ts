@@ -325,7 +325,7 @@ export async function reorderHeroSlides(ids: string[]) {
 export async function getStoreLocationSettings() {
   return readJsonSetting(CMS_KEYS.location, {
       id: 'default',
-      storeName: 'Velora Beauty',
+      storeName: 'Buqja',
       addressAr: 'عمان، الأردن',
       addressEn: 'Amman, Jordan',
       latitude: 31.9522,

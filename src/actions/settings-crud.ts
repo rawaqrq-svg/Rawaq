@@ -404,17 +404,17 @@ export interface SEOSettings {
   metaDescriptionEn: string;
 }
 const seoSettingsSchema = z.object({
-  metaTitleAr: z.string().catch('فيلورا بيوتي'),
-  metaTitleEn: z.string().catch('Velora Beauty'),
-  metaDescriptionAr: z.string().catch('متجر مكياج فيلورا بيوتي الفاخرة مكياج فرنسية بجودة عالية وأسعار منافسة'),
-  metaDescriptionEn: z.string().catch('Luxury Velora Beauty online store')
+  metaTitleAr: z.string().catch('بُقجة'),
+  metaTitleEn: z.string().catch('Buqja'),
+  metaDescriptionAr: z.string().catch('بُقجة متجر أونلاين للميكب والعطور ومستلزمات البنت في الأردن'),
+  metaDescriptionEn: z.string().catch('Buqja online beauty store')
 });
 export async function getSEOSettings(): Promise<SEOSettings> {
   return await getSiteSettings<SEOSettings>('seo_settings', {
-    metaTitleAr: 'فيلورا بيوتي',
-    metaTitleEn: 'Velora Beauty',
-    metaDescriptionAr: 'متجر مكياج فيلورا بيوتي الفاخرة مكياج فرنسية بجودة عالية وأسعار منافسة',
-    metaDescriptionEn: 'Luxury Velora Beauty online store'
+    metaTitleAr: 'بُقجة',
+    metaTitleEn: 'Buqja',
+    metaDescriptionAr: 'بُقجة متجر أونلاين للميكب والعطور ومستلزمات البنت في الأردن',
+    metaDescriptionEn: 'Buqja online beauty store'
   }, seoSettingsSchema);
 }
 export async function updateSEOSettings(data: SEOSettings, adminId: string) {

@@ -106,10 +106,10 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
     id: 'fallback',
     titleAr: 'أناقةٌ من أرضنا،\n**وجمالٌ يشبهكِ.**',
     titleEn: 'Rooted in Jordan,\n**made to feel like you.**',
-    descriptionAr: 'من تراثنا نستلهم الجمال، لنروي حكايتك بأسلوب عصري يجمع الكوزمتكس والعبايات والأثواب الأردنية.',
+    descriptionAr: 'ميكب وعطور وعناية، كل زينتك مجموعة بمطرح واحد وبتوصلك لباب البيت.',
     descriptionEn: 'From our heritage we draw beauty, to tell your story in a contemporary way — cosmetics, abayas and Jordanian thobes.',
-    eyebrowAr: 'رَواق',
-    eyebrowEn: 'RAWAQ',
+    eyebrowAr: 'بُقجة',
+    eyebrowEn: 'BUQJA',
     ctaAr: 'تسوّقي المجموعة',
     ctaEn: 'Shop the collection',
     imageDesktopPath: '',
@@ -228,7 +228,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
           const ctaLabel = cta || (isAr ? 'تسوّقي الآن' : 'Shop Now');
           const isLinked = hasAction && slideUrl !== '#';
           const linkTarget = slide.openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-          const alt = (isAr ? slide.altAr : slide.altEn) || title || (isAr ? 'إعلان رَواق' : 'RAWAQ banner');
+          const alt = (isAr ? slide.altAr : slide.altEn) || title || (isAr ? 'إعلان بُقجة' : 'BUQJA banner');
           // Natural proportions, never cropped; very tall artwork is only height-limited on desktop.
           const mediaClass = 'block h-auto w-full object-contain md:max-h-[85vh]';
           const media = isVideoMedia ? (
@@ -287,7 +287,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                       )}
                       {hasText && (
                         <Link href={`/${locale}/about`} className="ms-3 mt-5 hidden rounded-full border border-brand/50 px-8 py-3.5 text-base font-bold text-ink transition-colors hover:bg-brand/5 md:inline-block">
-                          {isAr ? 'حكاية رَواق' : 'Our Story'}
+                          {isAr ? 'حكاية بُقجة' : 'Our Story'}
                         </Link>
                       )}
                     </div>
@@ -312,7 +312,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                   <div className="w-full md:w-1/2 flex-1 py-8 md:h-full flex flex-col justify-center px-8 md:px-16 lg:px-24">
                     <div className={`transform transition-all duration-[1000ms] delay-300 ${isActive ? 'translate-x-0 opacity-100' : (isAr ? '-translate-x-12 opacity-0' : 'translate-x-12 opacity-0')}`}>
                       <p className="text-ink-muted text-[11px] md:text-sm font-bold tracking-[0.25em] uppercase mb-4">
-                        {eyebrow || 'RAWAQ'}
+                        {eyebrow || 'BUQJA'}
                       </p>
                       <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-ink font-heading font-bold">
                         {renderTitle(title)}

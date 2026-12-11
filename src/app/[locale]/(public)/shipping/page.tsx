@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'سياسة الشحن | رَواق' : 'Shipping Policy | Rawaq',
+    title: isAr ? 'سياسة الشحن | بُقجة' : 'Shipping Policy | Buqja',
   };
 }
 
@@ -17,7 +17,7 @@ export default async function ShippingPage({ params }: { params: Promise<{ local
   const defaultShipping = {
     titleAr: 'سياسة الشحن والتوصيل',
     titleEn: 'Shipping & Delivery',
-    contentAr: `يسعدنا في رَواق أن نوفر خدمة توصيل سريعة وموثوقة لجميع محافظات المملكة الأردنية الهاشمية.
+    contentAr: `يسعدنا في بُقجة أن نوفر خدمة توصيل سريعة وموثوقة لجميع محافظات المملكة الأردنية الهاشمية.
 
 **مدة التوصيل:**
 - **داخل عمان:** يتم التوصيل خلال 24 إلى 48 ساعة من تأكيد الطلب.
@@ -29,7 +29,7 @@ export default async function ShippingPage({ params }: { params: Promise<{ local
 
 **متابعة الطلبات:**
 - بمجرد تأكيد طلبك، سيتم التواصل معك عبر الواتساب لتزويدك بتفاصيل التوصيل ورقم الفاتورة.`,
-    contentEn: `At Rawaq, we are pleased to provide fast and reliable delivery services to all governorates of the Hashemite Kingdom of Jordan.
+    contentEn: `At Buqja, we are pleased to provide fast and reliable delivery services to all governorates of the Hashemite Kingdom of Jordan.
 
 **Delivery Time:**
 - **Inside Amman:** Delivery within 24 to 48 hours of order confirmation.
