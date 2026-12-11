@@ -2,7 +2,9 @@ import { prisma } from '../src/lib/db';
 import { hashPassword } from '../src/lib/auth';
 
 async function main() {
-  const password = 'Rawaq!Admin7Kp2mQ9v';
+  // Never hard-code this: the repository is public.
+  const password = process.env.ADMIN_SEED_PASSWORD;
+  if (!password || password.length < 12) throw new Error('Set ADMIN_SEED_PASSWORD (at least 12 characters) before running this script.');
   const passwordHash = await hashPassword(password);
 
   let adminRole = await prisma.role.findFirst({
