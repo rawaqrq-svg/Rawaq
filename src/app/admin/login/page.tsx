@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useState } from 'react';
 import { login } from '@/actions/auth';
-import Image from 'next/image';
+import Link from 'next/link';
 
 export default function AdminLoginPage() {
   const [state, formAction, isPending] = useActionState(login, null);
@@ -77,6 +77,12 @@ export default function AdminLoginPage() {
                 </button>
               </div>
             </div>
+          </div>
+
+          <div className="text-left">
+            <Link href="/admin/login/forgot" className="text-sm font-bold text-brand hover:underline">
+              نسيت كلمة المرور؟
+            </Link>
           </div>
 
           {state?.error && (

@@ -27,6 +27,13 @@ export class NotificationService {
       idempotencyKey: `order-email-${data.reference}`,
     });
 
+    // Put the outcome in the hosting logs too, so a lost email can be traced.
+    if (result.success) {
+      console.log(`[Order Email] ${data.reference} sent, id ${result.messageId}`);
+    } else {
+      console.error(`[Order Email] ${data.reference} failed: ${result.error}`);
+    }
+
     // Log to AuditLog if database connection is available
     try {
       await prisma.auditLog.create({

@@ -559,6 +559,20 @@ export async function processCheckout(prevState: any, formData: FormData) {
     return { error: 'تعذر حفظ الطلب، يرجى المحاولة مجدداً' };
   }
 
+  // تنبيه داخل لوحة الإدارة (يظهر حتى لو تعطّل البريد)
+  try {
+    await prisma.adminNotification.create({
+      data: {
+        type: 'NEW_ORDER',
+        title: 'طلب جديد',
+        message: `${order.customerName} · ${zoneName} · ${(order.totalAmount / 1000).toFixed(3)} د.أ`,
+        link: `/admin/orders?search=${encodeURIComponent(order.reference)}`,
+      },
+    });
+  } catch (noticeErr) {
+    console.error('[Checkout Admin Notification] Non-blocking error:', noticeErr);
+  }
+
   // 3. إرسال إشعار فوري موثوق للإدارة عبر Resend بالهوية الرسمية لبُقجة
   try {
     const backupCfg = getBackupConfig();

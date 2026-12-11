@@ -42,6 +42,7 @@ model Employee {
   sessions                                                                   Session[]
   shifts                                                                     Shift[]
   pendingMfaChallenge                                                        PendingMfaChallenge?
+  passwordResetCode                                                          PasswordResetCode?
   importJobs                                                                 ImportJob[]
   payAgreements                                                              EmployeePayAgreement[]  @relation("EmployeeAgreements")
   payrollPeriods                                                             PayrollPeriod[]         @relation("EmployeePayrollPeriods")
@@ -1119,6 +1120,16 @@ model HomepageHeroSlide {
 // These catalog and ERP records are additive to the original perfume-focused
 // schema.  Existing nullable foreign keys keep historical orders and products
 // valid while the newer administration screens can use the richer relations.
+/// One active "forgot password" code per employee. Only a hash is stored.
+model PasswordResetCode {
+  employeeId String   @id
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int      @default(0)
+  createdAt  DateTime @default(now())
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
 model PendingMfaChallenge {
   id         String   @id @default(uuid())
   employeeId String   @unique
