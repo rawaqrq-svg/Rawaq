@@ -28,7 +28,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
               href="https://wa.me/962790924636"
               target="_blank"
               rel="noreferrer"
-              className="inline-block bg-[#3F4832] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#2d3424] transition"
+              className="inline-block bg-brand text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-brand-hover transition"
             >
               مراسلة خدمة العملاء
             </a>

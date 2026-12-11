@@ -26,12 +26,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* ═══════════════════════════════════════════════════
           المشهد 01 — الاستهلال: الصورة الافتتاحية والنافذة المعمارية
       ═══════════════════════════════════════════════════ */}
-      <section className="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center overflow-hidden bg-[#2D3424]">
+      <section className="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center overflow-hidden bg-ink">
         {/* الخلفية الزيتونية التراثية العميقة */}
         <div
           className="absolute inset-0"
           style={{
-            background: 'radial-gradient(ellipse at 50% 30%, #4D5A3E 0%, #3F4832 50%, #2D3424 100%)',
+            background: 'radial-gradient(ellipse at 50% 30%, #8A1C2B 0%, #6E1622 50%, #2B1D17 100%)',
           }}
         />
 
@@ -41,18 +41,18 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
         {/* قوس معماري رمزي في الخلفية */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[85vw] max-w-[680px] h-[70vh] rounded-t-[22rem] border border-[#B7935F]/20 opacity-40" />
+          <div className="w-[85vw] max-w-[680px] h-[70vh] rounded-t-[22rem] border border-accent/20 opacity-40" />
         </div>
 
         {/* المحتوى التحريري الرئيسي */}
         <div className="relative z-10 mx-auto w-full max-w-4xl px-5 sm:px-8 py-20 text-center">
-          <span className="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-[#B7935F]/40 bg-[#B7935F]/15 text-[#D9C6A8] text-xs font-bold tracking-[0.25em] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-accent/40 bg-accent/15 text-linen text-xs font-bold tracking-[0.25em] uppercase shadow-sm">
             ✦ {isAr ? 'هوية رَواق' : 'THE ESSENCE OF RAWAQ'} ✦
           </span>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.25] mb-6 font-heading">
             {isAr ? 'رَواق...' : 'Rawaq...'}
             <br />
-            <span className="text-[#D9C6A8]">
+            <span className="text-linen">
               {isAr ? 'أناقة من روح الأصالة' : 'Elegance rooted in heritage'}
             </span>
           </h1>
@@ -67,21 +67,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* ═══════════════════════════════════════════════════
           المشهد 02 — لماذا رَواق؟ (الفلسفة والبداية)
       ═══════════════════════════════════════════════════ */}
-      <section className="bg-[#F7F3EA] py-20 sm:py-28 relative">
+      <section className="bg-linen py-20 sm:py-28 relative">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-          <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'فلسفتنا' : 'OUR PHILOSOPHY'}</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3F4832] leading-[1.35] font-heading">
+          <span className="rawaq-eyebrow text-brand">{isAr ? 'فلسفتنا' : 'OUR PHILOSOPHY'}</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-[1.35] font-heading">
             {isAr ? 'لماذا رَواق؟' : 'Why Rawaq?'}
           </h2>
-          <div className="mx-auto my-7 h-px w-14 bg-[#B7935F]" />
+          <div className="mx-auto my-7 h-px w-14 bg-accent" />
 
-          <div className="space-y-6 text-[#3D3A37] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-            <p className="font-medium text-lg sm:text-xl text-[#2B2B2B]">
+          <div className="space-y-6 text-ink text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="font-medium text-lg sm:text-xl text-ink">
               {isAr
                 ? 'نؤمن بأن الأناقة لا تحتاج إلى الصخب لتترك أثراً، وأن أجمل التفاصيل هي تلك التي تنبع من الهوية وتعبّر عنكِ بكل هدوء.'
                 : 'We believe elegance needs no noise to leave an impression; the most enduring details are those rooted in identity, expressing who you are with calm grace.'}
             </p>
-            <p className="text-[#626262]">
+            <p className="text-ink-muted">
               {isAr
                 ? 'في رَواق، نستلهم من ماضينا دفئه وسكينته، ومن حاضرنا حيويته وذوقه الرفيع، لنمنحكِ تجربة تسوق أردنية راقية، يشعر فيها كل اختيار بأنه صُنع ليليق بكِ.'
                 : 'At Rawaq, we draw warmth and serenity from our heritage, and modern refinement from the present, offering an authentic Jordanian shopping experience where every detail feels crafted for you.'}
@@ -93,23 +93,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* ═══════════════════════════════════════════════════
           المشهد 03 — من أرضنا نستمد الإلهام (المعمار والتطريز)
       ═══════════════════════════════════════════════════ */}
-      <section className="bg-white py-20 sm:py-28 border-y border-[#E9DDCC]">
+      <section className="bg-white py-20 sm:py-28 border-y border-line">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Text Side */}
             <div className={isAr ? 'order-1' : 'order-2'}>
-              <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'جذورنا' : 'OUR ROOTS'}</span>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-[#3F4832] leading-[1.35] font-heading">
+              <span className="rawaq-eyebrow text-brand">{isAr ? 'جذورنا' : 'OUR ROOTS'}</span>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-ink leading-[1.35] font-heading">
                 {isAr ? 'من أرضنا نستمد الإلهام' : 'Inspired by our land'}
               </h2>
-              <div className="my-6 h-px w-12 bg-[#B7935F]" />
-              <div className="space-y-5 text-[#4a4643] leading-relaxed text-base sm:text-lg">
+              <div className="my-6 h-px w-12 bg-accent" />
+              <div className="space-y-5 text-ink-muted leading-relaxed text-base sm:text-lg">
                 <p>
                   {isAr
                     ? 'من حجارة عمّان الدافئة، وأشجار الزيتون الممتدة عبر تلالها، ومن الأقواس الحجرية التي تحتضن بيوتنا القديمة، وفنون التطريز التي طرزتها أيدي الأمهات جيلاً بعد جيل؛ هنا تولد روح رَواق.'
                     : 'From the warm limestone of Amman, the olive groves across our hills, the stone arches framing historic homes, and the embroidery woven with patience across generations; this is where the spirit of Rawaq is born.'}
                 </p>
-                <p className="text-sm sm:text-base text-[#626262]">
+                <p className="text-sm sm:text-base text-ink-muted">
                   {isAr
                     ? 'الأصالة بالنسبة لنا ليست ذكرى عابرة، بل هي نبض حيّ نحمله في جودة المنتجات، ونعومة الألوان، واحترام ذوق المرأة التي تبحث عن الفخامة الحقيقية.'
                     : 'Heritage for us is never just a memory; it is an active pulse carried through product quality, harmonious colors, and a deep appreciation for the woman seeking true refinement.'}
@@ -120,11 +120,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {/* Visual Side — Heritage Architectural & Embroidery Composition */}
             <div className={`grid grid-cols-2 gap-4 ${isAr ? 'order-2' : 'order-1'}`}>
               {/* بطاقة معمار الحجر وأقواسه التاريخية */}
-              <div className="flex flex-col items-center justify-center p-7 sm:p-8 rounded-t-[4rem] rounded-b-2xl bg-[#3F4832] text-white shadow-lg text-center group hover:bg-[#363e2b] transition-all duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-4 p-2.5 border border-[#D9C6A8]/30 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <JordanianStoneArchIcon className="w-full h-full" primaryColor="#D9C6A8" stoneColor="#F7F3EA" />
+              <div className="flex flex-col items-center justify-center p-7 sm:p-8 rounded-t-[4rem] rounded-b-2xl bg-brand text-white shadow-lg text-center group hover:bg-brand-hover transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-4 p-2.5 border border-line/30 shadow-inner group-hover:scale-105 transition-transform duration-300">
+                  <JordanianStoneArchIcon className="w-full h-full" primaryColor="#F3EADB" stoneColor="#F3EADB" />
                 </div>
-                <h3 className="font-heading font-bold text-lg mb-1 text-[#F7F3EA]">
+                <h3 className="font-heading font-bold text-lg mb-1 text-linen">
                   {isAr ? 'معمار الحجر' : 'Stone Heritage'}
                 </h3>
                 <p className="text-xs text-white/80 leading-relaxed max-w-[180px]">
@@ -133,14 +133,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </div>
 
               {/* بطاقة خيوط التطريز التراثية */}
-              <div className="flex flex-col items-center justify-center p-7 sm:p-8 mt-6 rounded-b-[4rem] rounded-t-2xl bg-[#F7F3EA] border border-[#D9C6A8] text-[#3F4832] shadow-md text-center group hover:border-[#B7935F] hover:shadow-lg transition-all duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center mb-4 p-2 border border-[#B7935F]/30 shadow-xs group-hover:scale-105 transition-transform duration-300">
+              <div className="flex flex-col items-center justify-center p-7 sm:p-8 mt-6 rounded-b-[4rem] rounded-t-2xl bg-linen border border-line text-ink shadow-md text-center group hover:border-accent hover:shadow-lg transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center mb-4 p-2 border border-accent/30 shadow-xs group-hover:scale-105 transition-transform duration-300">
                   <TatreezEmbroideryIcon className="w-full h-full" />
                 </div>
-                <h3 className="font-heading font-bold text-lg mb-1 text-[#3F4832]">
+                <h3 className="font-heading font-bold text-lg mb-1 text-ink">
                   {isAr ? 'خيوط التطريز' : 'Living Embroidery'}
                 </h3>
-                <p className="text-xs text-[#746A64] leading-relaxed max-w-[180px]">
+                <p className="text-xs text-ink-muted leading-relaxed max-w-[180px]">
                   {isAr ? 'أناقة الحرفة وذاكرة المكان' : 'Craftsmanship and cultural memory'}
                 </p>
               </div>
@@ -150,28 +150,28 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* فاصل تطريز تراثي فخم يربط المشاهد */}
-      <div className="w-full py-3.5 bg-[#F8F2E8]/70 border-b border-[#E9DDCC]/80">
-        <div className="max-w-4xl mx-auto px-4 flex items-center justify-center gap-4 text-xs font-semibold text-[#3F4832]/85">
-          <span className="hidden sm:inline-block h-px w-24 bg-[#B7935F]/40" />
+      <div className="w-full py-3.5 bg-linen/70 border-b border-line/80">
+        <div className="max-w-4xl mx-auto px-4 flex items-center justify-center gap-4 text-xs font-semibold text-ink/85">
+          <span className="hidden sm:inline-block h-px w-24 bg-accent/40" />
           <span className="flex items-center gap-2">
-            <span className="text-[#A61E22] font-bold">✦</span>
+            <span className="text-brand font-bold">✦</span>
             <span>{isAr ? 'غرزة تروي حكاية، وقوس يعانق الأصالة' : 'Every stitch tells a story, every arch holds identity'}</span>
-            <span className="text-[#A61E22] font-bold">✦</span>
+            <span className="text-brand font-bold">✦</span>
           </span>
-          <span className="hidden sm:inline-block h-px w-24 bg-[#B7935F]/40" />
+          <span className="hidden sm:inline-block h-px w-24 bg-accent/40" />
         </div>
       </div>
 
       {/* ═══════════════════════════════════════════════════
           المشهد 04 — في شعارنا حكاية (الشعار الرسمي وعناصره)
       ═══════════════════════════════════════════════════ */}
-      <section className="bg-[#fbfaf8] py-20 sm:py-28">
+      <section className="bg-bg py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid md:grid-cols-[auto_1fr] gap-12 lg:gap-20 items-center">
             {/* Logo Visual Presentation */}
             <div className="flex items-center justify-center">
-              <div className="relative flex items-center justify-center w-56 h-56 sm:w-68 sm:h-68 rounded-full bg-[#3F4832] shadow-2xl p-6">
-                <div className="absolute inset-3 rounded-full border border-[#B7935F]/30" />
+              <div className="relative flex items-center justify-center w-56 h-56 sm:w-68 sm:h-68 rounded-full bg-brand shadow-2xl p-6">
+                <div className="absolute inset-3 rounded-full border border-accent/30" />
                 <Image
                   src="/brand/logo_rawaq.png"
                   alt={isAr ? 'شعار رَواق الرسمي' : 'Official Rawaq logo'}
@@ -185,12 +185,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             {/* Elements Description */}
             <div>
-              <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'رمزية الهوية' : 'OUR IDENTITY'}</span>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-[#3F4832] leading-[1.35] font-heading">
+              <span className="rawaq-eyebrow text-brand">{isAr ? 'رمزية الهوية' : 'OUR IDENTITY'}</span>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-ink leading-[1.35] font-heading">
                 {isAr ? 'في شعارنا حكاية' : 'A story in our mark'}
               </h2>
-              <div className="my-6 h-px w-12 bg-[#B7935F]" />
-              <p className="text-[#4a4643] leading-relaxed mb-8 text-base sm:text-lg">
+              <div className="my-6 h-px w-12 bg-accent" />
+              <p className="text-ink-muted leading-relaxed mb-8 text-base sm:text-lg">
                 {isAr
                   ? 'يجمع شعار رَواق الرسمي بين ثلاثة رموز أصيلة تختزل علاقتنا بالأرض والمعمار والمستقبل:'
                   : 'The official Rawaq mark unites three enduring symbols reflecting our connection to the land, architecture, and future:'}
@@ -199,7 +199,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <div className="grid sm:grid-cols-3 gap-5">
                 {[
                   {
-                    icon: <JordanianStoneArchIcon className="w-9 h-9" primaryColor="#B7935F" stoneColor="#D9C6A8" />,
+                    icon: <JordanianStoneArchIcon className="w-9 h-9" primaryColor="#E0A43A" stoneColor="#F3EADB" />,
                     title: isAr ? 'القوس المعماري' : 'The Arch',
                     desc: isAr
                       ? 'يستحضر فناء البيت الأردني ورَواقه، حيث تتلاقى التهوية والضوء والسكينة والمداميك التاريخية.'
@@ -213,7 +213,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                       : 'A symbol of purity, blessed land, and enduring beauty across centuries.',
                   },
                   {
-                    icon: <JordanStarIcon className="w-9 h-9" color="#B7935F" />,
+                    icon: <JordanStarIcon className="w-9 h-9" color="#E0A43A" />,
                     title: isAr ? 'النجمة السباعية' : 'The Jordan Star',
                     desc: isAr
                       ? 'النجمة السباعية الأردنية الخالدة، لمسة إشراق وتميز تتوّج الهوية وتعلن عن روح معاصرة فخورة بأصلها.'
@@ -222,13 +222,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 ].map(({ icon, title, desc }) => (
                   <div
                     key={title}
-                    className="flex flex-col gap-3 p-6 rounded-2xl bg-white border border-[#E9DDCC] shadow-sm hover:border-[#B7935F] hover:shadow-md transition-all duration-300 group"
+                    className="flex flex-col gap-3 p-6 rounded-2xl bg-white border border-line shadow-sm hover:border-accent hover:shadow-md transition-all duration-300 group"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-[#F7F3EA] flex items-center justify-center p-2.5 border border-[#E9DDCC] group-hover:bg-white group-hover:border-[#B7935F]/60 transition-colors duration-300">
+                    <div className="w-14 h-14 rounded-2xl bg-linen flex items-center justify-center p-2.5 border border-line group-hover:bg-white group-hover:border-accent/60 transition-colors duration-300">
                       {icon}
                     </div>
-                    <h3 className="font-heading font-bold text-[#3F4832] text-lg mt-1">{title}</h3>
-                    <p className="text-xs sm:text-sm text-[#746A64] leading-relaxed">{desc}</p>
+                    <h3 className="font-heading font-bold text-ink text-lg mt-1">{title}</h3>
+                    <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{desc}</p>
                   </div>
                 ))}
               </div>
@@ -242,12 +242,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       ═══════════════════════════════════════════════════ */}
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-          <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'عالمنا' : 'OUR OFFERING'}</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3F4832] leading-[1.35] font-heading">
+          <span className="rawaq-eyebrow text-brand">{isAr ? 'عالمنا' : 'OUR OFFERING'}</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-[1.35] font-heading">
             {isAr ? 'عالم يشبه تفاصيلكِ' : 'A world that matches your details'}
           </h2>
-          <div className="mx-auto my-7 h-px w-14 bg-[#B7935F]" />
-          <div className="space-y-5 text-[#4a4643] leading-relaxed max-w-2xl mx-auto text-base sm:text-lg">
+          <div className="mx-auto my-7 h-px w-14 bg-accent" />
+          <div className="space-y-5 text-ink-muted leading-relaxed max-w-2xl mx-auto text-base sm:text-lg">
             <p>
               {isAr
                 ? 'نرى الأناقة في تناغمها الكامل: في نفحة عطر ترافقكِ طوال اليوم، وفي لمسة عناية ومكياج تبرز جمالكِ الطبيعي، وفي ثوب أو عباية صُممت بذوق أردني راقٍ.'
@@ -267,18 +267,18 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* ═══════════════════════════════════════════════════
           المشهد 06 — الخاتمة والدعوة (لكل يوم تفاصيله... ولكِ رَواقكِ)
       ═══════════════════════════════════════════════════ */}
-      <section className="bg-[#3F4832] py-20 sm:py-28 relative overflow-hidden text-white">
+      <section className="bg-brand py-20 sm:py-28 relative overflow-hidden text-white">
         <OliveBranchDecoration className="absolute -end-20 -bottom-20 w-80 text-white opacity-[0.06] pointer-events-none" />
         <OliveBranchDecoration className="absolute -start-20 -top-20 w-80 text-white opacity-[0.06] pointer-events-none rotate-180" />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 text-center">
-          <span className="inline-block mb-4 text-[#D9C6A8] text-xs font-bold tracking-[0.25em] uppercase">
+          <span className="inline-block mb-4 text-linen text-xs font-bold tracking-[0.25em] uppercase">
             RAWAQ
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold text-white leading-[1.35] mb-6 font-heading">
             {isAr ? 'لكل يوم تفاصيله...' : 'Every day has its details...'}
             <br />
-            <span className="text-[#D9C6A8]">
+            <span className="text-linen">
               {isAr ? 'ولكِ رَواقكِ' : 'and you have Rawaq'}
             </span>
           </h2>
@@ -288,7 +288,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               : 'At Rawaq, we celebrate every woman who defines her style with confidence and finds beauty in the details that feel like her.'}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href={`/${locale}/shop`} className="btn-rawaq-primary bg-white !text-[#3F4832] hover:bg-[#F7F3EA] shadow-xl">
+            <Link href={`/${locale}/shop`} className="btn-rawaq-primary bg-white !text-ink hover:bg-linen shadow-xl">
               {isAr ? 'اكتشفي المجموعة' : 'Discover the collection'}
             </Link>
             <Link href={`/${locale}/contact`} className="btn-rawaq-ghost btn-rawaq-ghost--on-dark">

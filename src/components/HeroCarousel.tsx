@@ -181,7 +181,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
       <>
         {parts.map((part, index) => {
           if (part.startsWith('**') && part.endsWith('**')) {
-            return <span key={index} className="text-[#76584c]">{part.slice(2, -2)}</span>;
+            return <span key={index} className="text-brand">{part.slice(2, -2)}</span>;
           }
           return part.split('\n').map((line, i) => (
             <React.Fragment key={`${index}-${i}`}>{line}{i < part.split('\n').length - 1 && <br />}</React.Fragment>
@@ -195,7 +195,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
 
   return (
     <section
-      className="relative isolate overflow-hidden select-none focus:outline-none bg-[#F7F3EA]"
+      className="relative isolate overflow-hidden select-none focus:outline-none bg-linen"
       onMouseEnter={() => settings.pauseOnHover && setIsPaused(true)}
       onMouseLeave={() => settings.pauseOnHover && setIsPaused(false)}
       onKeyDown={handleKeyDown}
@@ -270,23 +270,23 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                   {(!desktopMediaPath || hasText || (isLinked && cta)) && (
                     <div className="mx-auto w-full max-w-7xl px-5 py-6 text-center md:px-12 md:py-10">
                       {hasText && eyebrow && (
-                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#8a6a3b] md:text-sm">{eyebrow}</p>
+                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-brand md:text-sm">{eyebrow}</p>
                       )}
                       {title?.trim() && (
-                        <h1 className="mx-auto max-w-3xl font-heading text-2xl font-bold leading-[1.35] text-[#242424] md:text-4xl lg:text-5xl">
+                        <h1 className="mx-auto max-w-3xl font-heading text-2xl font-bold leading-[1.35] text-ink md:text-4xl lg:text-5xl">
                           {renderTitle(title)}
                         </h1>
                       )}
                       {description && (
-                        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#626262] md:text-lg">{description}</p>
+                        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-muted md:text-lg">{description}</p>
                       )}
                       {isLinked && (
-                        <Link href={slideUrl} {...linkTarget} className="mt-5 inline-block rounded-full bg-[#3F4832] px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#2A3321] md:px-8 md:py-3.5 md:text-base">
+                        <Link href={slideUrl} {...linkTarget} className="mt-5 inline-block rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-brand-hover md:px-8 md:py-3.5 md:text-base">
                           {ctaLabel}
                         </Link>
                       )}
                       {hasText && (
-                        <Link href={`/${locale}/about`} className="ms-3 mt-5 hidden rounded-full border border-[#3F4832]/50 px-8 py-3.5 text-base font-bold text-[#3F4832] transition-colors hover:bg-[#3F4832]/5 md:inline-block">
+                        <Link href={`/${locale}/about`} className="ms-3 mt-5 hidden rounded-full border border-brand/50 px-8 py-3.5 text-base font-bold text-ink transition-colors hover:bg-brand/5 md:inline-block">
                           {isAr ? 'حكاية رَواق' : 'Our Story'}
                         </Link>
                       )}
@@ -297,7 +297,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                 /* -------------------------------------------------------------
                    VARIANT: SPLIT (IMAGE LEFT/RIGHT + TEXT)
                    ------------------------------------------------------------- */
-                <div className="relative w-full min-h-[560px] md:h-[85vh] md:min-h-[600px] md:max-h-[900px] bg-[#F7F3EA] flex flex-col md:flex-row">
+                <div className="relative w-full min-h-[560px] md:h-[85vh] md:min-h-[600px] md:max-h-[900px] bg-linen flex flex-col md:flex-row">
                   <div className="w-full md:w-1/2 h-72 md:h-full relative overflow-hidden">
                      {slide.imageDesktopPath ? (
                         <Image
@@ -306,25 +306,25 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                           className="absolute inset-0 h-full w-full object-contain"
                         />
                       ) : (
-                        <div className="absolute inset-0 flex items-center justify-center bg-[#E9DDCC]"><span className="text-white/50 text-6xl">✦</span></div>
+                        <div className="absolute inset-0 flex items-center justify-center bg-line"><span className="text-white/50 text-6xl">✦</span></div>
                       )}
                   </div>
                   <div className="w-full md:w-1/2 flex-1 py-8 md:h-full flex flex-col justify-center px-8 md:px-16 lg:px-24">
                     <div className={`transform transition-all duration-[1000ms] delay-300 ${isActive ? 'translate-x-0 opacity-100' : (isAr ? '-translate-x-12 opacity-0' : 'translate-x-12 opacity-0')}`}>
-                      <p className="text-[#A69A8C] text-[11px] md:text-sm font-bold tracking-[0.25em] uppercase mb-4">
+                      <p className="text-ink-muted text-[11px] md:text-sm font-bold tracking-[0.25em] uppercase mb-4">
                         {eyebrow || 'RAWAQ'}
                       </p>
-                      <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-[#242424] font-heading font-bold">
+                      <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-ink font-heading font-bold">
                         {renderTitle(title)}
                       </h1>
                       {description && (
-                        <p className="mt-5 text-base md:text-lg text-[#626262] leading-relaxed">
+                        <p className="mt-5 text-base md:text-lg text-ink-muted leading-relaxed">
                           {description}
                         </p>
                       )}
                       <div className="mt-8 flex flex-wrap gap-4 items-center">
                         {hasAction && (
-                          <Link href={slideUrl} className="bg-[#3F4832] text-white hover:bg-[#2A3321] px-8 py-3.5 rounded-full text-sm md:text-base font-bold shadow-lg transition-all">
+                          <Link href={slideUrl} className="bg-brand text-white hover:bg-brand-hover px-8 py-3.5 rounded-full text-sm md:text-base font-bold shadow-lg transition-all">
                             {cta || (isAr ? 'اكتشفي المزيد' : 'Discover More')}
                           </Link>
                         )}
@@ -350,7 +350,7 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
               aria-label={`Slide ${dotIndex + 1}`}
               onClick={() => { setIsPaused(true); setCurrentIndex(dotIndex); }}
               className={`h-1.5 rounded-full transition-all duration-500 ${
-                dotIndex === currentIndex ? 'w-10 bg-[#3F4832]' : 'w-2 bg-[#3F4832]/30 hover:bg-[#3F4832]/60'
+                dotIndex === currentIndex ? 'w-10 bg-brand' : 'w-2 bg-brand/30 hover:bg-brand/60'
               }`}
             />
           ))}

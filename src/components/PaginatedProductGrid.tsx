@@ -54,11 +54,11 @@ export function PaginatedProductGrid({
 
   return (
     <div className="w-full">
-      <div className="mb-8 flex items-center justify-between border-b border-[#E9DDCC] pb-4">
-        <span className="text-sm font-bold tracking-wider text-[#A69A8C] uppercase">
+      <div className="mb-8 flex items-center justify-between border-b border-line pb-4">
+        <span className="text-sm font-bold tracking-wider text-ink-muted uppercase">
           {isAr ? `عرض ${products.length} من ${totalCount}` : `Showing ${products.length} of ${totalCount}`}
         </span>
-        <select className="appearance-none bg-transparent text-sm font-bold text-[#2B2B2B] focus:outline-none cursor-pointer pe-4 relative">
+        <select className="appearance-none bg-transparent text-sm font-bold text-ink focus:outline-none cursor-pointer pe-4 relative">
           <option>{isAr ? 'ترتيب حسب: الأحدث' : 'Sort by: Latest'}</option>
         </select>
       </div>
@@ -73,9 +73,9 @@ export function PaginatedProductGrid({
           const totalStock = product.variants?.filter((variant: { isActive: boolean }) => variant.isActive).length ?? 0;
 
           return (
-            <article key={product.id} className="group relative flex h-full flex-col hover:-translate-y-1 transition-all duration-300 rounded-[1.5rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-[#E9DDCC] bg-white shadow-sm hover:shadow-md hover:border-[#B7935F]/60 overflow-hidden">
+            <article key={product.id} className="group relative flex h-full flex-col hover:-translate-y-1 transition-all duration-300 rounded-[1.5rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-md hover:border-accent/60 overflow-hidden">
               <Link href={`/${locale}/products/${product.slug}`} onMouseEnter={() => router.prefetch(`/${locale}/products/${product.slug}`)} onFocus={() => router.prefetch(`/${locale}/products/${product.slug}`)} className="flex h-full w-full outline-none flex-col group">
-                <div className="relative w-full aspect-square bg-[#F7F3EA] shrink-0 border-b border-[#E9DDCC]/40">
+                <div className="relative w-full aspect-square bg-linen shrink-0 border-b border-line/40">
                   <div className="absolute top-3 right-3 z-20">
                     <WishlistHeart product={{
                       id: product.id,
@@ -98,25 +98,25 @@ export function PaginatedProductGrid({
                       className={`object-cover transition duration-700 group-hover:scale-[1.03] ${totalStock === 0 ? 'opacity-50 grayscale-[0.3]' : ''}`}
                     />
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-4xl text-[#3F4832]/20">✦</div>
+                    <div className="absolute inset-0 flex items-center justify-center text-4xl text-ink/20">✦</div>
                   )}
                 </div>
 
                 <div className="flex flex-1 flex-col pt-4 pb-5 px-4 bg-white text-center">
                   {product.category?.name && (
-                    <p className="text-[10px] tracking-[0.2em] text-[#B7935F] uppercase font-semibold mb-2 opacity-80">{product.category.name}</p>
+                    <p className="text-[10px] tracking-[0.2em] text-brand uppercase font-semibold mb-2 opacity-80">{product.category.name}</p>
                   )}
-                  <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-[#242424] transition-colors group-hover:text-[#B7935F]">
+                  <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-ink transition-colors group-hover:text-brand">
                     {isAr ? product.nameAr : product.nameEn}
                   </h3>
                   <div className="mt-auto pt-4 flex items-center justify-center gap-1.5">
                     {product.variants?.length > 0 ? (
                       <>
-                        <span className="text-[10px] uppercase tracking-widest text-[#A69A8C] font-semibold">{isAr ? 'ابتداءً من' : 'From'}</span>
-                        <span className="text-[15px] font-bold text-[#3F4832]">{filsToDisplay(lowestPrice, isAr ? 'ar' : 'en')}</span>
+                        <span className="text-[10px] uppercase tracking-widest text-ink-muted font-semibold">{isAr ? 'ابتداءً من' : 'From'}</span>
+                        <span className="text-[15px] font-bold text-ink">{filsToDisplay(lowestPrice, isAr ? 'ar' : 'en')}</span>
                       </>
                     ) : (
-                      <span className="text-[13px] font-medium text-[#3F4832] underline underline-offset-4 decoration-[#D9C6A8]">{isAr ? 'اكتشفي التفاصيل' : 'Discover more'}</span>
+                      <span className="text-[13px] font-medium text-ink underline underline-offset-4 decoration-linen">{isAr ? 'اكتشفي التفاصيل' : 'Discover more'}</span>
                     )}
                   </div>
                 </div>

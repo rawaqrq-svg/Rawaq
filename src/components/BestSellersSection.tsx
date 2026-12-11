@@ -119,13 +119,13 @@ export async function BestSellersSection({ locale }: { locale: string }) {
     : (isAr ? 'يحبها عملاؤنا' : 'LOVED BY CUSTOMERS');
 
   return (
-    <section className="bg-[#F7F3EA] py-16 sm:py-20" dir={isAr ? 'rtl' : 'ltr'}>
+    <section className="bg-linen py-16 sm:py-20" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Heading */}
         <div className="mb-10 text-center">
           <span className="rawaq-eyebrow">{eyebrow}</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#3F4832]">{title}</h2>
-          <div className="mx-auto mt-4 h-px w-12 bg-[#B7935F]" />
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">{title}</h2>
+          <div className="mx-auto mt-4 h-px w-12 bg-accent" />
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -137,9 +137,9 @@ export async function BestSellersSection({ locale }: { locale: string }) {
               <Link
                 key={product.id}
                 href={`/${locale}/products/${product.slug}`}
-                className="group relative flex h-full flex-col outline-none transition-all duration-300 hover:-translate-y-1 rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-[#E9DDCC] bg-white shadow-sm hover:shadow-lg hover:border-[#B7935F]/60 overflow-hidden"
+                className="group relative flex h-full flex-col outline-none transition-all duration-300 hover:-translate-y-1 rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg hover:border-accent/60 overflow-hidden"
               >
-                <div className="relative w-full aspect-square bg-[#F7F3EA] shrink-0 overflow-hidden">
+                <div className="relative w-full aspect-square bg-linen shrink-0 overflow-hidden">
                   {image ? (
                     <Image
                       src={image.startsWith('local://') ? image.replace('local://', '/') : image}
@@ -150,21 +150,21 @@ export async function BestSellersSection({ locale }: { locale: string }) {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-4xl text-[#B7935F]/30">✦</div>
+                    <div className="flex h-full items-center justify-center text-4xl text-brand/30">✦</div>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col pt-4 pb-5 px-4 text-center bg-white">
-                  <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-[#242424] transition-colors group-hover:text-[#3F4832]">
+                  <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-ink transition-colors group-hover:text-ink">
                     {name}
                   </h3>
                   <div className="mt-auto pt-3 flex items-center justify-center gap-1.5">
                     {price ? (
                       <>
-                        <span className="text-[10px] uppercase tracking-widest text-[#A69A8C] font-semibold">{isAr ? 'ابتداءً من' : 'From'}</span>
-                        <span className="text-[15px] font-bold text-[#3F4832]">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>
+                        <span className="text-[10px] uppercase tracking-widest text-ink-muted font-semibold">{isAr ? 'ابتداءً من' : 'From'}</span>
+                        <span className="text-[15px] font-bold text-ink">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>
                       </>
                     ) : (
-                      <span className="text-[13px] font-medium text-[#3F4832] underline underline-offset-4 decoration-[#D9C6A8]">{isAr ? 'اكتشفي التفاصيل' : 'Discover more'}</span>
+                      <span className="text-[13px] font-medium text-ink underline underline-offset-4 decoration-linen">{isAr ? 'اكتشفي التفاصيل' : 'Discover more'}</span>
                     )}
                   </div>
                 </div>

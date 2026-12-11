@@ -14,7 +14,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
   const whatsappUrl = socialLinks.whatsapp || STORE_WHATSAPP_URL;
 
   return (
-    <footer className="relative overflow-hidden bg-[#3F4832] text-white" dir={isAr ? 'rtl' : 'ltr'}>
+    <footer className="relative overflow-hidden bg-brand text-white" dir={isAr ? 'rtl' : 'ltr'}>
 
       {/* ── Main footer body ── */}
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
@@ -23,7 +23,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
           {/* ─ Column 1: Brand ─ */}
           <div>
             <Link href={`/${locale}`} className="mb-6 inline-flex items-center" aria-label={isAr ? 'رَواق — الرئيسية' : 'Rawaq — Home'}>
-              <span className="inline-flex bg-[#fbfaf8] px-3 py-2">
+              <span className="inline-flex bg-bg px-3 py-2">
                 <Image
                   src="/brand/logo_rawaq.png"
                   alt="رَواق"
@@ -52,7 +52,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-[#B7935F] hover:text-[#B7935F]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-accent hover:text-accent"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -65,7 +65,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-[#B7935F] hover:text-[#B7935F]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-accent hover:text-accent"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -77,7 +77,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-[#B7935F] hover:text-[#B7935F]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-accent hover:text-accent"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
@@ -88,7 +88,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
 
           {/* ─ Column 2: Shop ─ */}
           <div>
-            <h4 className="mb-5 text-sm font-bold tracking-[.14em] text-[#B7935F] uppercase">
+            <h4 className="mb-5 text-sm font-bold tracking-[.14em] text-linen uppercase">
               {isAr ? 'تسوّقي' : 'Shop'}
             </h4>
             <ul className="space-y-3 text-sm text-white/65">
@@ -101,7 +101,7 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
 
           {/* ─ Column 3: Customer care ─ */}
           <div>
-            <h4 className="mb-5 text-sm font-bold tracking-[.14em] text-[#B7935F] uppercase">
+            <h4 className="mb-5 text-sm font-bold tracking-[.14em] text-linen uppercase">
               {isAr ? 'خدمة العملاء' : 'Customer care'}
             </h4>
             <ul className="space-y-3 text-sm text-white/65">
@@ -122,9 +122,9 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
               : `© ${new Date().getFullYear()} Rawaq — All rights reserved`}
           </p>
           <p className="flex items-center justify-center gap-2 text-xs text-white/40">
-            <span className="text-[#B7935F]" aria-hidden="true">✦</span>
+            <span className="text-accent" aria-hidden="true">✦</span>
             {isAr ? 'بروح أردنية' : 'Jordanian at heart'}
-            <span className="text-[#B7935F]" aria-hidden="true">✦</span>
+            <span className="text-accent" aria-hidden="true">✦</span>
           </p>
         </div>
       </div>

@@ -71,7 +71,7 @@ export async function OffersSection({ locale }: { locale: string }) {
     <section
       className="py-16 sm:py-20"
       dir={isAr ? 'rtl' : 'ltr'}
-      style={{ background: 'linear-gradient(135deg, #fdf7f5 0%, #f5ede8 40%, #fdf7f5 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #FAF5EC 0%, #EBD3D3 40%, #FAF5EC 100%)' }}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
@@ -79,11 +79,11 @@ export async function OffersSection({ locale }: { locale: string }) {
         {hasOffers && (
           <div className="mb-16">
             <div className="mb-10 text-center">
-              <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'عروض سارية' : 'ACTIVE OFFERS'}</span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#3F4832]">
+              <span className="rawaq-eyebrow text-brand">{isAr ? 'عروض سارية' : 'ACTIVE OFFERS'}</span>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">
                 {isAr ? 'تفاصيل جميلة، بأسعار أجمل' : 'Beautiful details, better prices'}
               </h2>
-              <div className="mx-auto mt-4 h-px w-12 bg-[#C9A89E]" />
+              <div className="mx-auto mt-4 h-px w-12 bg-blush" />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -100,15 +100,15 @@ export async function OffersSection({ locale }: { locale: string }) {
                   <Link
                     key={product.id}
                     href={`/${locale}/products/${product.slug}`}
-                    className="group relative flex flex-col overflow-hidden rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-[#E9DDCC] bg-white shadow-sm hover:shadow-lg hover:border-[#C9A89E]/60 transition-all duration-300 hover:-translate-y-1"
+                    className="group relative flex flex-col overflow-hidden rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg hover:border-blush/60 transition-all duration-300 hover:-translate-y-1"
                   >
                     {/* Discount badge */}
                     {discountPct > 0 && (
-                      <span className="absolute top-3 start-3 z-10 flex items-center justify-center rounded-full bg-[#3F4832] px-2.5 py-1 text-[11px] font-bold text-white">
+                      <span className="absolute top-3 start-3 z-10 flex items-center justify-center rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white">
                         -{discountPct}%
                       </span>
                     )}
-                    <div className="relative aspect-square overflow-hidden bg-[#fdf7f5]">
+                    <div className="relative aspect-square overflow-hidden bg-bg">
                       {image ? (
                         <Image
                           src={image.startsWith('local://') ? image.replace('local://', '/') : image}
@@ -119,17 +119,17 @@ export async function OffersSection({ locale }: { locale: string }) {
                           className="object-cover p-0 transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-4xl text-[#C9A89E]/30">✦</div>
+                        <div className="flex h-full items-center justify-center text-4xl text-blush/30">✦</div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col px-4 pb-5 pt-3 text-center">
-                      <h3 className="line-clamp-2 min-h-[3rem] text-sm font-medium text-[#242424]">{name}</h3>
+                      <h3 className="line-clamp-2 min-h-[3rem] text-sm font-medium text-ink">{name}</h3>
                       <div className="mt-auto pt-2 flex flex-col items-center gap-0.5">
                         {comparePrice && (
-                          <span className="text-xs text-[#A69A8C] line-through">{filsToDisplay(comparePrice, isAr ? 'ar' : 'en')}</span>
+                          <span className="text-xs text-ink-muted line-through">{filsToDisplay(comparePrice, isAr ? 'ar' : 'en')}</span>
                         )}
                         {currentPrice && (
-                          <span className="text-base font-bold text-[#3F4832]">{filsToDisplay(currentPrice, isAr ? 'ar' : 'en')}</span>
+                          <span className="text-base font-bold text-ink">{filsToDisplay(currentPrice, isAr ? 'ar' : 'en')}</span>
                         )}
                       </div>
                     </div>
@@ -150,11 +150,11 @@ export async function OffersSection({ locale }: { locale: string }) {
         {hasGifts && (
           <div>
             <div className="mb-10 text-center">
-              <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'هدايا مختارة' : 'GIFT IDEAS'}</span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#3F4832]">
+              <span className="rawaq-eyebrow text-brand">{isAr ? 'هدايا مختارة' : 'GIFT IDEAS'}</span>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">
                 {isAr ? 'للفرح تفاصيل خاصة' : 'Joy is in the details'}
               </h2>
-              <div className="mx-auto mt-4 h-px w-12 bg-[#C9A89E]" />
+              <div className="mx-auto mt-4 h-px w-12 bg-blush" />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -166,9 +166,9 @@ export async function OffersSection({ locale }: { locale: string }) {
                   <Link
                     key={product.id}
                     href={`/${locale}/products/${product.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-[#E9DDCC] bg-white shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                    className="group flex flex-col overflow-hidden rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
                   >
-                    <div className="relative aspect-square overflow-hidden bg-[#fdf7f5]">
+                    <div className="relative aspect-square overflow-hidden bg-bg">
                       {image ? (
                         <Image
                           src={image.startsWith('local://') ? image.replace('local://', '/') : image}
@@ -178,13 +178,13 @@ export async function OffersSection({ locale }: { locale: string }) {
                           className="object-cover p-0 transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-4xl text-[#C9A89E]/30">✦</div>
+                        <div className="flex h-full items-center justify-center text-4xl text-blush/30">✦</div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col px-4 pb-5 pt-3 text-center">
-                      <h3 className="line-clamp-2 min-h-[3rem] text-sm font-medium text-[#242424]">{name}</h3>
+                      <h3 className="line-clamp-2 min-h-[3rem] text-sm font-medium text-ink">{name}</h3>
                       <div className="mt-auto pt-2">
-                        {price && <span className="text-[15px] font-bold text-[#3F4832]">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>}
+                        {price && <span className="text-[15px] font-bold text-ink">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>}
                       </div>
                     </div>
                   </Link>

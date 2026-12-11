@@ -65,74 +65,74 @@ export const OliveBranchIcon = ({ className = "w-10 h-10" }: { className?: strin
     {/* الساق الرئيسية */}
     <path
       d="M10 54 C16 44, 24 34, 38 22 C45 16, 52 11, 56 9"
-      stroke="#556B2F"
+      stroke="#4F5D2F"
       strokeWidth="2.5"
       strokeLinecap="round"
     />
     {/* التفرعات الصغيرة */}
-    <path d="M22 41 C20 37, 18 34, 15 32" stroke="#556B2F" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M32 29 C34 25, 36 21, 38 18" stroke="#556B2F" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M42 19 C45 16, 49 14, 52 13" stroke="#556B2F" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M28 34 C31 36, 35 38, 38 41" stroke="#556B2F" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M22 41 C20 37, 18 34, 15 32" stroke="#4F5D2F" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M32 29 C34 25, 36 21, 38 18" stroke="#4F5D2F" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M42 19 C45 16, 49 14, 52 13" stroke="#4F5D2F" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M28 34 C31 36, 35 38, 38 41" stroke="#4F5D2F" strokeWidth="1.8" strokeLinecap="round" />
 
     {/* ورقة 1 (سفلية) */}
     <path
       d="M15 32 C10 26, 7 26, 5 30 C5 34, 10 36, 15 32 Z"
-      fill="#6B7A52"
-      stroke="#3F4832"
+      fill="#4F5D2F"
+      stroke="#8A1C2B"
       strokeWidth="1"
     />
-    <path d="M9 30 C11 31, 13 32, 15 32" stroke="#8FA072" strokeWidth="0.8" />
+    <path d="M9 30 C11 31, 13 32, 15 32" stroke="#4F5D2F" strokeWidth="0.8" />
 
     {/* ورقة 2 (وسطى يسار) */}
     <path
       d="M24 30 C19 23, 14 24, 13 28 C13 33, 19 33, 24 30 Z"
-      fill="#5B6846"
-      stroke="#3F4832"
+      fill="#4F5D2F"
+      stroke="#8A1C2B"
       strokeWidth="1"
     />
-    <path d="M18 27 C20 28, 22 29, 24 30" stroke="#8FA072" strokeWidth="0.8" />
+    <path d="M18 27 C20 28, 22 29, 24 30" stroke="#4F5D2F" strokeWidth="0.8" />
 
     {/* ورقة 3 (وسطى يمين) */}
     <path
       d="M38 41 C44 44, 48 42, 48 38 C47 33, 41 35, 38 41 Z"
-      fill="#6B7A52"
-      stroke="#3F4832"
+      fill="#4F5D2F"
+      stroke="#8A1C2B"
       strokeWidth="1"
     />
-    <path d="M41 38 C43 38, 45 39, 47 40" stroke="#8FA072" strokeWidth="0.8" />
+    <path d="M41 38 C43 38, 45 39, 47 40" stroke="#4F5D2F" strokeWidth="0.8" />
 
     {/* ورقة 4 (علوية يسار) */}
     <path
       d="M38 18 C39 12, 37 8, 33 8 C30 9, 32 15, 38 18 Z"
-      fill="#6B7A52"
-      stroke="#3F4832"
+      fill="#4F5D2F"
+      stroke="#8A1C2B"
       strokeWidth="1"
     />
 
     {/* ورقة 5 (قمة الغصن) */}
     <path
       d="M56 9 C60 6, 62 7, 61 10 C59 13, 55 12, 56 9 Z"
-      fill="#5B6846"
-      stroke="#3F4832"
+      fill="#4F5D2F"
+      stroke="#8A1C2B"
       strokeWidth="1"
     />
 
     {/* ورقة 6 (علوية يمين) */}
     <path
       d="M52 13 C54 18, 57 20, 59 18 C61 15, 57 13, 52 13 Z"
-      fill="#6B7A52"
-      stroke="#3F4832"
+      fill="#4F5D2F"
+      stroke="#8A1C2B"
       strokeWidth="1"
     />
 
     {/* حبة زيتون أولى (سفلية متدلية بلمعة نضرة) */}
-    <ellipse cx="27" cy="42" rx="4.5" ry="6" transform="rotate(-20 27 42)" fill="#363E28" stroke="#B7935F" strokeWidth="1" />
-    <ellipse cx="25.5" cy="40.5" rx="1.2" ry="2" transform="rotate(-20 25.5 40.5)" fill="#8FA072" opacity="0.75" />
+    <ellipse cx="27" cy="42" rx="4.5" ry="6" transform="rotate(-20 27 42)" fill="#6E1622" stroke="#E0A43A" strokeWidth="1" />
+    <ellipse cx="25.5" cy="40.5" rx="1.2" ry="2" transform="rotate(-20 25.5 40.5)" fill="#4F5D2F" opacity="0.75" />
 
     {/* حبة زيتون ثانية (علوية ناضجة) */}
-    <ellipse cx="44" cy="26" rx="4" ry="5.5" transform="rotate(25 44 26)" fill="#434E33" stroke="#B7935F" strokeWidth="1" />
-    <ellipse cx="45" cy="24.5" rx="1" ry="1.8" transform="rotate(25 45 24.5)" fill="#9CB280" opacity="0.75" />
+    <ellipse cx="44" cy="26" rx="4" ry="5.5" transform="rotate(25 44 26)" fill="#6E1622" stroke="#E0A43A" strokeWidth="1" />
+    <ellipse cx="45" cy="24.5" rx="1" ry="1.8" transform="rotate(25 45 24.5)" fill="#4F5D2F" opacity="0.75" />
   </svg>
 );
 
@@ -141,8 +141,8 @@ export const OliveBranchIcon = ({ className = "w-10 h-10" }: { className?: strin
  */
 export const JordanianStoneArchIcon = ({
   className = "w-10 h-10",
-  primaryColor = "#B7935F",
-  stoneColor = "#D9C6A8",
+  primaryColor = "#E0A43A",
+  stoneColor = "#F3EADB",
 }: {
   className?: string;
   primaryColor?: string;
@@ -208,47 +208,47 @@ export const JordanianStoneArchIcon = ({
 export const TatreezEmbroideryIcon = ({ className = "w-10 h-10" }: { className?: string }) => (
   <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     {/* خلفية قماش الكتان التراثي بنسيج ناعم */}
-    <rect x="6" y="6" width="52" height="52" rx="10" fill="#FDFBF7" stroke="#E9DDCC" strokeWidth="1.2" strokeDasharray="3 3" />
+    <rect x="6" y="6" width="52" height="52" rx="10" fill="#FAF5EC" stroke="#E3D3B9" strokeWidth="1.2" strokeDasharray="3 3" />
 
     {/* خريطة غرز الصليب التراثية المتقاطعة (Cross-Stitch Rosette) */}
     <g strokeLinecap="square">
       {/* قلب الوردة المطرز بالذهب القرمزي */}
-      <path d="M30 32 L34 32 M32 30 L32 34" stroke="#C9A24D" strokeWidth="2.5" />
-      <path d="M30 30 L34 34 M34 30 L30 34" stroke="#A61E22" strokeWidth="2" />
+      <path d="M30 32 L34 32 M32 30 L32 34" stroke="#E0A43A" strokeWidth="2.5" />
+      <path d="M30 30 L34 34 M34 30 L30 34" stroke="#8A1C2B" strokeWidth="2" />
 
       {/* بتلات الوردة الرئيسية - أحمر قاني كلاسيكي */}
-      <path d="M30 22 L34 26 M34 22 L30 26" stroke="#A61E22" strokeWidth="2.2" />
-      <path d="M30 38 L34 42 M34 38 L30 42" stroke="#A61E22" strokeWidth="2.2" />
-      <path d="M22 30 L26 34 M26 30 L22 34" stroke="#A61E22" strokeWidth="2.2" />
-      <path d="M38 30 L42 34 M42 30 L38 34" stroke="#A61E22" strokeWidth="2.2" />
+      <path d="M30 22 L34 26 M34 22 L30 26" stroke="#8A1C2B" strokeWidth="2.2" />
+      <path d="M30 38 L34 42 M34 38 L30 42" stroke="#8A1C2B" strokeWidth="2.2" />
+      <path d="M22 30 L26 34 M26 30 L22 34" stroke="#8A1C2B" strokeWidth="2.2" />
+      <path d="M38 30 L42 34 M42 30 L38 34" stroke="#8A1C2B" strokeWidth="2.2" />
 
       {/* بتلات خيوط الزيتوني التراثية في الزوايا */}
-      <path d="M24 24 L28 28 M28 24 L24 28" stroke="#3F4832" strokeWidth="2.2" />
-      <path d="M36 24 L40 28 M40 24 L36 28" stroke="#3F4832" strokeWidth="2.2" />
-      <path d="M24 36 L28 40 M28 36 L24 40" stroke="#3F4832" strokeWidth="2.2" />
-      <path d="M36 36 L40 40 M40 36 L36 40" stroke="#3F4832" strokeWidth="2.2" />
+      <path d="M24 24 L28 28 M28 24 L24 28" stroke="#8A1C2B" strokeWidth="2.2" />
+      <path d="M36 24 L40 28 M40 24 L36 28" stroke="#8A1C2B" strokeWidth="2.2" />
+      <path d="M24 36 L28 40 M28 36 L24 40" stroke="#8A1C2B" strokeWidth="2.2" />
+      <path d="M36 36 L40 40 M40 36 L36 40" stroke="#8A1C2B" strokeWidth="2.2" />
 
       {/* نجوم الأطراف بخيوط القصب الذهبية */}
-      <path d="M32 14 L32 18 M30 16 L34 16" stroke="#C9A24D" strokeWidth="2" />
-      <path d="M32 46 L32 50 M30 48 L34 48" stroke="#C9A24D" strokeWidth="2" />
-      <path d="M14 32 L18 32 M16 30 L16 34" stroke="#C9A24D" strokeWidth="2" />
-      <path d="M46 32 L50 32 M48 30 L48 34" stroke="#C9A24D" strokeWidth="2" />
+      <path d="M32 14 L32 18 M30 16 L34 16" stroke="#E0A43A" strokeWidth="2" />
+      <path d="M32 46 L32 50 M30 48 L34 48" stroke="#E0A43A" strokeWidth="2" />
+      <path d="M14 32 L18 32 M16 30 L16 34" stroke="#E0A43A" strokeWidth="2" />
+      <path d="M46 32 L50 32 M48 30 L48 34" stroke="#E0A43A" strokeWidth="2" />
 
       {/* غرز التطريز في الزوايا المحيطة */}
-      <path d="M18 18 L22 22 M22 18 L18 22" stroke="#A61E22" strokeWidth="1.8" />
-      <path d="M42 18 L46 22 M46 18 L42 22" stroke="#A61E22" strokeWidth="1.8" />
-      <path d="M18 42 L22 46 M22 42 L18 46" stroke="#A61E22" strokeWidth="1.8" />
-      <path d="M42 42 L46 46 M46 42 L42 46" stroke="#A61E22" strokeWidth="1.8" />
+      <path d="M18 18 L22 22 M22 18 L18 22" stroke="#8A1C2B" strokeWidth="1.8" />
+      <path d="M42 18 L46 22 M46 18 L42 22" stroke="#8A1C2B" strokeWidth="1.8" />
+      <path d="M18 42 L22 46 M22 42 L18 46" stroke="#8A1C2B" strokeWidth="1.8" />
+      <path d="M42 42 L46 46 M46 42 L42 46" stroke="#8A1C2B" strokeWidth="1.8" />
     </g>
 
     {/* لمسة بريق في المركز */}
-    <polygon points="32,27 37,32 32,37 27,32" fill="#A61E22" fillOpacity="0.12" stroke="#A61E22" strokeWidth="0.8" />
-    <circle cx="32" cy="32" r="2.2" fill="#C9A24D" />
+    <polygon points="32,27 37,32 32,37 27,32" fill="#8A1C2B" fillOpacity="0.12" stroke="#8A1C2B" strokeWidth="0.8" />
+    <circle cx="32" cy="32" r="2.2" fill="#E0A43A" />
 
     {/* انسياب خيط الحرير الذهبي في الأسفل */}
     <path
       d="M12 52 C22 55, 42 55, 52 52"
-      stroke="#C9A24D"
+      stroke="#E0A43A"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeDasharray="4 2"
@@ -261,7 +261,7 @@ export const TatreezEmbroideryIcon = ({ className = "w-10 h-10" }: { className?:
  */
 export const JordanStarIcon = ({
   className = "w-10 h-10",
-  color = "#B7935F",
+  color = "#E0A43A",
 }: {
   className?: string;
   color?: string;

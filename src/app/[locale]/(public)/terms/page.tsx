@@ -117,26 +117,26 @@ Rawaq | Elegance Rooted in Heritage 🌿`
   const cms = await getCMSContent('terms_conditions', defaultTerms);
 
   return (
-    <main className="min-h-screen bg-[#F7F3EA]" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="min-h-screen bg-linen" dir={isAr ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <section className="bg-[#3F4832] py-16 sm:py-24 relative overflow-hidden border-b border-[#B7935F]/60 text-center text-white">
-        <p className="rawaq-eyebrow text-[#B7935F]">OUR COMMITMENT</p>
+      <section className="bg-brand py-16 sm:py-24 relative overflow-hidden border-b border-accent/60 text-center text-white">
+        <p className="rawaq-eyebrow text-linen">OUR COMMITMENT</p>
         <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold font-heading !text-white">
           {isAr ? cms.titleAr : cms.titleEn}
         </h1>
-        <p className="mt-3 text-xs sm:text-sm text-[#D9C6A8] font-mono">
+        <p className="mt-3 text-xs sm:text-sm text-linen font-mono">
           {isAr ? 'وثيقة الشروط والسياسات الرسمية — الإصدار JO-2026-v1.0' : 'Official Policy Document — Edition JO-2026-v1.0'}
         </p>
       </section>
 
       <section className="py-12 sm:py-16 px-5 sm:px-8 max-w-4xl mx-auto -mt-10 relative z-10">
-        <div className="rounded-3xl border border-[#E9DDCC] bg-white p-7 sm:p-12 shadow-sm space-y-6">
-          <div className="flex items-center justify-between border-b border-[#E9DDCC] pb-4 text-xs font-semibold text-stone-500">
+        <div className="rounded-3xl border border-line bg-white p-7 sm:p-12 shadow-sm space-y-6">
+          <div className="flex items-center justify-between border-b border-line pb-4 text-xs font-semibold text-stone-500">
             <span>{isAr ? 'المملكة الأردنية الهاشمية' : 'Hashemite Kingdom of Jordan'}</span>
-            <span className="font-mono text-[#3F4832] font-bold">JO-2026-v1.0</span>
+            <span className="font-mono text-ink font-bold">JO-2026-v1.0</span>
           </div>
 
-          <div className="prose prose-zinc max-w-none text-[#4A4643] leading-relaxed whitespace-pre-line text-sm sm:text-base prose-headings:text-[#2B2B2B] prose-strong:text-[#2B2B2B]">
+          <div className="prose prose-zinc max-w-none text-ink-muted leading-relaxed whitespace-pre-line text-sm sm:text-base prose-headings:text-ink prose-strong:text-ink">
             {isAr ? cms.contentAr : cms.contentEn}
           </div>
         </div>

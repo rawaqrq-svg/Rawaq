@@ -69,7 +69,7 @@ export function WishlistHeart({ product, className = '' }: WishlistHeartProps) {
     <button
       onClick={toggleWishlist}
       className={`rounded-full border p-2.5 backdrop-blur-md transition-all ${
-        isWished ? 'border-[#3F4832] bg-[#3F4832] text-white shadow-sm' : 'border-[#B7935F]/75 bg-[#F7F3EA]/95 text-[#3F4832] shadow-[0_2px_6px_rgba(91,42,30,.10)] hover:border-[#3F4832] hover:bg-white'
+        isWished ? 'border-brand bg-brand text-white shadow-sm' : 'border-accent/75 bg-linen/95 text-ink shadow-[0_2px_6px_rgba(91,42,30,.10)] hover:border-brand hover:bg-white'
       } ${className}`}
       aria-label={isWished ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
     >

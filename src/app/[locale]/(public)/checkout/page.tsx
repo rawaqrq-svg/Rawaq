@@ -181,7 +181,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
 
   return (
     <div className="container mx-auto px-6 py-12 bg-[var(--color-ivory-100)] min-h-screen">
-      <h1 className="text-3xl font-bold font-heading text-[#3F4832] mb-8">
+      <h1 className="text-3xl font-bold font-heading text-ink mb-8">
         {isAr ? 'إتمام الشراء' : 'Checkout'}
       </h1>
       
@@ -198,15 +198,15 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
               isSubmittingRef.current = true;
               setIsSubmittingLocal(true);
             }}
-            className="bg-white p-8 rounded-2xl shadow-sm border border-[#E9DDCC]"
+            className="bg-white p-8 rounded-2xl shadow-sm border border-line"
           >
-            <h2 className="text-xl font-bold text-[#2B2B2B] mb-6 font-heading">
+            <h2 className="text-xl font-bold text-ink mb-6 font-heading">
               {isAr ? 'تفاصيل التوصيل' : 'Delivery Details'}
             </h2>
             
             <div className="space-y-4">
               <div>
-                <label htmlFor="customerName" className="block text-sm font-medium text-[#2B2B2B] mb-1.5">
+                <label htmlFor="customerName" className="block text-sm font-medium text-ink mb-1.5">
                   {isAr ? 'الاسم الكامل' : 'Full Name'}
                 </label>
                 <input
@@ -214,12 +214,12 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   id="customerName"
                   name="customerName"
                   required
-                  className="w-full border border-[#E9DDCC] rounded-xl px-4 py-2.5 focus:border-[#3F4832] focus:ring-2 focus:ring-[#3F4832]/20 outline-none transition-all"
+                  className="w-full border border-line rounded-xl px-4 py-2.5 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                 />
               </div>
               
               <div>
-                <label htmlFor="customerPhone" className="block text-sm font-medium text-[#2B2B2B] mb-1.5">
+                <label htmlFor="customerPhone" className="block text-sm font-medium text-ink mb-1.5">
                   {isAr ? 'رقم الهاتف (الأردن)' : 'Phone Number (Jordan)'}
                 </label>
                 <input
@@ -229,12 +229,12 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   required
                   dir="ltr"
                   placeholder="07XXXXXXXX"
-                  className="w-full border border-[#E9DDCC] rounded-xl px-4 py-2.5 text-right focus:border-[#3F4832] focus:ring-2 focus:ring-[#3F4832]/20 outline-none transition-all"
+                  className="w-full border border-line rounded-xl px-4 py-2.5 text-right focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="addressStreet" className="block text-sm font-medium text-[#2B2B2B] mb-1.5">
+                <label htmlFor="addressStreet" className="block text-sm font-medium text-ink mb-1.5">
                   {isAr ? 'العنوان بالتفصيل' : 'Detailed Address'}
                 </label>
                 <input
@@ -243,12 +243,12 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   name="addressStreet"
                   required
                   placeholder={isAr ? 'المنطقة، اسم الشارع، رقم/اسم البناية، وأي علامة مميزة...' : 'Area, street name, building number/name, landmarks...'}
-                  className="w-full border border-[#E9DDCC] rounded-xl px-4 py-2.5 focus:border-[#3F4832] focus:ring-2 focus:ring-[#3F4832]/20 outline-none transition-all"
+                  className="w-full border border-line rounded-xl px-4 py-2.5 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="shippingZoneId" className="block text-sm font-medium text-[#2B2B2B] mb-1.5">
+                <label htmlFor="shippingZoneId" className="block text-sm font-medium text-ink mb-1.5">
                   {isAr ? 'منطقة التوصيل' : 'Shipping Zone'}
                 </label>
                 <select
@@ -256,7 +256,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   name="shippingZoneId"
                   value={selectedZoneId}
                   onChange={(e) => setSelectedZoneId(e.target.value)}
-                  className="w-full border border-[#E9DDCC] rounded-xl px-4 py-2.5 focus:border-[#3F4832] focus:ring-2 focus:ring-[#3F4832]/20 outline-none bg-white text-[#2B2B2B] transition-all"
+                  className="w-full border border-line rounded-xl px-4 py-2.5 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none bg-white text-ink transition-all"
                 >
                   {zones.map((zone) => (
                     <option key={zone.id} value={zone.id}>
@@ -294,7 +294,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
             )}
 
             {/* شروط وأحكام الشراء وسياسة الإرجاع المتوافقة مع القانون الأردني */}
-            <div className="mt-6 p-4 rounded-2xl bg-[#FBF8F2] border border-[#E9DDCC] space-y-3 text-right">
+            <div className="mt-6 p-4 rounded-2xl bg-bg border border-line space-y-3 text-right">
               <div>
                 <label className="flex items-start gap-3 cursor-pointer select-none">
                   <input
@@ -304,7 +304,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                     checked={termsAccepted}
                     onChange={(e) => setTermsAccepted(e.target.checked)}
                     required
-                    className="mt-1 w-4 h-4 rounded border-stone-300 text-[#3F4832] focus:ring-[#3F4832] cursor-pointer accent-[#3F4832]"
+                    className="mt-1 w-4 h-4 rounded border-stone-300 text-ink focus:ring-brand cursor-pointer accent-brand"
                   />
                   <span className="text-xs sm:text-sm font-medium text-stone-800 leading-snug">
                     {isAr
@@ -314,12 +314,12 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                 </label>
               </div>
 
-              <div className="pt-2 border-t border-[#E9DDCC]/70 text-left flex items-center justify-between text-xs">
+              <div className="pt-2 border-t border-line/70 text-left flex items-center justify-between text-xs">
                 <span className="text-[10px] text-stone-500 font-mono">الإصدار: JO-2026-v1.0</span>
                 <button
                   type="button"
                   onClick={() => setShowTermsModal(true)}
-                  className="text-[#3F4832] hover:text-[#B7935F] font-bold underline inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-ink hover:text-brand font-bold underline inline-flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>{isAr ? 'قراءة السياسات والشروط كاملة 📄' : 'Read full Terms & Policies 📄'}</span>
                 </button>
@@ -361,9 +361,9 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
 
         {/* Order Summary */}
         <div>
-          <div className="bg-white p-8 rounded-2xl border border-[#E9DDCC] shadow-sm">
+          <div className="bg-white p-8 rounded-2xl border border-line shadow-sm">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-[#2B2B2B] font-heading">
+              <h2 className="text-xl font-bold text-ink font-heading">
                 {isAr ? 'ملخص الطلب' : 'Order Summary'}
               </h2>
               {cartItems.length > 0 && (
@@ -412,9 +412,9 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   const options = giftReward.giftVariants ?? [];
                   const choiceRequired = giftReward.giftSelectionMode === 'CUSTOMER_CHOICE';
                   const selectedGift = options.find(option => option.id === selectedGiftVariantId) ?? (!choiceRequired ? options[0] : undefined);
-                  return <section className="rounded-2xl border border-[#D9C6A8] bg-[#FBF8F2] p-4" aria-label={isAr ? 'اختيار الهدية' : 'Choose your gift'}>
-                    <div className="flex items-start gap-3"><span className="text-2xl" aria-hidden="true">🎁</span><div className="min-w-0 flex-1"><p className="font-black text-[#3F4832]">{isAr ? `مبروك! ${giftReward.name}` : `Congratulations! ${giftReward.name}`}</p><p className="mt-1 text-xs leading-5 text-zinc-600">{isAr ? (choiceRequired ? 'اختاري هديتك المجانية لإضافتها إلى الطلب.' : 'أُضيفت هديتك المحددة إلى الطلب مجانًا.') : (choiceRequired ? 'Choose one free gift to add to your order.' : 'Your selected gift is added to the order for free.')}</p></div></div>
-                    {choiceRequired ? <div className="mt-3 grid gap-2 sm:grid-cols-2">{options.map(option => <label key={option.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border bg-white p-3 transition ${selectedGiftVariantId === option.id ? 'border-[#3F4832] ring-2 ring-[#3F4832]/20' : 'border-[#E9DDCC]'}`}><input type="radio" name="giftPicker" value={option.id} checked={selectedGiftVariantId === option.id} onChange={() => setSelectedGiftVariantId(option.id)} className="h-4 w-4 accent-[#3F4832]" />{(option.mainImage || option.product.images?.[0]?.url) ? <img src={normalizeMediaUrl(option.mainImage || option.product.images?.[0]?.url)} alt="" className="h-12 w-12 rounded-lg object-cover" /> : <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#F7F3EA]">✦</span>}<span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{isAr ? option.product.nameAr : option.product.nameEn}</span><span className="block text-xs text-zinc-500">{option.size}{option.colorName ? ` · ${option.colorName}` : ''}</span></span><span className="text-left text-xs font-bold text-emerald-700"><span className="block">{isAr ? 'مجانًا' : 'Free'}</span><span className="block font-normal text-zinc-400 line-through">{filsToDisplay(option.price, isAr ? 'ar' : 'en')}</span></span></label>)}</div> : selectedGift && <div className="mt-3 flex items-center gap-3 rounded-xl bg-white p-3 text-sm font-bold">{(selectedGift.mainImage || selectedGift.product.images?.[0]?.url) ? <img src={normalizeMediaUrl(selectedGift.mainImage || selectedGift.product.images?.[0]?.url)} alt="" className="h-12 w-12 rounded-lg object-cover" /> : <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#F7F3EA]">✦</span>}<span className="min-w-0 flex-1">{isAr ? selectedGift.product.nameAr : selectedGift.product.nameEn} · {selectedGift.size}</span><span className="text-left text-xs font-bold text-emerald-700">{isAr ? 'مجانًا' : 'Free'}<span className="block font-normal text-zinc-400 line-through">{filsToDisplay(selectedGift.price, isAr ? 'ar' : 'en')}</span></span></div>}
+                  return <section className="rounded-2xl border border-line bg-bg p-4" aria-label={isAr ? 'اختيار الهدية' : 'Choose your gift'}>
+                    <div className="flex items-start gap-3"><span className="text-2xl" aria-hidden="true">🎁</span><div className="min-w-0 flex-1"><p className="font-black text-ink">{isAr ? `مبروك! ${giftReward.name}` : `Congratulations! ${giftReward.name}`}</p><p className="mt-1 text-xs leading-5 text-zinc-600">{isAr ? (choiceRequired ? 'اختاري هديتك المجانية لإضافتها إلى الطلب.' : 'أُضيفت هديتك المحددة إلى الطلب مجانًا.') : (choiceRequired ? 'Choose one free gift to add to your order.' : 'Your selected gift is added to the order for free.')}</p></div></div>
+                    {choiceRequired ? <div className="mt-3 grid gap-2 sm:grid-cols-2">{options.map(option => <label key={option.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border bg-white p-3 transition ${selectedGiftVariantId === option.id ? 'border-brand ring-2 ring-brand/20' : 'border-line'}`}><input type="radio" name="giftPicker" value={option.id} checked={selectedGiftVariantId === option.id} onChange={() => setSelectedGiftVariantId(option.id)} className="h-4 w-4 accent-brand" />{(option.mainImage || option.product.images?.[0]?.url) ? <img src={normalizeMediaUrl(option.mainImage || option.product.images?.[0]?.url)} alt="" className="h-12 w-12 rounded-lg object-cover" /> : <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-lg bg-linen">✦</span>}<span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{isAr ? option.product.nameAr : option.product.nameEn}</span><span className="block text-xs text-zinc-500">{option.size}{option.colorName ? ` · ${option.colorName}` : ''}</span></span><span className="text-left text-xs font-bold text-emerald-700"><span className="block">{isAr ? 'مجانًا' : 'Free'}</span><span className="block font-normal text-zinc-400 line-through">{filsToDisplay(option.price, isAr ? 'ar' : 'en')}</span></span></label>)}</div> : selectedGift && <div className="mt-3 flex items-center gap-3 rounded-xl bg-white p-3 text-sm font-bold">{(selectedGift.mainImage || selectedGift.product.images?.[0]?.url) ? <img src={normalizeMediaUrl(selectedGift.mainImage || selectedGift.product.images?.[0]?.url)} alt="" className="h-12 w-12 rounded-lg object-cover" /> : <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-lg bg-linen">✦</span>}<span className="min-w-0 flex-1">{isAr ? selectedGift.product.nameAr : selectedGift.product.nameEn} · {selectedGift.size}</span><span className="text-left text-xs font-bold text-emerald-700">{isAr ? 'مجانًا' : 'Free'}<span className="block font-normal text-zinc-400 line-through">{filsToDisplay(selectedGift.price, isAr ? 'ar' : 'en')}</span></span></div>}
                   </section>;
                 })()}
                 
@@ -432,7 +432,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                         : (isAr ? 'شحن مجاني' : 'Free Shipping')}
                     </span>
                   </div>
-                  <div className="flex justify-between text-xl font-bold text-[#3F4832] pt-2 border-t">
+                  <div className="flex justify-between text-xl font-bold text-ink pt-2 border-t">
                     <span>{isAr ? 'الإجمالي' : 'Total'}</span>
                     <span>{filsToDisplay(getGrandTotal(), isAr ? 'ar' : 'en')}</span>
                   </div>
@@ -446,13 +446,13 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
       {/* نافذة تأكيد الطلب بنجاح */}
       {isOrderConfirmed && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in" dir="rtl">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#E9DDCC] text-center space-y-5 animate-scale-up">
+          <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-line text-center space-y-5 animate-scale-up">
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl shadow-xs">
               ✓
             </div>
             
             <div className="space-y-2">
-              <h3 className="text-2xl font-black text-[#2B2B2B] font-heading">
+              <h3 className="text-2xl font-black text-ink font-heading">
                 {isAr ? 'تم استلام طلبكِ بنجاح!' : 'Order Placed Successfully!'}
               </h3>
               <p className="text-sm text-stone-600 leading-relaxed">
@@ -462,15 +462,15 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
               </p>
             </div>
 
-            <div className="p-4 bg-[#FBF8F2] rounded-2xl border border-[#E9DDCC] text-stone-800 space-y-3 text-sm text-right">
+            <div className="p-4 bg-bg rounded-2xl border border-line text-stone-800 space-y-3 text-sm text-right">
               {confirmedRef && (
-                <div className="flex justify-between items-center border-b border-[#E9DDCC] pb-2">
+                <div className="flex justify-between items-center border-b border-line pb-2">
                   <span className="text-xs text-stone-500 font-bold">{isAr ? 'رقم الطلب:' : 'Order Ref:'}</span>
-                  <span className="font-mono font-black text-[#3F4832] text-base">#{confirmedRef}</span>
+                  <span className="font-mono font-black text-ink text-base">#{confirmedRef}</span>
                 </div>
               )}
 
-              <div className="flex justify-between items-center border-b border-[#E9DDCC] pb-2">
+              <div className="flex justify-between items-center border-b border-line pb-2">
                 <span className="text-xs text-stone-500 font-bold">{isAr ? 'الحالة:' : 'Status:'}</span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
                   <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -484,7 +484,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                 </div>
               )}
 
-              <div className="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-[#E9DDCC] p-3 rounded-xl leading-relaxed">
+              <div className="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-line p-3 rounded-xl leading-relaxed">
                 <span className="text-base shrink-0">💬</span>
                 <span>
                   {isAr 
@@ -500,9 +500,9 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   href={`/${locale}/invoice/${confirmedRef}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-full text-sm font-bold bg-[#3F4832] hover:bg-[#2e3524] text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-4 rounded-full text-sm font-bold bg-brand hover:bg-brand-hover text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
                 >
-                  <FileText className="w-4 h-4 text-[#B7935F]" />
+                  <FileText className="w-4 h-4 text-brand" />
                   <span>{isAr ? 'عرض الفاتورة الإلكترونية المباشرة' : 'View Digital Invoice'}</span>
                 </a>
               )}
@@ -535,13 +535,13 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
           onClick={() => setShowTermsModal(false)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85vh] bg-white rounded-3xl shadow-2xl border border-[#E9DDCC] flex flex-col overflow-hidden animate-scale-up"
+            className="w-full max-w-2xl max-h-[85vh] bg-white rounded-3xl shadow-2xl border border-line flex flex-col overflow-hidden animate-scale-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="p-5 sm:p-6 bg-[#3F4832] text-white flex items-center justify-between border-b border-[#B7935F]/40">
+            <div className="p-5 sm:p-6 bg-brand text-white flex items-center justify-between border-b border-accent/40">
               <div>
-                <span className="text-[10px] font-mono tracking-wider text-[#D9C6A8] uppercase block">
+                <span className="text-[10px] font-mono tracking-wider text-linen uppercase block">
                   {isAr ? 'وثيقة رسمية معتمدة — JO-2026-v1.0' : 'OFFICIAL DOCUMENT — JO-2026-v1.0'}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold font-heading mt-0.5">
@@ -559,9 +559,9 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 sm:p-7 overflow-y-auto space-y-5 text-sm text-[#4A4643] leading-relaxed">
-              <div className="p-4 rounded-2xl bg-[#FBF8F2] border border-[#E9DDCC] space-y-2">
-                <div className="font-bold text-[#3F4832] flex items-center gap-1.5 text-xs sm:text-sm">
+            <div className="p-5 sm:p-7 overflow-y-auto space-y-5 text-sm text-ink-muted leading-relaxed">
+              <div className="p-4 rounded-2xl bg-bg border border-line space-y-2">
+                <div className="font-bold text-ink flex items-center gap-1.5 text-xs sm:text-sm">
                   <span>⚖️</span>
                   <span>{isAr ? 'مهم قبل تأكيد طلبكِ:' : 'Important Notice Before Order Confirmation:'}</span>
                 </div>
@@ -574,32 +574,32 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
 
               <div className="space-y-4">
                 <div className="border-b border-stone-150 pb-3">
-                  <h4 className="font-bold text-[#3F4832] mb-1">{isAr ? 'المادة 1: التعريف بالمنصة' : 'Article 1: Platform Definition'}</h4>
+                  <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 1: التعريف بالمنصة' : 'Article 1: Platform Definition'}</h4>
                   <p className="text-xs text-stone-600">{isAr ? 'رَواق منصة إلكترونية أردنية متعددة الموردين، تتيح للعملاء شراء منتجات متنوعة من محلات وموردين مستقلين عبر موقع إلكتروني موحد، وتتولى تنظيم الفواتير والتجهيز وخدمة العملاء.' : 'Rawaq is a Jordanian multi-vendor platform connecting customers with curated merchants.'}</p>
                 </div>
 
                 <div className="border-b border-stone-150 pb-3">
-                  <h4 className="font-bold text-[#3F4832] mb-1">{isAr ? 'المادة 2: تأكيد الطلب' : 'Article 2: Order Placement'}</h4>
+                  <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 2: تأكيد الطلب' : 'Article 2: Order Placement'}</h4>
                   <p className="text-xs text-stone-600">{isAr ? 'يُعد تقديم الطلب إقراراً بصحة البيانات والموافقة على الشروط. تخضع الطلبات للتحقق من التوفر ويتم التواصل مع العميلة لتأكيد الجاهزية والتوصيل.' : 'Order placement constitutes formal agreement to terms and confirmation of accurate details.'}</p>
                 </div>
 
                 <div className="border-b border-stone-150 pb-3">
-                  <h4 className="font-bold text-[#3F4832] mb-1">{isAr ? 'المادة 3: سياسة فتح المنتجات واستخدامها' : 'Article 3: Opened Products Policy'}</h4>
+                  <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 3: سياسة فتح المنتجات واستخدامها' : 'Article 3: Opened Products Policy'}</h4>
                   <p className="text-xs text-stone-600">{isAr ? 'لا تقبل رَواق الإرجاع الاختياري للمنتجات المستخدمة أو منزوعة أختام الحماية أو التغليف الصحي، خصوصاً مستحضرات التجميل والعطور، مع حفظ حقوق العيوب المصنعية قانوناً.' : 'Opened or used cosmetic and fragrance items cannot be voluntarily returned.'}</p>
                 </div>
 
                 <div className="border-b border-stone-150 pb-3">
-                  <h4 className="font-bold text-[#3F4832] mb-1">{isAr ? 'المادة 4: المنتجات المعيبة أو غير المطابقة' : 'Article 4: Defective Items'}</h4>
+                  <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 4: المنتجات المعيبة أو غير المطابقة' : 'Article 4: Defective Items'}</h4>
                   <p className="text-xs text-stone-600">{isAr ? 'يحق للعميلة الاستبدال أو رد الثمن عملاً بالمادتين 6 و 7 من قانون حماية المستهلك الأردني عند ثبوت العيب أو عدم المطابقة، ولا يُمنع الحق لمجرد فتح العبوة الخارجية اللازمة للفحص.' : 'Statutory remedies apply for defective or non-conforming items under Jordanian law.'}</p>
                 </div>
 
                 <div className="border-b border-stone-150 pb-3">
-                  <h4 className="font-bold text-[#3F4832] mb-1">{isAr ? 'المادة 5: إجراءات الشكاوى والتوصيل' : 'Article 5: Complaints & Delivery'}</h4>
+                  <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 5: إجراءات الشكاوى والتوصيل' : 'Article 5: Complaints & Delivery'}</h4>
                   <p className="text-xs text-stone-600">{isAr ? 'يتم التوصيل عبر شركات معتمدة، ويُرجى التواصل مع خدمة عملاء رَواق برقم الطلب والصور لأي شكوى لسرعة معالجتها.' : 'Deliveries handled by licensed couriers; support available via WhatsApp.'}</p>
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-[#3F4832] mb-1">{isAr ? 'المادة 6: القانون الواجب التطبيق' : 'Article 6: Governing Law'}</h4>
+                  <h4 className="font-bold text-ink mb-1">{isAr ? 'المادة 6: القانون الواجب التطبيق' : 'Article 6: Governing Law'}</h4>
                   <p className="text-xs text-stone-600">{isAr ? 'تخضع هذه الشروط والسياسات وتُفسر حصراً وفق القوانين والتشريعات النافذة في المملكة الأردنية الهاشمية.' : 'Governed exclusively by the laws of the Hashemite Kingdom of Jordan.'}</p>
                 </div>
               </div>
@@ -610,7 +610,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
               <Link
                 href={`/${locale}/terms`}
                 target="_blank"
-                className="text-xs text-[#3F4832] underline hover:text-[#B7935F] font-bold"
+                className="text-xs text-ink underline hover:text-brand font-bold"
               >
                 {isAr ? 'فتح صفحة الشروط المستقلة في نافذة جديدة ←' : 'Open standalone Terms page in new tab ←'}
               </Link>
@@ -620,7 +620,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   setTermsAccepted(true);
                   setShowTermsModal(false);
                 }}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#3F4832] hover:bg-[#2e3524] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-brand hover:bg-brand-hover text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition cursor-pointer"
               >
                 {isAr ? 'أوافق على الشروط والأحكام والمتابعة ✓' : 'I Agree to the Terms & Proceed ✓'}
               </button>

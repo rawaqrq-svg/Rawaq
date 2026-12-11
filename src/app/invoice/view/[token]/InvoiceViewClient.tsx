@@ -155,7 +155,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
       {/* Invoice Card */}
       <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-xs border border-stone-200 overflow-hidden print:shadow-none print:border-none print:m-0 print:p-0">
         {/* Header */}
-        <div className="bg-[#3F4832] text-white p-6 sm:p-8 flex items-center justify-between">
+        <div className="bg-brand text-white p-6 sm:p-8 flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-2xl font-black tracking-tight">رَواق</span>
@@ -382,7 +382,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
 
             <div className="pt-3 border-t-2 border-stone-900 flex justify-between items-baseline">
               <span className="text-sm font-extrabold text-stone-900">المبلغ الإجمالي النهائي:</span>
-              <span className="text-lg font-black text-[#3F4832] font-mono" dir="ltr">
+              <span className="text-lg font-black text-ink font-mono" dir="ltr">
                 {filsToDisplay(invoice.grossTotalFils)}
               </span>
             </div>
@@ -393,7 +393,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
         <div className="bg-stone-50 p-6 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 max-w-sm">
             <div className="flex items-center gap-1.5 text-xs font-bold text-stone-800">
-              <ShieldCheck className="w-4 h-4 text-[#3F4832]" />
+              <ShieldCheck className="w-4 h-4 text-ink" />
               <span>فاتورة إلكترونية رسمية موثقة ومعتمدة من رَواق</span>
             </div>
             <p className="text-[11px] text-stone-500 leading-relaxed">
@@ -410,7 +410,7 @@ export default function InvoiceViewClient({ invoice }: Props) {
               className="rounded-lg"
             />
             <div className="text-right space-y-0.5">
-              <span className="text-[10px] font-black text-[#3F4832] block">QR التحقق من الفاتورة</span>
+              <span className="text-[10px] font-black text-ink block">QR التحقق من الفاتورة</span>
               <span className="text-[10px] font-mono text-stone-500 block">#{invoice.orderReference}</span>
               <span className="text-[9px] text-stone-400 block">امسحي للمتابعة المباشرة</span>
             </div>

@@ -1,10 +1,10 @@
 export const BRAND = {
-  olive: '#3F4832',
-  cream: '#F7F3EA',
-  gold: '#B7935F',
-  dark: '#262923',
-  lightGray: '#F4F4F1',
-  border: '#E2DEC9',
+  olive: '#8A1C2B',
+  cream: '#FAF5EC',
+  gold: '#E0A43A',
+  dark: '#2B1D17',
+  lightGray: '#F3EADB',
+  border: '#E3D3B9',
   white: '#FFFFFF',
   danger: '#DC2626',
   dangerBg: '#FEF2F2',
@@ -27,7 +27,7 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
       margin: 0;
       padding: 0;
       background-color: ${BRAND.cream};
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
       color: ${BRAND.dark};
       direction: rtl;
       text-align: right;
@@ -60,12 +60,12 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
     }
     .header-tagline {
       font-size: 13px;
-      color: #D6DDC8;
+      color: #F3EADB;
       margin-top: 6px;
       letter-spacing: 1px;
     }
     .title-banner {
-      background-color: #ECE7DA;
+      background-color: #F3EADB;
       padding: 16px 24px;
       border-bottom: 2px solid ${BRAND.gold};
     }
@@ -77,7 +77,7 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
     }
     .subtitle-text {
       font-size: 13px;
-      color: #6B725C;
+      color: #4F5D2F;
       margin-top: 4px;
       margin-bottom: 0;
     }
@@ -92,7 +92,7 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
     }
     .info-table td {
       padding: 10px 16px;
-      border-bottom: 1px solid #EBE7D8;
+      border-bottom: 1px solid #E3D3B9;
       font-size: 14px;
     }
     .info-table tr:last-child td {
@@ -100,7 +100,7 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
     }
     .label-col {
       width: 35%;
-      color: #6B725C;
+      color: #4F5D2F;
       font-weight: 600;
     }
     .value-col {
@@ -127,7 +127,7 @@ export function wrapBaseEmail(title: string, subtitle: string, contentHtml: stri
       padding: 20px 24px;
       text-align: center;
       font-size: 12px;
-      color: #8C9280;
+      color: #6B5A50;
       border-top: 1px solid ${BRAND.border};
     }
     .footer p {
@@ -187,13 +187,13 @@ export function renderNewOrderEmail(data: NewOrderEmailData): { subject: string;
     .map(
       (item) => `
       <tr>
-        <td style="padding: 10px; border-bottom: 1px solid #EBE7D8; font-size: 14px;">
+        <td style="padding: 10px; border-bottom: 1px solid #E3D3B9; font-size: 14px;">
           <strong>${item.name}</strong>
         </td>
-        <td style="padding: 10px; border-bottom: 1px solid #EBE7D8; text-align: center; font-size: 14px;">
+        <td style="padding: 10px; border-bottom: 1px solid #E3D3B9; text-align: center; font-size: 14px;">
           ${item.quantity}
         </td>
-        <td style="padding: 10px; border-bottom: 1px solid #EBE7D8; text-align: left; font-size: 14px; font-weight: bold;">
+        <td style="padding: 10px; border-bottom: 1px solid #E3D3B9; text-align: left; font-size: 14px; font-weight: bold;">
           ${formatFils(item.priceFils * item.quantity)}
         </td>
       </tr>
@@ -245,9 +245,9 @@ export function renderNewOrderEmail(data: NewOrderEmailData): { subject: string;
     <table style="width: 100%; border: 1px solid ${BRAND.border}; border-radius: 8px; margin-bottom: 16px;">
       <thead>
         <tr style="background-color: ${BRAND.lightGray};">
-          <th style="padding: 10px; text-align: right; font-size: 13px; color: #6B725C;">الصنف</th>
-          <th style="padding: 10px; text-align: center; font-size: 13px; color: #6B725C;">الكمية</th>
-          <th style="padding: 10px; text-align: left; font-size: 13px; color: #6B725C;">المجموع</th>
+          <th style="padding: 10px; text-align: right; font-size: 13px; color: #4F5D2F;">الصنف</th>
+          <th style="padding: 10px; text-align: center; font-size: 13px; color: #4F5D2F;">الكمية</th>
+          <th style="padding: 10px; text-align: left; font-size: 13px; color: #4F5D2F;">المجموع</th>
         </tr>
       </thead>
       <tbody>
@@ -269,7 +269,7 @@ export function renderNewOrderEmail(data: NewOrderEmailData): { subject: string;
           ? `<tr><td class="label-col">الخصم</td><td class="value-col" style="text-align: left; color: ${BRAND.danger};">-${formatFils(data.discountFils)}</td></tr>`
           : ''
       }
-      <tr style="background-color: #ECE7DA;">
+      <tr style="background-color: #F3EADB;">
         <td class="label-col" style="font-size: 16px; color: ${BRAND.olive}; font-weight: bold;">إجمالي الطلب</td>
         <td class="value-col" style="font-size: 18px; color: ${BRAND.olive}; text-align: left; font-weight: bold;">${formatFils(data.totalFils)}</td>
       </tr>
@@ -414,7 +414,7 @@ export function renderBackupSuccessEmail(data: BackupSuccessEmailData): { subjec
       }
     </table>
 
-    <p style="margin-top: 20px; font-size: 13px; color: #6B725C;">
+    <p style="margin-top: 20px; font-size: 13px; color: #4F5D2F;">
       <strong>موعد النسخ القادم:</strong> ${data.nextScheduledBackup}
     </p>
   `;

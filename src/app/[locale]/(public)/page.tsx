@@ -75,20 +75,20 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
           04 — اكتشفي عالم رَواق (Categories)
       ═══════════════════════════════════════════ */}
       {categories.length > 0 && (
-        <section className="bg-[#fbfaf8] py-14 sm:py-20 relative overflow-hidden">
-          <OliveBranchDecoration className="absolute -start-32 top-0 w-96 text-[#3F4832] opacity-[0.04] pointer-events-none" />
+        <section className="bg-bg py-14 sm:py-20 relative overflow-hidden">
+          <OliveBranchDecoration className="absolute -start-32 top-0 w-96 text-ink opacity-[0.04] pointer-events-none" />
           <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
             <div className="mb-12 text-center">
               <span className="rawaq-eyebrow">{isAr ? 'اكتشفي تشكيلاتنا' : 'DISCOVER OUR WORLD'}</span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#3F4832]">
+              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">
                 {isAr ? 'عالم رَواق، تفاصيل تشبهكِ' : 'Find your expression'}
               </h2>
-              <p className="mt-3 text-sm text-[#746A64] max-w-md mx-auto leading-7">
+              <p className="mt-3 text-sm text-ink-muted max-w-md mx-auto leading-7">
                 {isAr
                   ? 'من لمسات الجمال اليومية إلى القطع التي تحمل روح الأصالة، اكتشفي ما يليق بذوقكِ.'
                   : 'From everyday beauty to pieces that carry the spirit of heritage — discover what suits your taste.'}
               </p>
-              <div className="mx-auto mt-4 h-px w-10 bg-[#3F4832]" />
+              <div className="mx-auto mt-4 h-px w-10 bg-brand" />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5 px-2">
@@ -96,9 +96,9 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
                 <Link
                   key={cat.id}
                   href={`/${locale}/shop?category=${encodeURIComponent(cat.id)}`}
-                  className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-[#F7F3EA] shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2 border-2 border-white"
+                  className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-linen shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2 border-2 border-white"
                 >
-                  <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#e8e5df]">
+                  <div className="relative w-full aspect-[4/5] overflow-hidden bg-line">
                     {isRemoteMediaUrl(cat.imagePath) ? (
                       <Image
                         src={cat.imagePath}
@@ -109,15 +109,15 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
                         className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-110"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#D9C6A8]/20">
-                        <span className="text-4xl text-[#3F4832]/25">✦</span>
+                      <div className="absolute inset-0 flex items-center justify-center bg-linen/20">
+                        <span className="text-4xl text-ink/25">✦</span>
                       </div>
                     )}
                     {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2A3321]/90 via-[#2A3321]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
                     {/* Content */}
                     <div className="absolute inset-0 flex flex-col justify-end p-4 text-center z-10">
-                      <span className="block text-[8px] sm:text-[9px] font-bold tracking-[0.2em] text-[#D9C6A8] uppercase mb-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                      <span className="block text-[8px] sm:text-[9px] font-bold tracking-[0.2em] text-linen uppercase mb-1 opacity-80 group-hover:opacity-100 transition-opacity">
                         {isAr ? 'تشكيلة رَواق' : 'COLLECTION'}
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-white drop-shadow-md group-hover:scale-105 transition-transform duration-400">
@@ -156,14 +156,14 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
             : 'Pieces selected to reflect the taste of Rawaq and suit your everyday details.'}
           products={featured}
           locale={locale}
-          bg="bg-[#f5ede8]/30"
+          bg="bg-blush/30"
         />
       )}
 
       {/* ═══════════════════════════════════════════
           07 — من تراثنا إلى جمالكِ (Heritage)
       ═══════════════════════════════════════════ */}
-      <section className="bg-[#3F4832] py-16 sm:py-24 relative overflow-hidden" dir={isAr ? 'rtl' : 'ltr'}>
+      <section className="bg-brand py-16 sm:py-24 relative overflow-hidden" dir={isAr ? 'rtl' : 'ltr'}>
         <OliveBranchDecoration className="absolute -end-16 -bottom-16 w-80 text-white opacity-[0.07] pointer-events-none" />
         <OliveBranchDecoration className="absolute -start-16 top-0 w-64 text-white opacity-[0.05] pointer-events-none rotate-180" />
 
@@ -171,11 +171,11 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
           <div className="grid md:grid-cols-[1fr_auto] gap-10 items-center">
             {/* Text */}
             <div className="max-w-xl">
-              <span className="rawaq-eyebrow text-[#B7935F]">{isAr ? 'من تراثنا' : 'OUR HERITAGE'}</span>
+              <span className="rawaq-eyebrow text-linen">{isAr ? 'من تراثنا' : 'OUR HERITAGE'}</span>
               <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.3]">
                 {isAr ? 'من تراثنا…' : 'From our heritage…'}
                 <br />
-                <span className="text-[#D9C6A8]">{isAr ? 'إلى جمالكِ' : 'to your beauty'}</span>
+                <span className="text-linen">{isAr ? 'إلى جمالكِ' : 'to your beauty'}</span>
               </h2>
               <p className="mt-6 text-base sm:text-lg leading-8 text-white/70 max-w-lg">
                 {isAr
@@ -185,7 +185,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
               {/* Tatreez divider */}
               <div
                 className="my-7 h-5 max-w-[200px] opacity-60"
-                style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(183,147,95,.5), transparent)' }}
+                style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(224,164,58,.5), transparent)' }}
                 aria-hidden="true"
               />
               <Link href={`/${locale}/about`} className="btn-rawaq-ghost btn-rawaq-ghost--on-dark text-sm">
@@ -218,7 +218,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
           eyebrow={isAr ? 'الأحدث في رَواق' : 'NEW AT RAWAQ'}
           products={latest}
           locale={locale}
-          bg="bg-[#fbfaf8]"
+          bg="bg-bg"
         />
       )}
 
@@ -234,10 +234,10 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 text-center">
             <span className="rawaq-eyebrow">{isAr ? 'لماذا رَواق' : 'WHY RAWAQ'}</span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#3F4832]">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">
               {isAr ? 'خدمة وثقة ومساعدة' : 'Service, trust & care'}
             </h2>
-            <div className="mx-auto mt-4 h-px w-12 bg-[#B7935F]" />
+            <div className="mx-auto mt-4 h-px w-12 bg-accent" />
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -254,17 +254,17 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
             ]).map(({ icon, title, text }) => (
               <article
                 key={title}
-                className="group flex flex-col items-start gap-4 rounded-2xl border border-[#e8e5df] bg-white p-6 sm:p-7 hover:border-[#B7935F]/40 hover:shadow-md transition-all duration-300"
+                className="group flex flex-col items-start gap-4 rounded-2xl border border-line bg-white p-6 sm:p-7 hover:border-accent/40 hover:shadow-md transition-all duration-300"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F7F3EA] text-[#3F4832] text-lg font-bold group-hover:bg-[#3F4832] group-hover:text-white transition-colors duration-300"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-linen text-ink text-lg font-bold group-hover:bg-brand group-hover:text-white transition-colors duration-300"
                 >
                   {icon}
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#2B2B2B] mb-1">{title}</h3>
-                  <p className="text-sm leading-7 text-[#746A64]">{text}</p>
+                  <h3 className="text-base font-bold text-ink mb-1">{title}</h3>
+                  <p className="text-sm leading-7 text-ink-muted">{text}</p>
                 </div>
               </article>
             ))}
@@ -306,9 +306,9 @@ function ProductSection({
         {/* Heading */}
         <div className="mb-10 text-center">
           <span className="rawaq-eyebrow">{eyebrow}</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#3F4832]">{title}</h2>
-          {description && <p className="mt-3 text-sm text-[#746A64] max-w-sm mx-auto leading-7">{description}</p>}
-          <div className="mx-auto mt-4 h-px w-10 bg-[#3F4832]" />
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-ink">{title}</h2>
+          {description && <p className="mt-3 text-sm text-ink-muted max-w-sm mx-auto leading-7">{description}</p>}
+          <div className="mx-auto mt-4 h-px w-10 bg-brand" />
         </div>
 
         {products.length ? (
@@ -322,9 +322,9 @@ function ProductSection({
                 <Link
                   key={product.id}
                   href={`/${locale}/products/${product.slug}`}
-                  className="group relative flex h-full flex-col outline-none transition-all duration-300 hover:-translate-y-1 rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-[#E9DDCC] bg-white shadow-sm hover:shadow-lg hover:border-[#B7935F]/60 overflow-hidden"
+                  className="group relative flex h-full flex-col outline-none transition-all duration-300 hover:-translate-y-1 rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg hover:border-accent/60 overflow-hidden"
                 >
-                  <div className="relative w-full aspect-square bg-[#F7F3EA] shrink-0 overflow-hidden">
+                  <div className="relative w-full aspect-square bg-linen shrink-0 overflow-hidden">
                     {image ? (
                       <Image
                         src={image.startsWith('local://') ? image.replace('local://', '/') : image}
@@ -335,23 +335,23 @@ function ProductSection({
                         className="object-cover p-0 transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-4xl text-[#B7935F]/25">✦</div>
+                      <div className="flex h-full items-center justify-center text-4xl text-brand/25">✦</div>
                     )}
                   </div>
                   <div className="flex flex-1 flex-col pt-4 pb-5 px-4 text-center bg-white">
-                    <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-[#242424] transition-colors group-hover:text-[#3F4832]">
+                    <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-ink transition-colors group-hover:text-ink">
                       {name}
                     </h3>
                     <div className="mt-auto pt-3 flex items-center justify-center gap-1.5">
                       {price ? (
                         <>
                           {comparePrice && comparePrice > price && (
-                            <span className="text-[11px] text-[#A69A8C] line-through">{filsToDisplay(comparePrice, isAr ? 'ar' : 'en')}</span>
+                            <span className="text-[11px] text-ink-muted line-through">{filsToDisplay(comparePrice, isAr ? 'ar' : 'en')}</span>
                           )}
-                          <span className="text-[15px] font-bold text-[#3F4832]">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>
+                          <span className="text-[15px] font-bold text-ink">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>
                         </>
                       ) : (
-                        <span className="text-[13px] font-medium text-[#3F4832] underline underline-offset-4 decoration-[#D9C6A8]">
+                        <span className="text-[13px] font-medium text-ink underline underline-offset-4 decoration-linen">
                           {isAr ? 'اكتشفي التفاصيل' : 'Discover more'}
                         </span>
                       )}
@@ -362,9 +362,9 @@ function ProductSection({
             })}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#D9C6A8] bg-[#FBF8F2] px-6 py-16 text-center">
-            <span aria-hidden="true" className="block text-4xl text-[#B7935F]/40 mb-4">✦</span>
-            <p className="text-[#746A64]">{isAr ? 'تُجهّز رَواق مختاراتها الجديدة قريباً.' : 'New selections coming soon.'}</p>
+          <div className="rounded-2xl border border-dashed border-line bg-bg px-6 py-16 text-center">
+            <span aria-hidden="true" className="block text-4xl text-brand/40 mb-4">✦</span>
+            <p className="text-ink-muted">{isAr ? 'تُجهّز رَواق مختاراتها الجديدة قريباً.' : 'New selections coming soon.'}</p>
           </div>
         )}
 

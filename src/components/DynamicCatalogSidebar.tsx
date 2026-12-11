@@ -138,15 +138,15 @@ export function DynamicCatalogSidebar({
 
       {/* ── Active Filter Summary & Clear ── */}
       {totalActiveFiltersCount > 0 && (
-        <div className="bg-[#EDE3D5]/40 rounded-2xl p-4 border border-[#E9DDCC]">
+        <div className="bg-line/40 rounded-2xl p-4 border border-line">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-[#3F4832] flex items-center gap-1.5">
+            <span className="text-xs font-bold text-ink flex items-center gap-1.5">
               <span>✦</span>
               {isAr ? 'الفلاتر النشطة' : 'Active Filters'} ({totalActiveFiltersCount})
             </span>
             <button
               onClick={clearAllFilters}
-              className="text-xs text-[#A84242] hover:underline font-semibold"
+              className="text-xs text-brand hover:underline font-semibold"
             >
               {isAr ? 'مسح الكل' : 'Clear all'}
             </button>
@@ -157,22 +157,22 @@ export function DynamicCatalogSidebar({
               const brandFacet = facets.find(f => f.key === 'brand');
               const opt = brandFacet?.options.find(o => o.value === bId);
               return (
-                <span key={bId} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#3F4832] border border-[#E9DDCC]">
+                <span key={bId} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-ink border border-line">
                   {opt ? (isAr ? opt.labelAr : opt.labelEn) : bId}
-                  <button onClick={() => updateFilter('brand', bId, false)} className="hover:text-[#A84242]">✕</button>
+                  <button onClick={() => updateFilter('brand', bId, false)} className="hover:text-brand">✕</button>
                 </span>
               );
             })}
             {activeSizes.map(s => (
-              <span key={s} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#3F4832] border border-[#E9DDCC]">
+              <span key={s} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-ink border border-line">
                 {s}
-                <button onClick={() => updateFilter('size', s, false)} className="hover:text-[#A84242]">✕</button>
+                <button onClick={() => updateFilter('size', s, false)} className="hover:text-brand">✕</button>
               </span>
             ))}
             {activeColors.map(c => (
-              <span key={c} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#3F4832] border border-[#E9DDCC]">
+              <span key={c} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-ink border border-line">
                 {c}
-                <button onClick={() => updateFilter('color', c, false)} className="hover:text-[#A84242]">✕</button>
+                <button onClick={() => updateFilter('color', c, false)} className="hover:text-brand">✕</button>
               </span>
             ))}
             {activeAttributeKeys.map(key => {
@@ -181,9 +181,9 @@ export function DynamicCatalogSidebar({
               return vals.map(v => {
                 const opt = facet?.options.find(o => o.value === v);
                 return (
-                  <span key={key + v} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#3F4832] border border-[#E9DDCC]">
+                  <span key={key + v} className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-full text-[11px] font-semibold text-ink border border-line">
                     {facet?.nameAr}: {opt ? opt.labelAr : v}
-                    <button onClick={() => updateFilter(key, v, false)} className="hover:text-[#A84242]">✕</button>
+                    <button onClick={() => updateFilter(key, v, false)} className="hover:text-brand">✕</button>
                   </span>
                 );
               });
@@ -193,15 +193,15 @@ export function DynamicCatalogSidebar({
       )}
 
       {/* ── 1. Interactive Category Tree (شجرة الأقسام) ── */}
-      <div className="bg-white rounded-2xl p-5 border border-[#E9DDCC] shadow-sm">
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E9DDCC]">
-          <h3 className="text-sm font-bold font-heading text-[#2B2B2B] flex items-center gap-2">
-            <span className="text-[#B7935F]">◈</span>
+      <div className="bg-white rounded-2xl p-5 border border-line shadow-sm">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b border-line">
+          <h3 className="text-sm font-bold font-heading text-ink flex items-center gap-2">
+            <span className="text-brand">◈</span>
             {isAr ? 'شجرة الأقسام' : 'Categories'}
           </h3>
           <Link
             href={pathname}
-            className={`text-xs font-semibold ${!activeCategoryId ? 'text-[#B7935F]' : 'text-[#746A64] hover:text-[#3F4832]'}`}
+            className={`text-xs font-semibold ${!activeCategoryId ? 'text-brand' : 'text-ink-muted hover:text-ink'}`}
           >
             {isAr ? 'عرض الكل' : 'View all'}
           </Link>
@@ -219,8 +219,8 @@ export function DynamicCatalogSidebar({
                 <div
                   className={`flex items-center justify-between p-2 rounded-xl transition-all ${
                     isRootActive
-                      ? 'bg-[#3F4832] text-white font-bold shadow-sm'
-                      : 'text-[#2B2B2B] hover:bg-[#F7F3EA] font-semibold'
+                      ? 'bg-brand text-white font-bold shadow-sm'
+                      : 'text-ink hover:bg-linen font-semibold'
                   }`}
                 >
                   <Link
@@ -228,7 +228,7 @@ export function DynamicCatalogSidebar({
                     className="flex-1 flex items-center gap-2.5 min-w-0"
                   >
                     {root.imagePath ? (
-                      <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-[#D9C6A8]/60 shrink-0 bg-[#e8e5df]">
+                      <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-line/60 shrink-0 bg-line">
                         <img
                           src={root.imagePath}
                           alt={root.name}
@@ -236,12 +236,12 @@ export function DynamicCatalogSidebar({
                         />
                       </div>
                     ) : (
-                      <div className="w-7 h-7 rounded-lg bg-[#EDE3D5] flex items-center justify-center text-[10px] shrink-0 text-[#B7935F]">
+                      <div className="w-7 h-7 rounded-lg bg-line flex items-center justify-center text-[10px] shrink-0 text-brand">
                         ✦
                       </div>
                     )}
                     <span className="truncate">{root.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${isRootActive ? 'bg-white/20 text-white' : 'bg-[#EDE3D5] text-[#746A64]'}`}>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${isRootActive ? 'bg-white/20 text-white' : 'bg-line text-ink-muted'}`}>
                       {root.rollupCount}
                     </span>
                   </Link>
@@ -267,7 +267,7 @@ export function DynamicCatalogSidebar({
 
                 {/* Level 2: Subcategories */}
                 {hasChildren && isExpanded && (
-                  <div className="ms-3 my-1 border-s-2 border-[#E9DDCC] ps-2 space-y-1">
+                  <div className="ms-3 my-1 border-s-2 border-line ps-2 space-y-1">
                     {root.children.map((sub) => {
                       const isSubActive = activeCategoryId === sub.id;
                       const hasGrandChildren = sub.children && sub.children.length > 0;
@@ -278,8 +278,8 @@ export function DynamicCatalogSidebar({
                           <div
                             className={`flex items-center justify-between p-1.5 rounded-lg transition-all ${
                               isSubActive
-                                ? 'bg-[#B7935F] text-white font-bold'
-                                : 'text-[#746A64] hover:bg-[#F7F3EA] hover:text-[#3F4832] font-medium'
+                                ? 'bg-accent text-ink font-bold'
+                                : 'text-ink-muted hover:bg-linen hover:text-ink font-medium'
                             }`}
                           >
                             <Link
@@ -287,7 +287,7 @@ export function DynamicCatalogSidebar({
                               className="flex-1 flex items-center gap-1.5"
                             >
                               <span>{sub.name}</span>
-                              <span className={`text-[9px] px-1.5 py-0.2 rounded-full ${isSubActive ? 'bg-white/25 text-white' : 'text-[#A69A8C]'}`}>
+                              <span className={`text-[9px] px-1.5 py-0.2 rounded-full ${isSubActive ? 'bg-white/25 text-white' : 'text-ink-muted'}`}>
                                 {sub.rollupCount}
                               </span>
                             </Link>
@@ -312,7 +312,7 @@ export function DynamicCatalogSidebar({
 
                           {/* Level 3: Leaf Items */}
                           {hasGrandChildren && isSubExpanded && (
-                            <div className="ms-2.5 my-1 border-s border-[#E9DDCC] ps-2 space-y-0.5">
+                            <div className="ms-2.5 my-1 border-s border-line ps-2 space-y-0.5">
                               {sub.children.map((leaf) => {
                                 const isLeafActive = activeCategoryId === leaf.id;
                                 return (
@@ -321,8 +321,8 @@ export function DynamicCatalogSidebar({
                                     href={`?category=${encodeURIComponent(leaf.id)}`}
                                     className={`flex items-center justify-between px-2 py-1 rounded-md text-[11px] transition-all ${
                                       isLeafActive
-                                        ? 'bg-[#3F4832] text-white font-bold'
-                                        : 'text-[#847B74] hover:text-[#3F4832] hover:bg-[#F7F3EA]'
+                                        ? 'bg-brand text-white font-bold'
+                                        : 'text-ink-muted hover:text-ink hover:bg-linen'
                                     }`}
                                   >
                                     <span>{leaf.name}</span>
@@ -345,14 +345,14 @@ export function DynamicCatalogSidebar({
 
       {/* ── 2. Price Filter (دينار أردني) ── */}
       {priceRange.max > priceRange.min && (
-        <div className="bg-white rounded-2xl p-5 border border-[#E9DDCC] shadow-sm">
-          <h4 className="text-sm font-bold text-[#2B2B2B] mb-3 flex items-center gap-2">
-            <span className="text-[#B7935F]">✦</span>
+        <div className="bg-white rounded-2xl p-5 border border-line shadow-sm">
+          <h4 className="text-sm font-bold text-ink mb-3 flex items-center gap-2">
+            <span className="text-brand">✦</span>
             {isAr ? 'نطاق السعر (د.أ)' : 'Price Range (JOD)'}
           </h4>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div>
-              <span className="text-[10px] text-[#A69A8C] block mb-1">{isAr ? 'من' : 'Min'}</span>
+              <span className="text-[10px] text-ink-muted block mb-1">{isAr ? 'من' : 'Min'}</span>
               <input
                 type="number"
                 defaultValue={minPriceParam ? String(Number(minPriceParam) / 1000) : ''}
@@ -361,11 +361,11 @@ export function DynamicCatalogSidebar({
                   const val = e.target.value.trim();
                   setSingleParam('minPrice', val ? String(Math.round(Number(val) * 1000)) : null);
                 }}
-                className="w-full border border-[#E9DDCC] rounded-xl px-2.5 py-1.5 text-xs text-[#2B2B2B] focus:border-[#B7935F] focus:outline-none"
+                className="w-full border border-line rounded-xl px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
               />
             </div>
             <div>
-              <span className="text-[10px] text-[#A69A8C] block mb-1">{isAr ? 'إلى' : 'Max'}</span>
+              <span className="text-[10px] text-ink-muted block mb-1">{isAr ? 'إلى' : 'Max'}</span>
               <input
                 type="number"
                 defaultValue={maxPriceParam ? String(Number(maxPriceParam) / 1000) : ''}
@@ -374,7 +374,7 @@ export function DynamicCatalogSidebar({
                   const val = e.target.value.trim();
                   setSingleParam('maxPrice', val ? String(Math.round(Number(val) * 1000)) : null);
                 }}
-                className="w-full border border-[#E9DDCC] rounded-xl px-2.5 py-1.5 text-xs text-[#2B2B2B] focus:border-[#B7935F] focus:outline-none"
+                className="w-full border border-line rounded-xl px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
               />
             </div>
           </div>
@@ -386,10 +386,10 @@ export function DynamicCatalogSidebar({
         const selectedValues = searchParams.getAll(facet.key);
 
         return (
-          <div key={facet.key} className="bg-white rounded-2xl p-5 border border-[#E9DDCC] shadow-sm">
-            <h4 className="text-sm font-bold text-[#2B2B2B] mb-3 flex items-center justify-between">
+          <div key={facet.key} className="bg-white rounded-2xl p-5 border border-line shadow-sm">
+            <h4 className="text-sm font-bold text-ink mb-3 flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <span className="text-[#B7935F]">✦</span>
+                <span className="text-brand">✦</span>
                 {isAr ? facet.nameAr : facet.nameEn}
               </span>
               {selectedValues.length > 0 && (
@@ -399,7 +399,7 @@ export function DynamicCatalogSidebar({
                     params.delete(facet.key);
                     router.push(`${pathname}?${params.toString()}`);
                   }}
-                  className="text-[11px] text-[#A84242] hover:underline"
+                  className="text-[11px] text-brand hover:underline"
                 >
                   {isAr ? 'مسح' : 'Clear'}
                 </button>
@@ -413,20 +413,20 @@ export function DynamicCatalogSidebar({
                 return (
                   <label
                     key={opt.value}
-                    className="flex items-center justify-between text-xs text-[#746A64] hover:text-[#2B2B2B] cursor-pointer select-none group py-0.5"
+                    className="flex items-center justify-between text-xs text-ink-muted hover:text-ink cursor-pointer select-none group py-0.5"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={(e) => updateFilter(facet.key, opt.value, e.target.checked)}
-                        className="rounded border-[#D9C6A8] text-[#3F4832] focus:ring-[#3F4832] h-4 w-4"
+                        className="rounded border-line text-ink focus:ring-brand h-4 w-4"
                       />
-                      <span className={`truncate ${isChecked ? 'font-bold text-[#3F4832]' : ''}`}>
+                      <span className={`truncate ${isChecked ? 'font-bold text-ink' : ''}`}>
                         {isAr ? opt.labelAr : opt.labelEn}
                       </span>
                     </div>
-                    <span className="text-[10px] text-[#A69A8C] ps-2">
+                    <span className="text-[10px] text-ink-muted ps-2">
                       ({opt.count})
                     </span>
                   </label>
@@ -453,14 +453,14 @@ export function DynamicCatalogSidebar({
       <div className="lg:hidden fixed bottom-6 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
         <button
           onClick={() => setIsMobileOpen(true)}
-          className="pointer-events-auto bg-[#3F4832] text-white px-6 py-3.5 rounded-full font-bold shadow-2xl flex items-center gap-2.5 text-sm hover:bg-[#2A3321] transition-all duration-300 transform hover:scale-105 active:scale-95"
+          className="pointer-events-auto bg-brand text-white px-6 py-3.5 rounded-full font-bold shadow-2xl flex items-center gap-2.5 text-sm hover:bg-brand-hover transition-all duration-300 transform hover:scale-105 active:scale-95"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <line x1="4" x2="20" y1="6" y2="6"/><line x1="10" x2="20" y1="12" y2="12"/><line x1="14" x2="20" y1="18" y2="18"/>
           </svg>
           <span>{isAr ? 'الأقسام والتصفية' : 'Categories & Filters'}</span>
           {totalActiveFiltersCount > 0 && (
-            <span className="bg-[#B7935F] text-white text-[11px] h-5 min-w-5 px-1 rounded-full flex items-center justify-center font-bold">
+            <span className="bg-accent text-ink text-[11px] h-5 min-w-5 px-1 rounded-full flex items-center justify-center font-bold">
               {totalActiveFiltersCount}
             </span>
           )}
@@ -475,25 +475,25 @@ export function DynamicCatalogSidebar({
           onClick={() => setIsMobileOpen(false)}
         >
           <div
-            className="absolute inset-y-0 start-0 w-[88vw] max-w-sm bg-[#F7F3EA] shadow-2xl flex flex-col"
+            className="absolute inset-y-0 start-0 w-[88vw] max-w-sm bg-linen shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Header */}
-            <div className="flex items-center justify-between p-5 border-b border-[#E9DDCC] bg-white">
+            <div className="flex items-center justify-between p-5 border-b border-line bg-white">
               <div className="flex items-center gap-2">
-                <span className="text-[#B7935F]">✦</span>
-                <h3 className="font-bold font-heading text-[#2B2B2B]">
+                <span className="text-brand">✦</span>
+                <h3 className="font-bold font-heading text-ink">
                   {isAr ? 'الأقسام والتصفية' : 'Filter & Categories'}
                 </h3>
                 {totalActiveFiltersCount > 0 && (
-                  <span className="bg-[#3F4832] text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-brand text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
                     {totalActiveFiltersCount}
                   </span>
                 )}
               </div>
               <button
                 onClick={() => setIsMobileOpen(false)}
-                className="h-8 w-8 flex items-center justify-center rounded-full bg-[#F7F3EA] text-[#746A64]"
+                className="h-8 w-8 flex items-center justify-center rounded-full bg-linen text-ink-muted"
               >
                 ✕
               </button>
@@ -505,10 +505,10 @@ export function DynamicCatalogSidebar({
             </div>
 
             {/* Drawer Footer CTA */}
-            <div className="p-4 border-t border-[#E9DDCC] bg-white">
+            <div className="p-4 border-t border-line bg-white">
               <button
                 onClick={() => setIsMobileOpen(false)}
-                className="w-full bg-[#3F4832] text-white py-3 rounded-xl font-bold text-sm shadow-md hover:bg-[#2A3321] transition-colors"
+                className="w-full bg-brand text-white py-3 rounded-xl font-bold text-sm shadow-md hover:bg-brand-hover transition-colors"
               >
                 {isAr ? `عرض ${totalProducts} منتج` : `View ${totalProducts} products`}
               </button>

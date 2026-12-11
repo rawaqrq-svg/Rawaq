@@ -225,9 +225,9 @@ export default async function ShopPage({
   return (
     <div className="min-h-screen bg-white pb-16 sm:pb-24">
       {/* ── Header Banner ── */}
-      <div className="relative overflow-hidden border-b border-[#B7935F]/60 bg-[#3F4832] py-14 text-center text-white sm:py-20">
+      <div className="relative overflow-hidden border-b border-accent/60 bg-brand py-14 text-center text-white sm:py-20">
         <OliveBranchDecoration className="absolute -start-20 -bottom-20 w-80 text-white opacity-10 pointer-events-none scale-x-[-1]" />
-        <p className="relative z-10 rawaq-eyebrow text-[#B7935F]">RAWAQ · SMART CATALOG & DISCOVERY</p>
+        <p className="relative z-10 rawaq-eyebrow text-linen">RAWAQ · SMART CATALOG & DISCOVERY</p>
         <h1 className="relative z-10 mt-3 text-4xl !text-white font-heading md:text-5xl">
           {activeCatName ? activeCatName : (isAr ? 'تسوّقي رَواق' : 'Shop Rawaq')}
         </h1>
@@ -245,12 +245,12 @@ export default async function ShopPage({
               href={`/${locale}/shop`}
               className={`group flex flex-col items-center gap-2 sm:gap-3 w-[74px] sm:w-24 ${!categoryStr ? 'opacity-100' : 'opacity-65 hover:opacity-100 transition-opacity'}`}
             >
-              <div className={`w-16 h-16 sm:w-[84px] sm:h-[84px] rounded-full border-2 p-1 transition-all duration-300 ${!categoryStr ? 'border-[#B7935F] shadow-md scale-105' : 'border-[#E9DDCC] group-hover:border-[#D9C6A8]'}`}>
-                <div className="w-full h-full rounded-full bg-[#E9DDCC] flex items-center justify-center text-[#3F4832] overflow-hidden shadow-inner">
+              <div className={`w-16 h-16 sm:w-[84px] sm:h-[84px] rounded-full border-2 p-1 transition-all duration-300 ${!categoryStr ? 'border-accent shadow-md scale-105' : 'border-line group-hover:border-line'}`}>
+                <div className="w-full h-full rounded-full bg-line flex items-center justify-center text-ink overflow-hidden shadow-inner">
                    <span aria-hidden="true" className="text-xl">✦</span>
                 </div>
               </div>
-              <span className={`text-[11px] sm:text-[13px] text-center leading-tight ${!categoryStr ? 'text-[#3F4832] font-bold' : 'text-[#746A64] font-medium'}`}>
+              <span className={`text-[11px] sm:text-[13px] text-center leading-tight ${!categoryStr ? 'text-ink font-bold' : 'text-ink-muted font-medium'}`}>
                 {isAr ? 'الكل' : 'All'}
               </span>
             </Link>
@@ -268,8 +268,8 @@ export default async function ShopPage({
                   href={`/${locale}/shop?category=${encodeURIComponent(cat.id)}`}
                   className={`group flex flex-col items-center gap-2 sm:gap-3 w-[74px] sm:w-24 ${isRootActive ? 'opacity-100' : 'opacity-70 hover:opacity-100 transition-opacity'}`}
                 >
-                  <div className={`w-16 h-16 sm:w-[84px] sm:h-[84px] rounded-full border-2 p-0.5 transition-all duration-300 ${isRootActive ? 'border-[#B7935F] shadow-lg scale-105 ring-2 ring-[#B7935F]/30' : 'border-[#E9DDCC] group-hover:border-[#B7935F]'}`}>
-                    <div className={`w-full h-full rounded-full flex items-center justify-center overflow-hidden relative shadow-inner bg-[#EDE3D5]`}>
+                  <div className={`w-16 h-16 sm:w-[84px] sm:h-[84px] rounded-full border-2 p-0.5 transition-all duration-300 ${isRootActive ? 'border-accent shadow-lg scale-105 ring-2 ring-accent/30' : 'border-line group-hover:border-accent'}`}>
+                    <div className={`w-full h-full rounded-full flex items-center justify-center overflow-hidden relative shadow-inner bg-line`}>
                       {categoryImageUrl ? (
                         <Image
                           src={categoryImageUrl}
@@ -284,7 +284,7 @@ export default async function ShopPage({
                       )}
                     </div>
                   </div>
-                  <span className={`text-[11px] sm:text-[13px] text-center leading-tight ${isRootActive ? 'text-[#3F4832] font-bold' : 'text-[#746A64] font-medium'}`}>
+                  <span className={`text-[11px] sm:text-[13px] text-center leading-tight ${isRootActive ? 'text-ink font-bold' : 'text-ink-muted font-medium'}`}>
                     {cat.name}
                   </span>
                 </Link>
@@ -296,16 +296,16 @@ export default async function ShopPage({
         {/* ── Level 2: الأقسام الفرعية التفاعلية ── */}
         {activeRoot && activeSubList.length > 0 && (
           <div className="mb-3 w-full overflow-x-auto pb-2 hide-scrollbar">
-            <div className="flex items-center gap-2 min-w-max p-1 bg-white/80 backdrop-blur-sm rounded-2xl border border-[#E9DDCC] px-3 shadow-xs">
-              <span className="text-xs font-bold text-[#B7935F] pe-2 border-e border-[#E9DDCC]">
+            <div className="flex items-center gap-2 min-w-max p-1 bg-white/80 backdrop-blur-sm rounded-2xl border border-line px-3 shadow-xs">
+              <span className="text-xs font-bold text-brand pe-2 border-e border-line">
                 {activeRoot.name}:
               </span>
               <Link
                 href={`/${locale}/shop?category=${encodeURIComponent(activeRoot.id)}`}
                 className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all ${
                   categoryStr === activeRoot.id
-                    ? 'bg-[#3F4832] text-white shadow-sm'
-                    : 'text-[#626262] hover:bg-[#EDE3D5] hover:text-[#3F4832]'
+                    ? 'bg-brand text-white shadow-sm'
+                    : 'text-ink-muted hover:bg-line hover:text-ink'
                 }`}
               >
                 {isAr ? `كل ${activeRoot.name}` : `All ${activeRoot.name}`}
@@ -318,8 +318,8 @@ export default async function ShopPage({
                     href={`/${locale}/shop?category=${encodeURIComponent(sub.id)}`}
                     className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all ${
                       isSubActive
-                        ? 'bg-[#3F4832] text-white shadow-sm'
-                        : 'text-[#626262] hover:bg-[#EDE3D5] hover:text-[#3F4832]'
+                        ? 'bg-brand text-white shadow-sm'
+                        : 'text-ink-muted hover:bg-line hover:text-ink'
                     }`}
                   >
                     {sub.name}
@@ -333,16 +333,16 @@ export default async function ShopPage({
         {/* ── Level 3: الأصناف التخصصية ── */}
         {activeSub && activeLeafList.length > 0 && (
           <div className="mb-5 w-full overflow-x-auto pb-2 hide-scrollbar">
-            <div className="flex items-center gap-2 min-w-max p-1 bg-[#FDFBF7] rounded-2xl border border-[#E9DDCC]/70 px-3">
-              <span className="text-[11px] font-bold text-[#746A64] pe-2 border-e border-[#E9DDCC]">
+            <div className="flex items-center gap-2 min-w-max p-1 bg-bg rounded-2xl border border-line/70 px-3">
+              <span className="text-[11px] font-bold text-ink-muted pe-2 border-e border-line">
                 {activeSub.name}:
               </span>
               <Link
                 href={`/${locale}/shop?category=${encodeURIComponent(activeSub.id)}`}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold transition-all ${
                   categoryStr === activeSub.id
-                    ? 'bg-[#B7935F] text-white shadow-sm'
-                    : 'text-[#626262] hover:bg-[#EDE3D5] hover:text-[#3F4832]'
+                    ? 'bg-accent text-ink shadow-sm'
+                    : 'text-ink-muted hover:bg-line hover:text-ink'
                 }`}
               >
                 {isAr ? `كل ${activeSub.name}` : `All ${activeSub.name}`}
@@ -355,8 +355,8 @@ export default async function ShopPage({
                     href={`/${locale}/shop?category=${encodeURIComponent(leaf.id)}`}
                     className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold transition-all ${
                       isLeafActive
-                        ? 'bg-[#B7935F] text-white shadow-sm'
-                        : 'text-[#746A64] hover:bg-white hover:text-[#3F4832]'
+                        ? 'bg-accent text-ink shadow-sm'
+                        : 'text-ink-muted hover:bg-white hover:text-ink'
                     }`}
                   >
                     {leaf.name}
@@ -368,26 +368,26 @@ export default async function ShopPage({
         )}
 
         {/* ── مسار التصفح الحي (Breadcrumbs Trail) ── */}
-        <div className="mb-6 flex items-center gap-2 text-xs text-[#746A64]">
-          <Link href={`/${locale}`} className="hover:text-[#B7935F] transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
+        <div className="mb-6 flex items-center gap-2 text-xs text-ink-muted">
+          <Link href={`/${locale}`} className="hover:text-brand transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
           <span>/</span>
-          <Link href={`/${locale}/shop`} className="hover:text-[#B7935F] transition-colors">{isAr ? 'المتجر' : 'Shop'}</Link>
+          <Link href={`/${locale}/shop`} className="hover:text-brand transition-colors">{isAr ? 'المتجر' : 'Shop'}</Link>
           {activeRoot && (
             <>
               <span>/</span>
-              <Link href={`/${locale}/shop?category=${activeRoot.id}`} className="hover:text-[#B7935F] transition-colors">{activeRoot.name}</Link>
+              <Link href={`/${locale}/shop?category=${activeRoot.id}`} className="hover:text-brand transition-colors">{activeRoot.name}</Link>
             </>
           )}
           {activeSub && (
             <>
               <span>/</span>
-              <Link href={`/${locale}/shop?category=${activeSub.id}`} className="hover:text-[#B7935F] transition-colors">{activeSub.name}</Link>
+              <Link href={`/${locale}/shop?category=${activeSub.id}`} className="hover:text-brand transition-colors">{activeSub.name}</Link>
             </>
           )}
           {activeLeafId && activeCatName && (
             <>
               <span>/</span>
-              <span className="font-bold text-[#3F4832]">{activeCatName}</span>
+              <span className="font-bold text-ink">{activeCatName}</span>
             </>
           )}
         </div>
@@ -404,17 +404,17 @@ export default async function ShopPage({
             />
 
             {products.length === 0 && (
-              <div className="text-center py-28 rounded-3xl border border-dashed border-[#D9C6A8] bg-white p-8 shadow-xs">
-                <span aria-hidden="true" className="block text-5xl text-[#B7935F]/40 mb-4">✦</span>
-                <h3 className="text-lg font-bold text-[#2B2B2B] mb-2">
+              <div className="text-center py-28 rounded-3xl border border-dashed border-line bg-white p-8 shadow-xs">
+                <span aria-hidden="true" className="block text-5xl text-brand/40 mb-4">✦</span>
+                <h3 className="text-lg font-bold text-ink mb-2">
                   {isAr ? 'لم نعثر على منتجات مطابقة' : 'No matching products found'}
                 </h3>
-                <p className="text-sm text-[#746A64] max-w-sm mx-auto mb-6">
+                <p className="text-sm text-ink-muted max-w-sm mx-auto mb-6">
                   {isAr ? 'جربي قسماً آخر أو ابحثي عن منتج مختلف.' : 'Try another category or search for a different product.'}
                 </p>
                 <Link
                   href={`/${locale}/shop`}
-                  className="inline-flex items-center gap-2 bg-[#3F4832] text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-sm hover:bg-[#2A3321] transition-colors"
+                  className="inline-flex items-center gap-2 bg-brand text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-sm hover:bg-brand-hover transition-colors"
                 >
                   {isAr ? 'عرض كل المنتجات' : 'View all products'}
                 </Link>

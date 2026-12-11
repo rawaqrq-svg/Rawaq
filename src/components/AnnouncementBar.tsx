@@ -27,7 +27,7 @@ export async function AnnouncementBar({ locale = 'ar' }: AnnouncementBarProps) {
 
   return (
     <div
-      className="w-full bg-[#3F4832] px-4 py-2.5 text-center sm:py-3"
+      className="w-full bg-brand px-4 py-2.5 text-center sm:py-3"
       dir={isAr ? 'rtl' : 'ltr'}
       role="region"
       aria-label={isAr ? 'إعلان رَواق' : 'Rawaq announcement'}
@@ -35,12 +35,12 @@ export async function AnnouncementBar({ locale = 'ar' }: AnnouncementBarProps) {
       {safeLink ? (
         <a
           href={safeLink}
-          className="mx-auto block max-w-7xl break-words text-xs font-medium leading-relaxed tracking-wide text-[#F7F3EA] transition-colors duration-200 hover:text-[#D9C6A8] sm:text-sm"
+          className="mx-auto block max-w-7xl break-words text-xs font-medium leading-relaxed tracking-wide text-linen transition-colors duration-200 hover:text-linen sm:text-sm"
         >
           {text}
         </a>
       ) : (
-        <p className="m-0 mx-auto block max-w-7xl break-words text-xs font-medium leading-relaxed tracking-wide text-[#F7F3EA] sm:text-sm">
+        <p className="m-0 mx-auto block max-w-7xl break-words text-xs font-medium leading-relaxed tracking-wide text-linen sm:text-sm">
           {text}
         </p>
       )}

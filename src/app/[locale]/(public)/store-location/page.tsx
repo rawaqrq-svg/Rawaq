@@ -16,7 +16,7 @@ export default async function StoreLocationPage({ params }: { params: Promise<{ 
   return (
     <div className="container mx-auto px-6 py-16">
       <div className="max-w-3xl mx-auto bg-white border border-[var(--color-ivory-200)] rounded-lg p-10 shadow-sm">
-        <h1 className="text-4xl font-bold font-heading text-[#3F4832] mb-8 border-b pb-4">
+        <h1 className="text-4xl font-bold font-heading text-ink mb-8 border-b pb-4">
           {isAr ? 'موقع المعرض' : 'Our Store Location'}
         </h1>
         

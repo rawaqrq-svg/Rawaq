@@ -39,23 +39,23 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: st
   const faqs = await getCMSContent('faq_content', defaultFaqs);
 
   return (
-    <main className="min-h-screen bg-[#F7F3EA]">
+    <main className="min-h-screen bg-linen">
       {/* Header */}
-      <section className="bg-[#3F4832] py-16 sm:py-24 relative overflow-hidden border-b border-[#B7935F]/60 text-center text-white">
-        <p className="rawaq-eyebrow text-[#B7935F]">RAWAQ SUPPORT</p>
+      <section className="bg-brand py-16 sm:py-24 relative overflow-hidden border-b border-accent/60 text-center text-white">
+        <p className="rawaq-eyebrow text-linen">RAWAQ SUPPORT</p>
         <h1 className="mt-4 text-4xl md:text-5xl !text-white">{isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h1>
       </section>
 
       <section className="py-16 sm:py-20 px-5 sm:px-8 max-w-4xl mx-auto -mt-10 relative z-10">
-        <div className="rounded-3xl border border-[#E9DDCC] bg-white p-8 sm:p-12 shadow-[0_4px_24px_rgba(139,30,45,.04)]">
+        <div className="rounded-3xl border border-line bg-white p-8 sm:p-12 shadow-[0_4px_24px_rgba(138,28,43,.04)]">
           <div className="space-y-8">
             {faqs.map((faq: any, idx: number) => (
               <div key={idx} className="group">
-                <h3 className="text-xl font-bold text-[#2B2B2B] mb-3 group-hover:text-[#3F4832] transition-colors flex items-start gap-3">
-                  <span className="text-[#B7935F] mt-1" aria-hidden="true">✦</span>
+                <h3 className="text-xl font-bold text-ink mb-3 group-hover:text-ink transition-colors flex items-start gap-3">
+                  <span className="text-brand mt-1" aria-hidden="true">✦</span>
                   {isAr ? faq.qAr : faq.qEn}
                 </h3>
-                <p className="text-[#746A64] leading-8 ps-8 border-s-2 border-[#F7F3EA] ml-2 rtl:mr-2 rtl:ml-0 rtl:border-r-2 rtl:border-l-0">
+                <p className="text-ink-muted leading-8 ps-8 border-s-2 border-line ml-2 rtl:mr-2 rtl:ml-0 rtl:border-r-2 rtl:border-l-0">
                   {isAr ? faq.aAr : faq.aEn}
                 </p>
               </div>

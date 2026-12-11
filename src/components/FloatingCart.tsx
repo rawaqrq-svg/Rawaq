@@ -96,43 +96,43 @@ export function FloatingCart({ locale = 'ar', rewardRule }: { locale?: string, r
     <div className="fixed z-[100] animate-bounce-in w-full bottom-0 start-0 end-0 md:w-auto md:bottom-6 md:left-auto md:right-6" dir={isAr ? 'rtl' : 'ltr'}>
       {/* Reward Tooltip */}
       {showTooltip && isRewardActive && (
-        <div className="absolute bottom-full mb-3 right-4 left-4 md:right-0 md:left-auto md:w-80 bg-white rounded-2xl shadow-[0_12px_40px_rgba(139,30,45,.15)] border border-[#E9DDCC] p-5 animate-fade-in z-[101]">
+        <div className="absolute bottom-full mb-3 right-4 left-4 md:right-0 md:left-auto md:w-80 bg-white rounded-2xl shadow-[0_12px_40px_rgba(138,28,43,.15)] border border-line p-5 animate-fade-in z-[101]">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xl">{isRewardUnlocked ? '✨' : '🎁'}</span>
-            <span className="font-bold text-sm text-[#3F4832] tracking-wide uppercase">
+            <span className="font-bold text-sm text-ink tracking-wide uppercase">
               {isRewardUnlocked ? copy.unlockedMessage : copy.rewardLabel}
             </span>
           </div>
           
           {isRewardUnlocked ? (
-            <p className="text-sm text-[#3F4832] font-semibold">{copy.reachedMessage}</p>
+            <p className="text-sm text-ink font-semibold">{copy.reachedMessage}</p>
           ) : (
-            <p className="text-sm text-[#746A64] leading-relaxed">
-              {copy.addForReward} <span className="font-bold text-[#3F4832]">{filsToDisplay(remaining, displayLocale)}</span> {copy.remaining} {copy.forReward}.
+            <p className="text-sm text-ink-muted leading-relaxed">
+              {copy.addForReward} <span className="font-bold text-ink">{filsToDisplay(remaining, displayLocale)}</span> {copy.remaining} {copy.forReward}.
             </p>
           )}
           
-          <div className="mt-4 h-1.5 bg-[#F7F3EA] rounded-full overflow-hidden">
+          <div className="mt-4 h-1.5 bg-linen rounded-full overflow-hidden">
             <div 
-              className={`h-full rounded-full transition-all duration-1000 ${isRewardUnlocked ? 'bg-[#3F4832]' : 'bg-[#B7935F]'}`} 
+              className={`h-full rounded-full transition-all duration-1000 ${isRewardUnlocked ? 'bg-brand' : 'bg-accent'}`} 
               style={{ width: `${progressPercent}%` }} 
             />
           </div>
-          <div className="mt-2 text-start text-xs font-bold text-[#A69A8C]">
+          <div className="mt-2 text-start text-xs font-bold text-ink-muted">
             {filsToDisplay(totalPrice, displayLocale)} / {filsToDisplay(targetThreshold, displayLocale)}
           </div>
           
           {/* Decorative bottom edge */}
-          <div className="absolute bottom-0 inset-x-4 h-[2px] bg-gradient-to-r from-transparent via-[#B7935F]/40 to-transparent rounded-full translate-y-[1px]" />
+          <div className="absolute bottom-0 inset-x-4 h-[2px] bg-gradient-to-r from-transparent via-accent/40 to-transparent rounded-full translate-y-[1px]" />
         </div>
       )}
       
       <Link href={`/${locale}/checkout`} className="block w-full">
-        <div className="bg-[#3F4832] hover:bg-[#2d3623] text-white p-3 sm:p-4 md:rounded-full shadow-[0_-8px_30px_rgba(63,75,50,.25)] md:shadow-[0_12px_40px_rgba(63,75,50,.3)] flex items-center justify-between md:justify-start gap-4 transition-all duration-300 md:hover:scale-105 border-t border-[#B7935F]/40 md:border md:border-[#B7935F]/50 relative overflow-hidden group">
+        <div className="bg-brand hover:bg-brand-hover text-white p-3 sm:p-4 md:rounded-full shadow-[0_-8px_30px_rgba(138,28,43,.25)] md:shadow-[0_12px_40px_rgba(138,28,43,.3)] flex items-center justify-between md:justify-start gap-4 transition-all duration-300 md:hover:scale-105 border-t border-accent/40 md:border md:border-accent/50 relative overflow-hidden group">
           <div className="flex items-center gap-3 relative z-10 ps-2">
             <div className="relative">
               <ShoppingBag className="w-7 h-7 text-white" />
-              <span className="absolute -top-1.5 -end-1.5 bg-[#B7935F] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
+              <span className="absolute -top-1.5 -end-1.5 bg-accent text-ink text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
                 {totalQuantity}
               </span>
             </div>
@@ -150,7 +150,7 @@ export function FloatingCart({ locale = 'ar', rewardRule }: { locale?: string, r
                     <circle cx="18" cy="18" r="16" fill="none" className="stroke-white/20" strokeWidth="3.5"></circle>
                     <circle 
                       cx="18" cy="18" r="16" fill="none" 
-                      className={`stroke-current ${isRewardUnlocked ? 'text-[#B7935F]' : 'text-white'} transition-all duration-700 ease-in-out`} 
+                      className={`stroke-current ${isRewardUnlocked ? 'text-accent' : 'text-white'} transition-all duration-700 ease-in-out`} 
                       strokeWidth="3.5" 
                       strokeDasharray="100" 
                       strokeDashoffset={Math.max(0, 100 - progressPercent)} 
@@ -179,7 +179,7 @@ export function FloatingCart({ locale = 'ar', rewardRule }: { locale?: string, r
           </div>
           
           <div className="md:hidden relative z-10 pe-2">
-            <span className="bg-white text-[#3F4832] px-6 py-2.5 rounded-full font-bold text-sm shadow-sm">{copy.checkout}</span>
+            <span className="bg-white text-ink px-6 py-2.5 rounded-full font-bold text-sm shadow-sm">{copy.checkout}</span>
           </div>
         </div>
       </Link>

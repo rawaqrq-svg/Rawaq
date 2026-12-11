@@ -215,7 +215,7 @@ export function ProductVariantSelector({
       <div className="flex items-baseline gap-3">
         {selectedVariant ? (
           <>
-            <span className="text-3xl font-extrabold text-[#3F4832] font-heading">
+            <span className="text-3xl font-extrabold text-ink font-heading">
               {filsToDisplay(selectedVariant.price, locale === 'ar' ? 'ar' : 'en')}
             </span>
             {selectedVariant.compareAt && selectedVariant.compareAt > selectedVariant.price && (
@@ -226,7 +226,7 @@ export function ProductVariantSelector({
           </>
         ) : (
           <div className="flex flex-col gap-1">
-            <span className="text-2xl font-bold text-[#3F4832] font-heading">
+            <span className="text-2xl font-bold text-ink font-heading">
               {isAr ? `يبدأ من ${filsToDisplay(lowestPrice, 'ar')}` : `From ${filsToDisplay(lowestPrice, 'en')}`}
             </span>
             <span className="text-xs text-stone-500 font-medium">
@@ -253,7 +253,7 @@ export function ProductVariantSelector({
                 <span className="text-rose-600 font-bold">*</span>
               </label>
               {selectedSize ? (
-                <span className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-ink bg-brand/10 px-2 py-0.5 rounded-full">
                   {selectedSize}
                 </span>
               ) : (
@@ -272,8 +272,8 @@ export function ProductVariantSelector({
                     onClick={() => handleSelectSize(size)}
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
                       isSelected
-                        ? 'bg-[#3F4832] text-white border-[#3F4832] shadow-md ring-2 ring-[#3F4832]/20'
-                        : 'bg-white text-stone-800 border-stone-200 hover:border-[#3F4832]/40 hover:bg-stone-50'
+                        ? 'bg-brand text-white border-brand shadow-md ring-2 ring-brand/20'
+                        : 'bg-white text-stone-800 border-stone-200 hover:border-brand/40 hover:bg-stone-50'
                     }`}
                   >
                     {size}
@@ -291,7 +291,7 @@ export function ProductVariantSelector({
                 <span className="text-rose-600 font-bold">*</span>
               </label>
               {selectedShade ? (
-                <span className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-ink bg-brand/10 px-2 py-0.5 rounded-full">
                   {selectedShade}
                 </span>
               ) : (
@@ -311,8 +311,8 @@ export function ProductVariantSelector({
                     title={shade.name}
                     className={`group relative flex items-center gap-2 p-1.5 rounded-xl transition-all border cursor-pointer ${
                       isSelected
-                        ? 'border-[#B7935F] ring-2 ring-[#B7935F] shadow-md bg-stone-50 scale-[1.02]'
-                        : 'border-stone-200 bg-white hover:border-[#B7935F]/50 hover:bg-stone-50'
+                        ? 'border-accent ring-2 ring-accent shadow-md bg-stone-50 scale-[1.02]'
+                        : 'border-stone-200 bg-white hover:border-accent/50 hover:bg-stone-50'
                     }`}
                   >
                     {shade.colorHex && (
@@ -341,7 +341,7 @@ export function ProductVariantSelector({
               <span className="text-rose-600 font-bold">*</span>
             </label>
             {selectedSize ? (
-              <span className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-ink bg-brand/10 px-2 py-0.5 rounded-full">
                 {selectedSize}
               </span>
             ) : (
@@ -360,8 +360,8 @@ export function ProductVariantSelector({
                   onClick={() => handleSelectSize(size)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
                     isSelected
-                      ? 'bg-[#3F4832] text-white border-[#3F4832] shadow-md ring-2 ring-[#3F4832]/20'
-                      : 'bg-white text-stone-800 border-stone-200 hover:border-[#3F4832]/40 hover:bg-stone-50'
+                      ? 'bg-brand text-white border-brand shadow-md ring-2 ring-brand/20'
+                      : 'bg-white text-stone-800 border-stone-200 hover:border-brand/40 hover:bg-stone-50'
                   }`}
                 >
                   {size}
@@ -381,7 +381,7 @@ export function ProductVariantSelector({
               <span className="text-rose-600 font-bold">*</span>
             </label>
             {selectedShade ? (
-              <span className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-ink bg-brand/10 px-2 py-0.5 rounded-full">
                 {selectedShade}
               </span>
             ) : (
@@ -401,8 +401,8 @@ export function ProductVariantSelector({
                   title={shade.name}
                   className={`group relative flex items-center gap-2 p-1.5 rounded-xl transition-all border cursor-pointer ${
                     isSelected
-                      ? 'border-[#B7935F] ring-2 ring-[#B7935F] shadow-md bg-stone-50 scale-[1.02]'
-                      : 'border-stone-200 bg-white hover:border-[#B7935F]/50 hover:bg-stone-50'
+                      ? 'border-accent ring-2 ring-accent shadow-md bg-stone-50 scale-[1.02]'
+                      : 'border-stone-200 bg-white hover:border-accent/50 hover:bg-stone-50'
                   }`}
                 >
                   {shade.colorHex && (
@@ -430,7 +430,7 @@ export function ProductVariantSelector({
               <span className="text-rose-600 font-bold">*</span>
             </label>
             {selectedVariant ? (
-              <span className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-ink bg-brand/10 px-2 py-0.5 rounded-full">
                 {selectedVariant.name || selectedVariant.size}
               </span>
             ) : (
@@ -449,8 +449,8 @@ export function ProductVariantSelector({
                   onClick={() => handleSelectFlatVariant(v)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
                     isSelected
-                      ? 'bg-[#3F4832] text-white border-[#3F4832] shadow-md ring-2 ring-[#3F4832]/20'
-                      : 'bg-white text-stone-800 border-stone-200 hover:border-[#3F4832]/40 hover:bg-stone-50'
+                      ? 'bg-brand text-white border-brand shadow-md ring-2 ring-brand/20'
+                      : 'bg-white text-stone-800 border-stone-200 hover:border-brand/40 hover:bg-stone-50'
                   }`}
                 >
                   {v.name || v.size}

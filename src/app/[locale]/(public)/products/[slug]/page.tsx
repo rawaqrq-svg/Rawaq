@@ -245,7 +245,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   } : null;
 
   return (
-    <div className="bg-[#F7F3EA] pb-24">
+    <div className="bg-linen pb-24">
       {/* Background Decor */}
       <div className="absolute top-0 start-0 w-full h-[500px] bg-gradient-to-b from-white to-transparent pointer-events-none" />
 
@@ -256,18 +256,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="mb-8 flex items-center justify-between">
           <BackButton text={isAr ? 'الرجوع للخلف' : 'Go Back'} />
 
-          <div className="hidden sm:flex text-xs font-bold tracking-wider text-[#A69A8C] uppercase items-center gap-2 flex-wrap">
-            <Link href={`/${locale}`} className="hover:text-[#B7935F] transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
-            <span className="text-[#E9DDCC]">/</span>
-            <Link href={`/${locale}/shop`} className="hover:text-[#B7935F] transition-colors">{isAr ? 'المتجر' : 'Shop'}</Link>
+          <div className="hidden sm:flex text-xs font-bold tracking-wider text-ink-muted uppercase items-center gap-2 flex-wrap">
+            <Link href={`/${locale}`} className="hover:text-brand transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
+            <span className="text-line">/</span>
+            <Link href={`/${locale}/shop`} className="hover:text-brand transition-colors">{isAr ? 'المتجر' : 'Shop'}</Link>
             {categoryTrail.map((cat) => (
               <React.Fragment key={cat.id}>
-                <span className="text-[#E9DDCC]">/</span>
-                <Link href={`/${locale}/shop?category=${cat.id}`} className="hover:text-[#B7935F] transition-colors">{cat.name}</Link>
+                <span className="text-line">/</span>
+                <Link href={`/${locale}/shop?category=${cat.id}`} className="hover:text-brand transition-colors">{cat.name}</Link>
               </React.Fragment>
             ))}
-            <span className="text-[#E9DDCC]">/</span>
-            <span className="text-[#2B2B2B]">{productName}</span>
+            <span className="text-line">/</span>
+            <span className="text-ink">{productName}</span>
           </div>
         </div>
 
@@ -280,12 +280,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Product Info */}
           <div className="flex min-w-0 flex-col pt-0 lg:pt-6">
             <div className="flex flex-col items-start gap-2 sm:gap-4 mb-4 lg:mb-6">
-              <h1 className="text-lg sm:text-3xl lg:text-5xl font-bold font-heading text-[#2B2B2B] leading-tight drop-shadow-sm">
+              <h1 className="text-lg sm:text-3xl lg:text-5xl font-bold font-heading text-ink leading-tight drop-shadow-sm">
                 {isAr ? product.nameAr : product.nameEn}
               </h1>
             </div>
 
-            <p className="text-[#746A64] leading-6 mb-5 text-xs sm:text-base lg:mb-10 lg:text-lg lg:leading-relaxed">
+            <p className="text-ink-muted leading-6 mb-5 text-xs sm:text-base lg:mb-10 lg:text-lg lg:leading-relaxed">
               {product.shortDescription || (isAr ? 'عززي جمالك الطبيعي مع هذا المنتج الاستثنائي الذي يوفر لك مظهراً مثالياً وجذاباً طوال اليوم.' : 'Enhance your natural beauty with this exceptional product that provides a perfect and attractive look all day long.')}
             </p>
 
@@ -300,10 +300,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* Suggested Products Section */}
-        <div className="mt-24 pt-16 border-t border-[#E9DDCC]">
+        <div className="mt-24 pt-16 border-t border-line">
           <div className="text-center mb-12">
-            <p className="rawaq-eyebrow text-[#B7935F] mb-2">{isAr ? 'اختياراتنا لكِ' : 'CURATED FOR YOU'}</p>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#2B2B2B]">{isAr ? 'قد يعجبك أيضاً' : 'You May Also Like'}</h2>
+            <p className="rawaq-eyebrow text-brand mb-2">{isAr ? 'اختياراتنا لكِ' : 'CURATED FOR YOU'}</p>
+            <h2 className="text-3xl md:text-4xl font-bold font-heading text-ink">{isAr ? 'قد يعجبك أيضاً' : 'You May Also Like'}</h2>
           </div>
           <SuggestedProducts products={suggestedProductsData} locale={locale} />
         </div>

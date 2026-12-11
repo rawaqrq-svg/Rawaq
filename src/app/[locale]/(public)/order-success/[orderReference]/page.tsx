@@ -45,7 +45,7 @@ export default async function OrderSuccessPage({
       <div className="max-w-2xl mx-auto bg-white border border-[var(--color-ivory-200)] rounded-lg p-10 shadow-sm text-center">
         <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto text-emerald-600 mb-6"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         
-        <h1 className="text-3xl font-bold font-heading text-[#3F4832] mb-4">
+        <h1 className="text-3xl font-bold font-heading text-ink mb-4">
           {isAr ? 'تم استلام طلبك بنجاح!' : 'Order Placed Successfully!'}
         </h1>
         
@@ -70,7 +70,7 @@ export default async function OrderSuccessPage({
             <span>{isAr ? 'رقم الهاتف:' : 'Phone Number:'}</span>
             <span className="font-bold">{order.customerPhone}</span>
           </div>
-          <div className="flex justify-between text-lg font-bold text-[#3F4832] pt-2">
+          <div className="flex justify-between text-lg font-bold text-ink pt-2">
             <span>{isAr ? 'المبلغ الإجمالي:' : 'Grand Total:'}</span>
             <span>{filsToDisplay(order.totalAmount, isAr ? 'ar' : 'en')}</span>
           </div>
@@ -79,14 +79,14 @@ export default async function OrderSuccessPage({
         <div className="space-y-3">
           <Link 
             href={`/${locale}/shop`}
-            className="block text-center w-full bg-[#3F4832] hover:bg-[#2e3524] text-white py-3.5 rounded-full font-bold transition-colors shadow-md"
+            className="block text-center w-full bg-brand hover:bg-brand-hover text-white py-3.5 rounded-full font-bold transition-colors shadow-md"
           >
             {isAr ? 'العودة للتسوق' : 'Continue Shopping'}
           </Link>
 
           <Link
             href={`/${locale}/invoice/${order.reference}`}
-            className="block text-center w-full bg-[var(--color-ivory-200)] hover:bg-[var(--color-ivory-300)] text-[#3F4832] py-3 rounded-full font-bold transition-colors"
+            className="block text-center w-full bg-[var(--color-ivory-200)] hover:bg-[var(--color-ivory-300)] text-ink py-3 rounded-full font-bold transition-colors"
           >
             {isAr ? 'عرض الفاتورة الإلكترونية' : 'View Digital Invoice'}
           </Link>

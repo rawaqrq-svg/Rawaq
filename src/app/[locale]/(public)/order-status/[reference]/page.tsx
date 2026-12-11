@@ -93,7 +93,7 @@ export default async function OrderStatusPage({
   const statusInfo = getStatusBadge();
 
   return (
-    <div className="min-h-screen bg-[#FBF8F2] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 font-sans" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-bg py-8 sm:py-12 px-4 sm:px-6 lg:px-8 font-sans" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="max-w-2xl mx-auto space-y-6">
         
         {/* Navigation Breadcrumb */}
@@ -106,13 +106,13 @@ export default async function OrderStatusPage({
         </div>
 
         {/* Status Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#E9DDCC] space-y-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-line space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-5">
             <div>
               <span className="text-xs font-bold text-stone-400 block mb-1">
                 {isAr ? 'رقم الطلب' : 'Order Reference'}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-black font-mono text-[#2B2B2B]">
+              <h1 className="text-2xl sm:text-3xl font-black font-mono text-ink">
                 #{order.reference}
               </h1>
             </div>
@@ -188,8 +188,8 @@ export default async function OrderStatusPage({
         </div>
 
         {/* Order Details & Summary */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#E9DDCC] space-y-5">
-          <h2 className="text-base font-extrabold text-[#2B2B2B]">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-line space-y-5">
+          <h2 className="text-base font-extrabold text-ink">
             {isAr ? 'تفاصيل المشتريات والتوصيل' : 'Order Summary'}
           </h2>
 
@@ -230,7 +230,7 @@ export default async function OrderStatusPage({
                 {order.shippingCost === 0 ? (isAr ? 'مجاني 🎁' : 'Free') : filsToDisplay(order.shippingCost, isAr ? 'ar' : 'en')}
               </span>
             </div>
-            <div className="flex justify-between text-sm font-black text-[#3F4832] pt-2 border-t border-stone-200">
+            <div className="flex justify-between text-sm font-black text-ink pt-2 border-t border-stone-200">
               <span>{isAr ? 'المجموع النهائي المطلوب:' : 'Total Amount:'}</span>
               <span dir="ltr">{filsToDisplay(order.totalAmount, isAr ? 'ar' : 'en')}</span>
             </div>

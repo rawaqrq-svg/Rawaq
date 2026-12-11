@@ -46,16 +46,16 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const cms = await getCMSContent('privacy_policy', defaultPrivacy);
 
   return (
-    <main className="min-h-screen bg-[#F7F3EA]">
+    <main className="min-h-screen bg-linen">
       {/* Header */}
-      <section className="bg-[#3F4832] py-16 sm:py-24 relative overflow-hidden border-b border-[#B7935F]/60 text-center text-white">
-        <p className="rawaq-eyebrow text-[#B7935F]">YOUR DATA</p>
+      <section className="bg-brand py-16 sm:py-24 relative overflow-hidden border-b border-accent/60 text-center text-white">
+        <p className="rawaq-eyebrow text-linen">YOUR DATA</p>
         <h1 className="mt-4 text-4xl md:text-5xl !text-white">{isAr ? cms.titleAr : cms.titleEn}</h1>
       </section>
 
       <section className="py-16 sm:py-20 px-5 sm:px-8 max-w-4xl mx-auto -mt-10 relative z-10">
-        <div className="rounded-3xl border border-[#E9DDCC] bg-white p-8 sm:p-12 shadow-[0_4px_24px_rgba(139,30,45,.04)]">
-          <div className="prose prose-zinc max-w-none text-[#746A64] leading-loose whitespace-pre-line prose-headings:text-[#2B2B2B] prose-strong:text-[#2B2B2B] marker:text-[#B7935F]">
+        <div className="rounded-3xl border border-line bg-white p-8 sm:p-12 shadow-[0_4px_24px_rgba(138,28,43,.04)]">
+          <div className="prose prose-zinc max-w-none text-ink-muted leading-loose whitespace-pre-line prose-headings:text-ink prose-strong:text-ink marker:text-brand">
             {isAr ? cms.contentAr : cms.contentEn}
           </div>
         </div>

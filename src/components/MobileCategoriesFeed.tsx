@@ -43,12 +43,12 @@ export function MobileCategoriesFeed({ categories, locale, isAr }: { categories:
           <div key={category.id} className="space-y-5">
             <div className="flex items-end justify-between px-2">
               <div>
-                <p className="rawaq-eyebrow text-[#B7935F] mb-1">{isAr ? 'تشكيلة' : 'EDIT'}</p>
-                <h3 className="text-2xl font-bold font-heading text-[#2B2B2B]">
+                <p className="rawaq-eyebrow text-brand mb-1">{isAr ? 'تشكيلة' : 'EDIT'}</p>
+                <h3 className="text-2xl font-bold font-heading text-ink">
                   {category.name}
                 </h3>
               </div>
-              <Link href={`/${locale}/shop?category=${category.id}`} className="text-xs font-bold text-[#3F4832] pb-1 flex items-center gap-1 group">
+              <Link href={`/${locale}/shop?category=${category.id}`} className="text-xs font-bold text-ink pb-1 flex items-center gap-1 group">
                 {isAr ? 'عرض الكل' : 'View all'}
                 <span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">{isAr ? '←' : '→'}</span>
               </Link>
@@ -86,14 +86,14 @@ export function MobileCategoriesFeed({ categories, locale, isAr }: { categories:
                       {mainImage ? (
                         <div className="h-full w-full bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-[1.03]" style={{ backgroundImage: `url("${imageUrl.startsWith('local://') ? imageUrl.replace('local://', '/') : imageUrl}")` }} />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-3xl text-[#3F4832]/20">✦</div>
+                        <div className="flex h-full w-full items-center justify-center text-3xl text-ink/20">✦</div>
                       )}
                     </RawaqProductFrame>
                     <div className="flex min-h-[90px] flex-1 flex-col pt-3 px-1 text-center bg-transparent">
-                      <h4 className="text-sm font-semibold text-[#2B2B2B] mb-1 line-clamp-2 leading-snug group-hover:text-[#3F4832] transition-colors">
+                      <h4 className="text-sm font-semibold text-ink mb-1 line-clamp-2 leading-snug group-hover:text-ink transition-colors">
                         {isAr ? product.nameAr : product.nameEn}
                       </h4>
-                      <div className="mt-auto pt-1 text-sm text-[#3F4832] font-bold">
+                      <div className="mt-auto pt-1 text-sm text-ink font-bold">
                         {lowestPrice > 0 ? `${isAr ? 'ابتداءً من ' : 'From '} ${filsToDisplay(lowestPrice, isAr ? 'ar' : 'en')}` : (isAr ? 'عرض التفاصيل' : 'View details')}
                       </div>
                     </div>
@@ -106,7 +106,7 @@ export function MobileCategoriesFeed({ categories, locale, isAr }: { categories:
               <div className="px-2">
                 <button 
                   onClick={() => toggleExpand(category.id)}
-                  className="w-full py-3.5 bg-transparent border border-[#B7935F] text-[#2B2B2B] text-sm font-bold rounded-full transition-colors active:bg-[#B7935F] active:text-white"
+                  className="w-full py-3.5 bg-transparent border border-accent text-ink text-sm font-bold rounded-full transition-colors active:bg-accent active:text-ink"
                 >
                   {isExpanded ? (isAr ? 'عرض أقل' : 'Show less') : (isAr ? 'عرض المزيد من ' + category.name : 'Show more from ' + category.name)}
                 </button>

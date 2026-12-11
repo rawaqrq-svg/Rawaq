@@ -48,7 +48,7 @@ export function ProductGallery({ images, productName, isAr }: { images: { id?: s
         aria-label={isAr ? 'تكبير صورة المنتج' : 'Enlarge product photo'} 
         className="aspect-square w-full disabled:cursor-default group focus:outline-none"
       >
-        <RawaqProductFrame variant="gallery" className="w-full shadow-[0_8px_30px_rgba(139,30,45,.06)] transition-shadow duration-500 group-hover:shadow-[0_12px_40px_rgba(139,30,45,.12)]">
+        <RawaqProductFrame variant="gallery" className="w-full shadow-[0_8px_30px_rgba(138,28,43,.06)] transition-shadow duration-500 group-hover:shadow-[0_12px_40px_rgba(138,28,43,.12)]">
           {imageUrl ? (
             <div className="flex h-full w-full items-center justify-center relative overflow-hidden bg-[var(--surface-secondary)]">
               {/* Subtle radial gradient overlay */}
@@ -65,12 +65,12 @@ export function ProductGallery({ images, productName, isAr }: { images: { id?: s
               />
               
               {/* Zoom hint icon */}
-              <div className="absolute bottom-4 end-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm border border-[#E9DDCC] flex items-center justify-center text-[#746A64] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+              <div className="absolute bottom-4 end-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm border border-line flex items-center justify-center text-ink-muted opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
               </div>
             </div>
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-[#A69A8C] bg-[var(--surface-secondary)]">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-ink-muted bg-[var(--surface-secondary)]">
               <span className="text-5xl mb-4 opacity-50">✦</span>
               <span className="text-sm tracking-wider uppercase font-bold">{isAr ? 'الصورة غير متوفرة' : 'Image unavailable'}</span>
             </div>
@@ -84,7 +84,7 @@ export function ProductGallery({ images, productName, isAr }: { images: { id?: s
           role="dialog" 
           aria-modal="true" 
           aria-label={productName} 
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#1F1B1A]/85 p-4 backdrop-blur-md transition-opacity"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-md transition-opacity"
           onClick={() => setIsLightboxOpen(false)}
         >
           <div className="relative aspect-square w-[min(92vw,680px)] overflow-hidden rounded-2xl border border-white/30 bg-white shadow-2xl" onClick={() => setIsLightboxOpen(false)}>
