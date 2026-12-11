@@ -13,12 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale !== 'en';
   return {
-    title: isAr ? 'المتجر | بُقجة' : 'Shop | Buqja',
+    title: { absolute: isAr ? 'المتجر | بُقجة' : 'Shop | Buqja' },
     description: isAr
       ? 'تصفحي تشكيلات بُقجة في الجمال والأزياء والعطور، واكتشفي المنتجات المتاحة.'
       : 'Browse Buqja beauty, fashion, and perfumes, and discover the available collection.',
     openGraph: {
       title: isAr ? 'متجر بُقجة' : 'Buqja Shop',
+      images: ['/opengraph-image.png'],
       description: isAr ? 'تصفحي تشكيلات بُقجة' : 'Explore the Buqja collection',
       locale: isAr ? 'ar_JO' : 'en_US',
     },

@@ -58,13 +58,13 @@ export async function generateMetadata({
     : BASE_URL ? `${BASE_URL}/opengraph-image.png` : '/opengraph-image.png';
 
   return {
-    title: `${name} | بُقجة`,
+    title: { absolute: `${name} | ${isAr ? 'بُقجة' : 'Buqja'}` },
     description,
     keywords: [
       name,
       'بُقجة',
       product.category?.name || '',
-      'جمال وأزياء',
+      'ميكب وعطور',
       'Buqja',
     ],
     ...(BASE_URL ? { alternates: { canonical: `${BASE_URL}/${locale}/products/${slug}`, languages: { ar: `${BASE_URL}/ar/products/${slug}`, en: `${BASE_URL}/en/products/${slug}` } } } : {}),

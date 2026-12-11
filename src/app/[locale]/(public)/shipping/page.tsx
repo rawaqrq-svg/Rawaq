@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'سياسة الشحن | بُقجة' : 'Shipping Policy | Buqja',
+    title: { absolute: isAr ? 'سياسة الشحن | بُقجة' : 'Shipping Policy | Buqja' },
   };
 }
 

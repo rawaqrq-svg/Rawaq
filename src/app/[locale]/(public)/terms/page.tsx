@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'الشروط والأحكام وسياسة الشراء | بُقجة' : 'Terms & Purchase Policy | Buqja',
+    title: { absolute: isAr ? 'الشروط والأحكام وسياسة الشراء | بُقجة' : 'Terms & Purchase Policy | Buqja' },
     description: isAr
       ? 'الشروط والأحكام الرسمية وسياسات الشراء والاستبدال والإرجاع لمتجر بُقجة وفق التشريعات الأردنية النافذة.'
       : 'Official Terms of Service, Purchase and Returns Policy of Buqja according to Jordanian Laws.',

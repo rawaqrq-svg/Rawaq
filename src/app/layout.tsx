@@ -17,29 +17,20 @@ export const viewport: Viewport = {
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://www.rawaq-jo.online';
 
+const DESCRIPTION = 'بُقجة متجر أونلاين للميكب والعطور ومستلزمات البنت في الأردن. توصيل لكل المحافظات، والدفع عند الاستلام، وكل طلب بيوصلك ملفوف ببقجة.';
+
 export const metadata: Metadata = {
   ...(BASE_URL ? { metadataBase: new URL(BASE_URL) } : {}),
   title: {
-    default: 'رَواق | أناقة من روح الأصالة',
-    template: '%s | رَواق',
+    default: 'بُقجة | كل زينتك بصُرّة وحدة',
+    template: '%s | بُقجة',
   },
-  description:
-    'رَواق — كوزمتكس وعبايات وأثواب أردنية وفساتين بروح أردنية معاصرة.',
+  description: DESCRIPTION,
   // Icons and the share image come from the files next to this layout
   // (icon.svg, icon1.png, apple-icon.png, opengraph-image.png).
-  keywords: [
-    'رَواق', 'RAWAQ', 'عبايات', 'أثواب أردنية', 'فساتين',
-    'مكياج',
-    'مستحضرات تجميل',
-    'عناية بالبشرة',
-    'ارواج',
-    'كريم اساس',
-    'Makeup',
-    'Cosmetics',
-    'Skincare'
-  ],
-  authors: [{ name: 'رَواق', ...(BASE_URL ? { url: BASE_URL } : {}) }],
-  creator: 'RAWAQ', publisher: 'RAWAQ',
+  keywords: ['بُقجة', 'Buqja', 'ميكب', 'عطور', 'مستحضرات تجميل الأردن', 'عمّان'],
+  authors: [{ name: 'بُقجة', ...(BASE_URL ? { url: BASE_URL } : {}) }],
+  creator: 'Buqja', publisher: 'Buqja',
   robots: {
     index: true,
     follow: true,
@@ -56,13 +47,12 @@ export const metadata: Metadata = {
     locale: 'ar_JO',
     alternateLocale: ['en_US'],
     ...(BASE_URL ? { url: BASE_URL } : {}),
-    siteName: 'رَواق | RAWAQ', title: 'رَواق | أناقة من روح الأصالة',
-    description:
-      'اكتشفي رَواق: أناقة من روح الأصالة الأردنية.',
+    siteName: 'بُقجة | Buqja', title: 'بُقجة | كل زينتك بصُرّة وحدة',
+    description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'رَواق | RAWAQ', description: 'أناقة من روح الأصالة الأردنية',
+    title: 'بُقجة | كل زينتك بصُرّة وحدة', description: DESCRIPTION,
   },
   ...(BASE_URL ? { alternates: { canonical: BASE_URL, languages: { ar: `${BASE_URL}/ar`, en: `${BASE_URL}/en` } } } : {}),
 };

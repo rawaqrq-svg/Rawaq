@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'الصفحة غير موجودة — 404 | بُقجة',
+  title: { absolute: 'الصفحة غير موجودة — 404 | بُقجة' },
   robots: { index: false },
 };
 
