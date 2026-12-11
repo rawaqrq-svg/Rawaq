@@ -5,7 +5,6 @@ import { z } from 'zod';
 import crypto from 'crypto';
 import { calculateSupplierSplit, capPromotionDiscounts } from '@/lib/business-finance';
 import { STORE_WHATSAPP_NUMBER } from '@/lib/contact';
-import { sendTelegramNewOrderNotification } from '@/lib/telegram';
 import { notificationService } from '@/services/notification-service';
 import { getBackupConfig } from '../../scripts/backup/config';
 
@@ -503,7 +502,6 @@ export async function processCheckout(prevState: any, formData: FormData) {
         shippingZoneNameSnapshot: zoneName,
         notes: `${detailedAddress}\n[إقرار وموافقة إلكترونية موثقة]: تم قبول الشروط والأحكام وسياسة الإرجاع والاستبدال (إصدار JO-2026-v1.0) في ${new Date().toISOString()}`,
         idempotencyKey: idempotencyKey || undefined,
-        telegramStatus: 'PENDING',
         deliveryJob: {
           create: {
             recipientName: customerName,
@@ -561,56 +559,7 @@ export async function processCheckout(prevState: any, formData: FormData) {
     return { error: 'تعذر حفظ الطلب، يرجى المحاولة مجدداً' };
   }
 
-  // 3. إرسال إشعار فوري موثوق للإدارة عبر تيليجرام وتوثيق الحالة في قاعدة البيانات
-  try {
-    const tgResult = await sendTelegramNewOrderNotification({
-      reference: order.reference,
-      customerName: order.customerName,
-      customerPhone: order.customerPhone,
-      zoneName,
-      address: detailedAddress,
-      totalAmount: order.totalAmount,
-      shippingCost: order.shippingCost,
-      discountAmount: order.discountAmount,
-      items: orderItemsData.map((it) => ({
-        name: it.name,
-        size: it.size,
-        quantity: it.quantity,
-        total: it.total,
-        isGift: it.isGift,
-      })),
-    });
-
-    if (tgResult.success) {
-      await prisma.order.update({
-        where: { id: order.id },
-        data: {
-          telegramStatus: 'SENT',
-          telegramSentAt: new Date(),
-          telegramError: null,
-        },
-      });
-    } else {
-      await prisma.order.update({
-        where: { id: order.id },
-        data: {
-          telegramStatus: 'FAILED',
-          telegramError: tgResult.error || 'فشل إرسال إشعار تيليجرام',
-        },
-      });
-    }
-  } catch (err: any) {
-    console.error('[Checkout Telegram Notification] Non-blocking error:', err);
-    await prisma.order.update({
-      where: { id: order.id },
-      data: {
-        telegramStatus: 'FAILED',
-        telegramError: err.message || 'خطأ غير متوقع في تيليجرام',
-      },
-    }).catch(() => {});
-  }
-
-  // 4. إرسال إشعار فوري موثوق للإدارة عبر Resend بالهوية الرسمية لبُقجة
+  // 3. إرسال إشعار فوري موثوق للإدارة عبر Resend بالهوية الرسمية لبُقجة
   try {
     const backupCfg = getBackupConfig();
     const adminOrderUrl = `${backupCfg.appUrl}/admin/orders?search=${encodeURIComponent(order.reference)}`;

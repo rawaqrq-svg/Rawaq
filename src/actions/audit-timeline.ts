@@ -40,8 +40,6 @@ const ACTION_TITLES_AR: Record<string, string> = {
   DELIVERY_FAILED: 'تعثر أو فشل تسليم الطلب',
   COD_COLLECTED: 'إثبات تحصيل مبلغ الطلب عند الاستلام',
   COD_REMITTANCE_RECORDED: 'توريد وقيد نقدية الطلب في خزينة بُقجة',
-  TELEGRAM_NOTIFICATION_SENT: 'إرسال إشعار تيليجرام للطلب',
-  TELEGRAM_NOTIFICATION_RETRY: 'إعادة إرسال إشعار تيليجرام',
   WHATSAPP_CONFIRMATION_SENT: 'إرسال تأكيد الفاتورة للزبونة عبر واتساب',
 };
 

@@ -13,7 +13,6 @@ import {
   DollarSign,
   FileText,
   ShieldCheck,
-  Send,
   Calendar,
   Store,
 } from 'lucide-react';
@@ -173,7 +172,6 @@ export default function OrderLifecycleTimelineModal({
               const isOrderCreation = ev.action === 'ORDER_CREATED';
               const isCancelled = ev.action === 'ORDER_CANCELLED';
               const isConfirmed = ev.action === 'ORDER_CONFIRMED';
-              const isTelegram = ev.action.includes('TELEGRAM');
               const isDelivery = ev.action.includes('DELIVERY') || ev.action.includes('PICKUP');
 
               let badgeIcon = <CheckCircle2 className="w-4 h-4 text-emerald-600" />;
@@ -182,9 +180,6 @@ export default function OrderLifecycleTimelineModal({
               if (isCancelled) {
                 badgeIcon = <X className="w-4 h-4 text-rose-600" />;
                 dotBg = 'bg-rose-500';
-              } else if (isTelegram) {
-                badgeIcon = <Send className="w-4 h-4 text-sky-600" />;
-                dotBg = 'bg-sky-500';
               } else if (isConfirmed) {
                 badgeIcon = <ShieldCheck className="w-4 h-4 text-[#3F4832]" />;
                 dotBg = 'bg-[#3F4832]';
@@ -197,7 +192,7 @@ export default function OrderLifecycleTimelineModal({
                 <div key={ev.id || idx} className="relative flex items-start gap-4 mr-1">
                   {/* Timeline Dot */}
                   <div className={`relative z-10 w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs border-2 border-white ${
-                    isCancelled ? 'bg-rose-100' : isConfirmed ? 'bg-emerald-100' : isTelegram ? 'bg-sky-100' : 'bg-stone-100'
+                    isCancelled ? 'bg-rose-100' : isConfirmed ? 'bg-emerald-100' : 'bg-stone-100'
                   }`}>
                     {badgeIcon}
                   </div>

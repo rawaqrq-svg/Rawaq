@@ -13,7 +13,6 @@ import { createSupplierAccessSession } from '@/lib/fulfillment/supplier-session'
 import { OrderLifecycleService } from '@/lib/orders/order-lifecycle-service';
 import { filsToDisplay } from '@/lib/money';
 import { evaluateOrderRewardProtection } from '@/lib/orders/reward-protection';
-import { retryOrderTelegramNotification } from '@/lib/telegram';
 import { getMessageTemplate } from '@/lib/message-templates';
 import { recordCriticalAudit } from '@/lib/audit';
 import { headers } from 'next/headers';
@@ -29,7 +28,7 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
 }) {
   await requirePermission('orders.view');
 
-  const [newCount, needsActionCount, preparingCount, readyDeliveryCount, telegramFailedCount] =
+  const [newCount, needsActionCount, preparingCount, readyDeliveryCount] =
     await Promise.all([
       // 1. طلبات جديدة بانتظار التأكيد
       prisma.order.count({
@@ -71,12 +70,6 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
         },
       }),
 
-      // 5. إشعارات تيليجرام فشلت وتحتاج إعادة إرسال
-      prisma.order.count({
-        where: {
-          telegramStatus: 'FAILED',
-        },
-      }),
     ]);
 
   // بناء شرط التبويب
@@ -84,7 +77,6 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
   const normalizedTab =
     rawTab === 'ALL' ? 'ALL' :
     rawTab === 'NEW' ? 'NEW' :
-    rawTab === 'TELEGRAM_FAILED' || rawTab === 'TELEGRAM-FAILED' ? 'TELEGRAM_FAILED' :
     rawTab === 'NEEDS_ACTION' || rawTab === 'NEEDS-ACTION' ? 'NEEDS_ACTION' :
     rawTab === 'PREPARING' ? 'PREPARING' :
     rawTab === 'DELIVERY' ? 'DELIVERY' :
@@ -116,8 +108,6 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
     };
   } else if (normalizedTab === 'COMPLETED') {
     whereTab = { status: 'DELIVERED' };
-  } else if (normalizedTab === 'TELEGRAM_FAILED') {
-    whereTab = { telegramStatus: 'FAILED' };
   }
 
   const searchQuery = filter?.search?.trim();
@@ -151,9 +141,6 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
       discountAmount: true,
       shippingZoneNameSnapshot: true,
       customerWhatsAppSentAt: true,
-      telegramStatus: true,
-      telegramSentAt: true,
-      telegramError: true,
       hasAdjustment: true,
       previousTotalAmount: true,
       adjustmentNotes: true,
@@ -220,7 +207,6 @@ export async function getOrdersCommandCenterSummaryAction(filter?: {
       needsActionCount,
       preparingCount,
       readyDeliveryCount,
-      telegramFailedCount,
     },
     orders: ordersWithProfit,
   };
@@ -1536,13 +1522,4 @@ export async function cancelUnifiedOrderAction(orderId: string, reason?: string)
   }
 }
 
-/**
- * إعادة محاولة إرسال إشعار التيليجرام لطلب محدد من لوحة التحكم
- */
-export async function retryOrderTelegramNotificationAction(orderId: string) {
-  await requirePermission('orders.edit');
-  const result = await retryOrderTelegramNotification(orderId);
-  revalidatePath('/admin/orders');
-  return result;
-}
 

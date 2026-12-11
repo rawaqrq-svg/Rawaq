@@ -23,5 +23,3 @@ process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'test-only';
 process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-only';
 delete process.env.SUPABASE_SERVICE_ROLE_KEY;
 delete process.env.SUPABASE_SECRET_KEY;
-delete process.env.TELEGRAM_BOT_TOKEN;
-delete process.env.TELEGRAM_CHAT_ID;

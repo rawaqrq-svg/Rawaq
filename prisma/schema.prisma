@@ -412,7 +412,7 @@ model Order {
   deliveryJob              DeliveryJob?
   fulfillmentOutboxTasks   FulfillmentOutbox[]
 
-  // Telegram Notifications Tracking & Outbox
+  // Unused since notifications moved to email; kept so existing data is not dropped.
   telegramStatus           String?                @default("PENDING")
   telegramSentAt           DateTime?
   telegramError            String?
