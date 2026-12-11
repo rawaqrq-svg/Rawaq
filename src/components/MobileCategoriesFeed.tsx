@@ -2,27 +2,15 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { filsToDisplay } from '@/lib/money';
-import { WishlistHeart } from '@/components/WishlistHeart';
-import { RawaqProductFrame } from '@/components/RawaqProductFrame';
-import { normalizeMediaUrl } from '@/lib/media';
-
-interface Product {
-  id: string;
-  nameAr: string;
-  nameEn: string;
-  slug: string;
-  stockStatus: string;
-  variants: any[];
-  images: any[];
-  category?: { name: string };
-}
+import { ProductCard } from '@/components/ProductCard';
+import { toCardProduct } from '@/lib/product-card';
+import type { CardSource } from '@/lib/product-card';
 
 interface Category {
   id: string;
   name: string;
   slug: string;
-  products: Product[];
+  products: CardSource[];
 }
 
 export function MobileCategoriesFeed({ categories, locale, isAr }: { categories: Category[], locale: string, isAr: boolean }) {
@@ -58,48 +46,11 @@ export function MobileCategoriesFeed({ categories, locale, isAr }: { categories:
               className={`pb-4 ${isExpanded ? 'grid grid-cols-2 gap-3 px-2' : 'flex overflow-x-auto snap-x snap-mandatory gap-4 px-2'}`}
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {category.products.map(product => {
-                const mainImage = product.images?.find(img => img.isMain) || product.images?.[0];
-                const imageUrl = normalizeMediaUrl(mainImage?.url);
-                const lowestPrice = product.variants?.length > 0 
-                  ? Math.min(...product.variants.map(v => v.price))
-                  : 0;
-
-                return (
-                  <Link 
-                    href={`/${locale}/products/${product.slug}`} 
-                    key={product.id}
-                    className={`group relative flex flex-col outline-none transition-all snap-start shrink-0 ${isExpanded ? 'w-full h-full' : 'w-[200px]'}`}
-                  >
-                    <RawaqProductFrame className="w-full shrink-0">
-                      <div className="absolute top-2.5 start-2.5 z-20">
-                        <WishlistHeart product={{
-                          id: product.id,
-                          nameAr: product.nameAr,
-                          nameEn: product.nameEn,
-                          slug: product.slug,
-                          imageUrl,
-                          price: lowestPrice,
-                          stockStatus: product.stockStatus
-                        }} />
-                      </div>
-                      {mainImage ? (
-                        <div className="h-full w-full bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-[1.03]" style={{ backgroundImage: `url("${imageUrl.startsWith('local://') ? imageUrl.replace('local://', '/') : imageUrl}")` }} />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-3xl text-ink/20">✦</div>
-                      )}
-                    </RawaqProductFrame>
-                    <div className="flex min-h-[90px] flex-1 flex-col pt-3 px-1 text-center bg-transparent">
-                      <h4 className="text-sm font-semibold text-ink mb-1 line-clamp-2 leading-snug group-hover:text-ink transition-colors">
-                        {isAr ? product.nameAr : product.nameEn}
-                      </h4>
-                      <div className="mt-auto pt-1 text-sm text-ink font-bold">
-                        {lowestPrice > 0 ? `${isAr ? 'ابتداءً من ' : 'From '} ${filsToDisplay(lowestPrice, isAr ? 'ar' : 'en')}` : (isAr ? 'عرض التفاصيل' : 'View details')}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+              {category.products.map(product => (
+                <div key={product.id} className={`snap-start shrink-0 ${isExpanded ? 'w-full' : 'w-[200px]'}`}>
+                  <ProductCard product={toCardProduct(product)} locale={locale} />
+                </div>
+              ))}
             </div>
 
             {category.products.length > 2 && (

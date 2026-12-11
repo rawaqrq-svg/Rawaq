@@ -1,30 +1,26 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { WishlistHeart } from '@/components/WishlistHeart';
-import { RawaqProductFrame } from '@/components/RawaqProductFrame';
 import { getPaginatedProducts } from '@/actions/shop';
-import { filsToDisplay } from '@/lib/money';
-import { isRemoteMediaUrl, normalizeMediaUrl } from '@/lib/media';
+import { ProductCard } from '@/components/ProductCard';
+import { toCardProduct } from '@/lib/product-card';
 
 export function PaginatedProductGrid({
   initialProducts,
   totalCount,
   locale,
-  filters
+  filters,
+  bestSellerIds = [],
 }: {
   initialProducts: any[];
   totalCount: number;
   locale: string;
-  filters: { categoryId: string, q: string }
+  filters: { categoryId: string, q: string };
+  bestSellerIds?: string[];
 }) {
   const [products, setProducts] = useState(initialProducts);
   const [loading, setLoading] = useState(false);
   const [skip, setSkip] = useState(initialProducts.length);
-  const router = useRouter();
   const isAr = locale === 'ar';
 
   React.useEffect(() => {
@@ -63,67 +59,10 @@ export function PaginatedProductGrid({
         </select>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-        {products.map((product) => {
-          const mainImage = product.images?.find((img: any) => img.isMain) || product.images?.[0];
-          const mainImageUrl = mainImage ? normalizeMediaUrl(mainImage.url) : '';
-          const lowestPrice = product.variants?.length > 0
-            ? Math.min(...product.variants.map((v: any) => v.price))
-            : 0;
-          const totalStock = product.variants?.filter((variant: { isActive: boolean }) => variant.isActive).length ?? 0;
-
-          return (
-            <article key={product.id} className="group relative flex h-full flex-col hover:-translate-y-1 transition-all duration-300 rounded-[1.5rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-md hover:border-accent/60 overflow-hidden">
-              <Link href={`/${locale}/products/${product.slug}`} onMouseEnter={() => router.prefetch(`/${locale}/products/${product.slug}`)} onFocus={() => router.prefetch(`/${locale}/products/${product.slug}`)} className="flex h-full w-full outline-none flex-col group">
-                <div className="relative w-full aspect-square bg-linen shrink-0 border-b border-line/40">
-                  <div className="absolute top-3 start-3 z-20">
-                    <WishlistHeart product={{
-                      id: product.id,
-                      nameAr: product.nameAr,
-                      nameEn: product.nameEn,
-                      slug: product.slug,
-                      imageUrl: mainImageUrl,
-                      price: lowestPrice,
-                      stockStatus: totalStock === 0 ? 'OUT_OF_STOCK' : 'IN_STOCK'
-                    }} />
-                  </div>
-
-                  {mainImage ? (
-                    <Image
-                      src={mainImageUrl.startsWith('local://') ? mainImageUrl.replace('local://', '/') : mainImageUrl}
-                      alt={isAr ? product.nameAr : product.nameEn}
-                      fill
-                      unoptimized={isRemoteMediaUrl(mainImageUrl)}
-                      sizes="(max-width: 640px) 48vw, (max-width: 1024px) 30vw, 270px"
-                      className={`object-cover transition duration-700 group-hover:scale-[1.03] ${totalStock === 0 ? 'opacity-50 grayscale-[0.3]' : ''}`}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-4xl text-ink/20">✦</div>
-                  )}
-                </div>
-
-                <div className="flex flex-1 flex-col pt-4 pb-5 px-4 bg-white text-center">
-                  {product.category?.name && (
-                    <p className="text-[10px] tracking-[0.2em] text-brand uppercase font-semibold mb-2 opacity-80">{product.category.name}</p>
-                  )}
-                  <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-ink transition-colors group-hover:text-brand">
-                    {isAr ? product.nameAr : product.nameEn}
-                  </h3>
-                  <div className="mt-auto pt-4 flex items-center justify-center gap-1.5">
-                    {product.variants?.length > 0 ? (
-                      <>
-                        <span className="text-[10px] uppercase tracking-widest text-ink-muted font-semibold">{isAr ? 'ابتداءً من' : 'From'}</span>
-                        <span className="text-[15px] font-bold text-ink">{filsToDisplay(lowestPrice, isAr ? 'ar' : 'en')}</span>
-                      </>
-                    ) : (
-                      <span className="text-[13px] font-medium text-ink underline underline-offset-4 decoration-linen">{isAr ? 'اكتشفي التفاصيل' : 'Discover more'}</span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            </article>
-          );
-        })}
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+        {products.map((product) => (
+          <ProductCard key={product.id} product={toCardProduct(product, { bestSellerIds })} locale={locale} />
+        ))}
       </div>
 
       {hasMore && (

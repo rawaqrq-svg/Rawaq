@@ -55,6 +55,8 @@ textarea {
   --color-surface: #FFFFFF;
   --color-line: #E3D3B9;
   --color-blush: #EBD3D3;
+  --color-sage: #E4E8D8;           /* category tint: skin, body, hair */
+  --color-apricot: #F6E3C2;        /* category tint: gifts */
   --color-danger: #C62828;
   --color-success: #4F5D2F;
 

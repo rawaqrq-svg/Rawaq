@@ -1,6 +1,10 @@
 'use server';
 
 import { prisma } from '@/lib/db';
+import { subtreeIds } from '@/lib/category-cards';
+import { toCardProduct } from '@/lib/product-card';
+import { productCardInclude } from '@/lib/product-card-query';
+import { getBestSellerIds } from '@/lib/sales-rank';
 import type { Prisma } from '@prisma/client';
 
 export async function getPaginatedProducts({
@@ -16,12 +20,21 @@ export async function getPaginatedProducts({
 }) {
   const where: Prisma.ProductWhereInput = { isVisible: true };
   
-  if (categoryId) where.categoryId = categoryId;
+  // Same scope as the shop page: a category includes all of its subcategories.
+  if (categoryId) {
+    const categories = await prisma.category.findMany({
+      where: { isVisible: true },
+      select: { id: true, parentId: true },
+    });
+    where.categoryId = { in: [...subtreeIds(categoryId, categories)] };
+  }
   
   if (q) {
     where.OR = [
       { nameAr: { contains: q, mode: 'insensitive' } },
-      { nameEn: { contains: q, mode: 'insensitive' } }
+      { nameEn: { contains: q, mode: 'insensitive' } },
+      { shortDescription: { contains: q, mode: 'insensitive' } },
+      { tags: { contains: q, mode: 'insensitive' } },
     ];
   }
 
@@ -31,7 +44,7 @@ export async function getPaginatedProducts({
       skip,
       take,
       include: {
-        variants: { orderBy: { price: 'asc' } },
+        variants: { orderBy: { price: 'asc' }, include: { shade: { select: { name: true } } } },
         images: { orderBy: { order: 'asc' } },
         category: true,
       },
@@ -44,4 +57,14 @@ export async function getPaginatedProducts({
     variant.stock = variant.isActive ? 1 : 0;
   }
   return { success: true, products, total };
+}
+
+export async function getWishlistCards(ids: string[]) {
+  const wanted = ids.filter((id) => typeof id === 'string').slice(0, 100);
+  if (!wanted.length) return [];
+  const [products, bestSellerIds] = await Promise.all([
+    prisma.product.findMany({ where: { id: { in: wanted }, isVisible: true }, include: productCardInclude }),
+    getBestSellerIds(),
+  ]);
+  return products.map((product) => toCardProduct(product, { bestSellerIds }));
 }

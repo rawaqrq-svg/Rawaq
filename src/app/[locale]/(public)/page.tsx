@@ -2,9 +2,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { isRemoteMediaUrl, normalizeMediaUrl } from '@/lib/media';
 import { prisma } from '@/lib/db';
-import { filsToDisplay } from '@/lib/money';
 import { TatreezDiamond, TatreezBand } from '@/components/RawaqMotifs';
 import { BuqjaLogo } from '@/components/BuqjaLogo';
+import { CategoryCard } from '@/components/CategoryCard';
+import { ProductCard } from '@/components/ProductCard';
+import { toCardProduct } from '@/lib/product-card';
+import { productCardInclude } from '@/lib/product-card-query';
+import { getBestSellerIds } from '@/lib/sales-rank';
+import { categoryKind, subtreeIds } from '@/lib/category-cards';
 import { getHeroSlides, getHeroCarouselSettings } from '@/actions/homepage-cms';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { BestSellersSection } from '@/components/BestSellersSection';
@@ -22,38 +27,53 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   const isAr = locale !== 'en';
 
-  const [featured, latest, categories, slides, carouselSettings] = await Promise.all([
+  const [featured, latest, categories, slides, carouselSettings, categoryTree, productCounts, studioProducts] = await Promise.all([
     prisma.product.findMany({
       where: { isVisible: true, isFeatured: true },
       take: 4,
       orderBy: { featuredOrder: 'asc' },
-      include: {
-        images: { where: { isMain: true }, take: 1 },
-        variants: { where: { isActive: true }, orderBy: { price: 'asc' }, take: 1 },
-      },
+      include: productCardInclude,
     }),
     prisma.product.findMany({
       where: { isVisible: true },
       take: 4,
       orderBy: { createdAt: 'desc' },
-      include: {
-        images: { where: { isMain: true }, take: 1 },
-        variants: { where: { isActive: true }, orderBy: { price: 'asc' }, take: 1 },
-      },
+      include: productCardInclude,
     }),
     // الأقسام الرئيسية في بُقجة
     prisma.category.findMany({
       where: { isVisible: true, parentId: null },
       take: 6,
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
-      include: {
-        _count: { select: { products: { where: { isVisible: true } } } },
-        children: { where: { isVisible: true }, select: { id: true, name: true } },
-      },
     }),
     getHeroSlides(),
     getHeroCarouselSettings(),
+    prisma.category.findMany({ where: { isVisible: true }, select: { id: true, parentId: true } }),
+    prisma.product.groupBy({ by: ['categoryId'], where: { isVisible: true }, _count: { _all: true } }),
+    // Studio shots are the uploads named "…-studio.<ext>"
+    prisma.product.findMany({
+      where: { isVisible: true, images: { some: { url: { contains: '-studio.' } } } },
+      orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
+      select: {
+        categoryId: true,
+        images: { where: { url: { contains: '-studio.' } }, orderBy: { order: 'asc' }, take: 1, select: { url: true } },
+      },
+    }),
   ]);
+
+  const bestSellerIds = await getBestSellerIds();
+
+  const categoryCards = categories.map((cat) => {
+    const ids = subtreeIds(cat.id, categoryTree);
+    const photo = studioProducts.find((p) => p.categoryId && ids.has(p.categoryId))?.images[0]?.url;
+    return {
+      id: cat.id,
+      name: cat.name,
+      kind: categoryKind(cat.slug, cat.name),
+      productCount: productCounts.reduce((sum, row) => (row.categoryId && ids.has(row.categoryId) ? sum + row._count._all : sum), 0),
+      photoUrl: isRemoteMediaUrl(photo) ? normalizeMediaUrl(photo) : undefined,
+    };
+  });
 
   const activeSlides = slides.filter((s) => {
     if (!s.isEnabled) return false;
@@ -89,51 +109,12 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
                   ? 'ميكب وعطور وعناية، كل اللي بتحبيه مجموع بمطرح واحد. نقّي اللي بيشبهك.'
                   : 'From everyday beauty to pieces that carry the spirit of heritage — discover what suits your taste.'}
               </p>
-              <div className="mx-auto mt-4 h-px w-10 bg-brand" />
+              <TatreezBand color="burgundy" className="mx-auto mt-5 max-w-[192px]" />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5 px-2">
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/${locale}/shop?category=${encodeURIComponent(cat.id)}`}
-                  className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-linen shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2 border-2 border-white"
-                >
-                  <div className="relative w-full aspect-[4/5] overflow-hidden bg-line">
-                    {isRemoteMediaUrl(cat.imagePath) ? (
-                      <Image
-                        src={cat.imagePath}
-                        alt={cat.name}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 16vw"
-                        className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-linen/20">
-                        <span className="text-4xl text-ink/25">✦</span>
-                      </div>
-                    )}
-                    {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
-                    {/* Content */}
-                    <div className="absolute inset-0 flex flex-col justify-end p-4 text-center z-10">
-                      <span className="block text-[8px] sm:text-[9px] font-bold tracking-[0.2em] text-linen uppercase mb-1 opacity-80 group-hover:opacity-100 transition-opacity">
-                        {isAr ? 'تشكيلة بُقجة' : 'COLLECTION'}
-                      </span>
-                      <h3 className="text-sm sm:text-base font-bold text-white drop-shadow-md group-hover:scale-105 transition-transform duration-400">
-                        {cat.name}
-                      </h3>
-                      <p className="mt-1 text-[11px] font-medium text-white/70">
-                        {cat._count.products > 0
-                          ? `${cat._count.products} ${isAr ? 'منتج' : 'products'}`
-                          : cat.children && cat.children.length > 0
-                            ? `${cat.children.length} ${isAr ? 'أقسام فرعية' : 'subcategories'}`
-                            : (isAr ? 'تشكيلة راقية' : 'Curated collection')}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
+            <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+              {categoryCards.map(({ id, ...card }) => (
+                <CategoryCard key={id} {...card} href={`/${locale}/shop?category=${encodeURIComponent(id)}`} isAr={isAr} />
               ))}
             </div>
           </div>
@@ -156,6 +137,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
             ? 'نقّيناها بذوق بنت البلد، عشان تلاقي اللي بيناسبك بسرعة.'
             : 'Picked with care to suit your everyday.'}
           products={featured}
+          bestSellerIds={bestSellerIds}
           locale={locale}
           bg="bg-blush/30"
         />
@@ -209,6 +191,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
           title={isAr ? 'وصل جديد' : 'Just arrived'}
           eyebrow={isAr ? 'جديد بُقجة' : 'NEW AT BUQJA'}
           products={latest}
+          bestSellerIds={bestSellerIds}
           locale={locale}
           bg="bg-bg"
         />
@@ -283,11 +266,13 @@ function ProductSection({
   products,
   locale,
   bg = 'bg-white',
+  bestSellerIds,
 }: {
   title: string;
   eyebrow: string;
   description?: string;
-  products: any[];
+  products: Parameters<typeof toCardProduct>[0][];
+  bestSellerIds: string[];
   locale: string;
   bg?: string;
 }) {
@@ -305,53 +290,9 @@ function ProductSection({
 
         {products.length ? (
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {products.map((product) => {
-              const image = normalizeMediaUrl(product.images[0]?.url);
-              const price = product.variants[0]?.price;
-              const comparePrice = product.variants[0]?.compareAt;
-              const name = isAr ? product.nameAr : product.nameEn;
-              return (
-                <Link
-                  key={product.id}
-                  href={`/${locale}/products/${product.slug}`}
-                  className="group relative flex h-full flex-col outline-none transition-all duration-300 hover:-translate-y-1 rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg hover:border-accent/60 overflow-hidden"
-                >
-                  <div className="relative w-full aspect-square bg-linen shrink-0 overflow-hidden">
-                    {image ? (
-                      <Image
-                        src={image.startsWith('local://') ? image.replace('local://', '/') : image}
-                        alt={name}
-                        fill
-                        unoptimized={isRemoteMediaUrl(image)}
-                        sizes="(max-width: 640px) 48vw, (max-width: 1024px) 30vw, 270px"
-                        className="object-cover p-0 transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-4xl text-brand/25">✦</div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col pt-4 pb-5 px-4 text-center bg-white">
-                    <h3 className="line-clamp-2 min-h-[3rem] text-sm md:text-[15px] font-medium leading-[1.6] text-ink transition-colors group-hover:text-ink">
-                      {name}
-                    </h3>
-                    <div className="mt-auto pt-3 flex items-center justify-center gap-1.5">
-                      {price ? (
-                        <>
-                          {comparePrice && comparePrice > price && (
-                            <span className="text-[11px] text-ink-muted line-through">{filsToDisplay(comparePrice, isAr ? 'ar' : 'en')}</span>
-                          )}
-                          <span className="text-[15px] font-bold text-ink">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>
-                        </>
-                      ) : (
-                        <span className="text-[13px] font-medium text-ink underline underline-offset-4 decoration-linen">
-                          {isAr ? 'اكتشفي التفاصيل' : 'Discover more'}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+            {products.map((product) => (
+              <ProductCard key={product.id} product={toCardProduct(product, { bestSellerIds })} locale={locale} />
+            ))}
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-line bg-bg px-6 py-16 text-center">

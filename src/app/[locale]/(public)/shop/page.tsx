@@ -1,11 +1,12 @@
 import { prisma } from '@/lib/db';
 import { PaginatedProductGrid } from '@/components/PaginatedProductGrid';
+import { CategoryRail } from '@/components/CategoryRail';
+import { categoryKind } from '@/lib/category-cards';
+import { getBestSellerIds } from '@/lib/sales-rank';
 import { TatreezDiamond } from '@/components/RawaqMotifs';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Prisma } from '@prisma/client';
-import { isRemoteMediaUrl, normalizeMediaUrl } from '@/lib/media';
 
 export const revalidate = 60;
 
@@ -84,15 +85,6 @@ export default async function ShopPage({
   });
 
   const rootCategories = allCategories.filter(c => !c.parentId);
-  const rootCategoryById = new Map<string, string>();
-  for (const root of rootCategories) {
-    rootCategoryById.set(root.id, root.id);
-    for (const child of root.children) {
-      rootCategoryById.set(child.id, root.id);
-      for (const leaf of child.children) rootCategoryById.set(leaf.id, root.id);
-    }
-  }
-
   // 2. كشف مسار القسم المختار لتطبيق التجميع التراكمي (Rollup)
   let targetCategoryIds: string[] = [];
   let activeRootId: string | null = null;
@@ -163,7 +155,7 @@ export default async function ShopPage({
   }
 
   // 4. المنتجات والعدد الإجمالي
-  const [products, totalCount, categoryImageProducts] = await Promise.all([
+  const [products, totalCount] = await Promise.all([
     prisma.product.findMany({
       where,
       take: 40,
@@ -173,6 +165,7 @@ export default async function ShopPage({
           where: { isActive: true },
           orderBy: { price: 'asc' },
           include: {
+            shade: { select: { name: true } },
             supplierOffers: {
               where: { isActive: true, supplier: { isActive: true } },
               select: { stock: true },
@@ -186,42 +179,9 @@ export default async function ShopPage({
       orderBy: { createdAt: 'desc' },
     }),
     prisma.product.count({ where }),
-    prisma.product.findMany({
-      where: {
-        isVisible: true,
-        categoryId: { in: Array.from(rootCategoryById.keys()) },
-        images: { some: {} },
-      },
-      select: {
-        categoryId: true,
-        images: {
-          select: { url: true },
-          orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
-          take: 1,
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    }),
   ]);
 
-  const categoryImagesByRoot = new Map<string, string>();
-  for (const product of categoryImageProducts) {
-    const rootId = rootCategoryById.get(product.categoryId);
-    const imageUrl = normalizeMediaUrl(product.images[0]?.url);
-    if (rootId && imageUrl && isRemoteMediaUrl(imageUrl) && !categoryImagesByRoot.has(rootId)) {
-      categoryImagesByRoot.set(rootId, imageUrl);
-    }
-  }
-
-  // أيقونات تمييز الأقسام الرئيسية في بُقجة
-  const categoryIcons: Record<string, string> = {
-    'makeup': '💄',
-    'fashion-abayas': '👗',
-    'perfumes-fragrances': '🌸',
-    'skincare': '✨',
-    'gifts-sets': '🎁',
-    'accessories': '💍',
-  };
+  const bestSellerIds = await getBestSellerIds();
 
   return (
     <div className="min-h-screen bg-white pb-16 sm:pb-24">
@@ -239,60 +199,20 @@ export default async function ShopPage({
 
       <div className="mx-auto mt-6 sm:mt-8 max-w-7xl px-4 sm:px-8">
 
-        {/* ── Level 1: الأقسام الرئيسية (Circular Visual Navigation With Images) ── */}
-        <div className="mb-4 w-full overflow-x-auto pb-2 hide-scrollbar">
-          <div className="flex gap-4 sm:gap-6 min-w-max">
-            <Link
-              href={`/${locale}/shop`}
-              className={`group flex flex-col items-center gap-2 sm:gap-3 w-[74px] sm:w-24 ${!categoryStr ? 'opacity-100' : 'opacity-65 hover:opacity-100 transition-opacity'}`}
-            >
-              <div className={`w-16 h-16 sm:w-[84px] sm:h-[84px] rounded-full border-2 p-1 transition-all duration-300 ${!categoryStr ? 'border-accent shadow-md scale-105' : 'border-line group-hover:border-line'}`}>
-                <div className="w-full h-full rounded-full bg-line flex items-center justify-center text-ink overflow-hidden shadow-inner">
-                   <span aria-hidden="true" className="text-xl">✦</span>
-                </div>
-              </div>
-              <span className={`text-[11px] sm:text-[13px] text-center leading-tight ${!categoryStr ? 'text-ink font-bold' : 'text-ink-muted font-medium'}`}>
-                {isAr ? 'الكل' : 'All'}
-              </span>
-            </Link>
-
-            {rootCategories.map((cat) => {
-              const isRootActive = activeRootId === cat.id;
-              const icon = categoryIcons[cat.slug] || '✦';
-              const storedCategoryImageUrl = normalizeMediaUrl(cat.imagePath);
-              const categoryImageUrl = isRemoteMediaUrl(storedCategoryImageUrl)
-                ? storedCategoryImageUrl
-                : categoryImagesByRoot.get(cat.id);
-              return (
-                <Link
-                  key={cat.id}
-                  href={`/${locale}/shop?category=${encodeURIComponent(cat.id)}`}
-                  className={`group flex flex-col items-center gap-2 sm:gap-3 w-[74px] sm:w-24 ${isRootActive ? 'opacity-100' : 'opacity-70 hover:opacity-100 transition-opacity'}`}
-                >
-                  <div className={`w-16 h-16 sm:w-[84px] sm:h-[84px] rounded-full border-2 p-0.5 transition-all duration-300 ${isRootActive ? 'border-accent shadow-lg scale-105 ring-2 ring-accent/30' : 'border-line group-hover:border-accent'}`}>
-                    <div className={`w-full h-full rounded-full flex items-center justify-center overflow-hidden relative shadow-inner bg-line`}>
-                      {categoryImageUrl ? (
-                        <Image
-                          src={categoryImageUrl}
-                          alt={cat.name}
-                          fill
-                          unoptimized
-                          sizes="84px"
-                          className="object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
-                      ) : (
-                        <span aria-hidden="true" className="text-2xl">{icon}</span>
-                      )}
-                    </div>
-                  </div>
-                  <span className={`text-[11px] sm:text-[13px] text-center leading-tight ${isRootActive ? 'text-ink font-bold' : 'text-ink-muted font-medium'}`}>
-                    {cat.name}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+        {/* ── Level 1: الأقسام الرئيسية ── */}
+        <CategoryRail
+          label={isAr ? 'الأقسام' : 'Categories'}
+          items={[
+            { id: 'all', label: isAr ? 'الكل' : 'All', href: `/${locale}/shop`, kind: 'all', selected: !categoryStr },
+            ...rootCategories.map((cat) => ({
+              id: cat.id,
+              label: cat.name,
+              href: `/${locale}/shop?category=${encodeURIComponent(cat.id)}`,
+              kind: categoryKind(cat.slug, cat.name),
+              selected: activeRootId === cat.id,
+            })),
+          ]}
+        />
 
         {/* ── Level 2: الأقسام الفرعية التفاعلية ── */}
         {activeRoot && activeSubList.length > 0 && (
@@ -398,6 +318,7 @@ export default async function ShopPage({
           {/* Products Grid Area */}
           <main className="flex-1 w-full min-w-0">
             <PaginatedProductGrid
+              bestSellerIds={bestSellerIds}
               initialProducts={products}
               totalCount={totalCount}
               locale={locale}

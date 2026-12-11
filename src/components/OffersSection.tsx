@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { isRemoteMediaUrl, normalizeMediaUrl } from '@/lib/media';
 import { prisma } from '@/lib/db';
-import { filsToDisplay } from '@/lib/money';
+import { ProductCard } from '@/components/ProductCard';
+import { toCardProduct } from '@/lib/product-card';
+import { productCardInclude } from '@/lib/product-card-query';
+import { getBestSellerIds } from '@/lib/sales-rank';
 
 /**
  * OffersSection — القسم 09: العروض والهدايا
@@ -25,13 +26,7 @@ export async function OffersSection({ locale }: { locale: string }) {
     },
     take: 8,
     orderBy: { updatedAt: 'desc' },
-    include: {
-      images: { where: { isMain: true }, take: 1 },
-      variants: {
-        where: { isActive: true, compareAt: { not: null } },
-        orderBy: { price: 'asc' },
-      },
-    },
+    include: productCardInclude,
   });
 
   // تصفية العروض للتأكد من وجود خصم حقيقي (compareAt > price)
@@ -56,16 +51,15 @@ export async function OffersSection({ locale }: { locale: string }) {
     },
     take: 4,
     orderBy: { createdAt: 'desc' },
-    include: {
-      images: { where: { isMain: true }, take: 1 },
-      variants: { where: { isActive: true }, orderBy: { price: 'asc' }, take: 1 },
-    },
+    include: productCardInclude,
   });
 
   const hasOffers = offerProducts.length > 0;
   const hasGifts = giftProducts.length > 0;
 
   if (!hasOffers && !hasGifts) return null;
+
+  const bestSellerIds = await getBestSellerIds();
 
   return (
     <section
@@ -87,55 +81,9 @@ export async function OffersSection({ locale }: { locale: string }) {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {offerProducts.map((product) => {
-                const image = normalizeMediaUrl(product.images[0]?.url);
-                const variant = product.variants.find((v) => v.compareAt && v.compareAt > v.price) || product.variants[0];
-                const name = isAr ? product.nameAr : product.nameEn;
-                const currentPrice = variant?.price;
-                const comparePrice = variant?.compareAt;
-                const discountAmount = comparePrice && currentPrice ? comparePrice - currentPrice : 0;
-                const discountPct = comparePrice && currentPrice ? Math.round((discountAmount / comparePrice) * 100) : 0;
-
-                return (
-                  <Link
-                    key={product.id}
-                    href={`/${locale}/products/${product.slug}`}
-                    className="group relative flex flex-col overflow-hidden rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg hover:border-blush/60 transition-all duration-300 hover:-translate-y-1"
-                  >
-                    {/* Discount badge */}
-                    {discountPct > 0 && (
-                      <span className="absolute top-3 start-3 z-10 flex items-center justify-center rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white">
-                        -{discountPct}%
-                      </span>
-                    )}
-                    <div className="relative aspect-square overflow-hidden bg-bg">
-                      {image ? (
-                        <Image
-                          src={image.startsWith('local://') ? image.replace('local://', '/') : image}
-                          alt={name}
-                          fill
-                          unoptimized={isRemoteMediaUrl(image)}
-                          sizes="(max-width: 640px) 48vw, 270px"
-                          className="object-cover p-0 transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-4xl text-blush/30">✦</div>
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col px-4 pb-5 pt-3 text-center">
-                      <h3 className="line-clamp-2 min-h-[3rem] text-sm font-medium text-ink">{name}</h3>
-                      <div className="mt-auto pt-2 flex flex-col items-center gap-0.5">
-                        {comparePrice && (
-                          <span className="text-xs text-ink-muted line-through">{filsToDisplay(comparePrice, isAr ? 'ar' : 'en')}</span>
-                        )}
-                        {currentPrice && (
-                          <span className="text-base font-bold text-ink">{filsToDisplay(currentPrice, isAr ? 'ar' : 'en')}</span>
-                        )}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+              {offerProducts.map((product) => (
+                <ProductCard key={product.id} product={toCardProduct(product, { bestSellerIds })} locale={locale} />
+              ))}
             </div>
 
             <div className="mt-8 text-center">
@@ -158,38 +106,9 @@ export async function OffersSection({ locale }: { locale: string }) {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {giftProducts.map((product) => {
-                const image = normalizeMediaUrl(product.images[0]?.url);
-                const price = product.variants[0]?.price;
-                const name = isAr ? product.nameAr : product.nameEn;
-                return (
-                  <Link
-                    key={product.id}
-                    href={`/${locale}/products/${product.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[1.25rem] rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-line bg-white shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                  >
-                    <div className="relative aspect-square overflow-hidden bg-bg">
-                      {image ? (
-                        <Image
-                          src={image.startsWith('local://') ? image.replace('local://', '/') : image}
-                          alt={name} fill
-                          unoptimized={isRemoteMediaUrl(image)}
-                          sizes="(max-width: 640px) 48vw, 270px"
-                          className="object-cover p-0 transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-4xl text-blush/30">✦</div>
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col px-4 pb-5 pt-3 text-center">
-                      <h3 className="line-clamp-2 min-h-[3rem] text-sm font-medium text-ink">{name}</h3>
-                      <div className="mt-auto pt-2">
-                        {price && <span className="text-[15px] font-bold text-ink">{filsToDisplay(price, isAr ? 'ar' : 'en')}</span>}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+              {giftProducts.map((product) => (
+                <ProductCard key={product.id} product={toCardProduct(product, { bestSellerIds })} locale={locale} />
+              ))}
             </div>
           </div>
         )}

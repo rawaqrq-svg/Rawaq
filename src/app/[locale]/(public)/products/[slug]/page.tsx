@@ -6,6 +6,9 @@ import Link from 'next/link';
 import { ProductVariantSelector } from '@/components/ProductVariantSelector';
 import { ProductGallery } from '@/components/ProductGallery';
 import SuggestedProducts from '@/components/SuggestedProducts';
+import { toCardProduct, type CardProduct } from '@/lib/product-card';
+import { productCardInclude } from '@/lib/product-card-query';
+import { getBestSellerIds } from '@/lib/sales-rank';
 import { pickRecommendedProducts } from '@/lib/product-recommendations';
 import { BackButton } from '@/components/BackButton';
 import type { Metadata } from 'next';
@@ -160,36 +163,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? (BASE_URL && rawMainImageUrl.startsWith('/') ? `${BASE_URL}${rawMainImageUrl}` : rawMainImageUrl)
     : BASE_URL ? `${BASE_URL}/opengraph-image.png` : '/opengraph-image.png';
 
-  let suggestedProductsData: Array<{
-    id: string;
-    slug: string;
-    nameAr: string;
-    nameEn: string;
-    imageUrl: string | null;
-    lowestPrice: number;
-  }> = [];
+  let suggestedProductsData: CardProduct[] = [];
 
   const [recommendationCategories, recommendationCandidates] = await Promise.all([
     prisma.category.findMany({ select: { id: true, parentId: true, slug: true } }),
     prisma.product.findMany({
       where: { isVisible: true, id: { not: product.id }, variants: { some: { isActive: true } } },
-      include: {
-        images: { orderBy: [{ isMain: 'desc' }, { order: 'asc' }], take: 1 },
-        variants: { where: { isActive: true }, orderBy: { price: 'asc' }, take: 1 },
-      },
+      include: productCardInclude,
       orderBy: [{ isBestSeller: 'desc' }, { createdAt: 'desc' }],
       take: 120,
     }),
   ]);
 
-  suggestedProductsData = pickRecommendedProducts(product, recommendationCandidates, recommendationCategories).map(p => ({
-    id: p.id,
-    slug: p.slug,
-    nameAr: p.nameAr,
-    nameEn: p.nameEn,
-    imageUrl: normalizeMediaUrl(p.images[0]?.url) || null,
-    lowestPrice: p.variants.length > 0 ? Math.min(...p.variants.map(v => v.price)) : 0,
-  }));
+  const bestSellerIds = await getBestSellerIds();
+  suggestedProductsData = pickRecommendedProducts(product, recommendationCandidates, recommendationCategories)
+    .map(p => toCardProduct(p, { bestSellerIds }));
 
   const productSchema = {
     '@context': 'https://schema.org',

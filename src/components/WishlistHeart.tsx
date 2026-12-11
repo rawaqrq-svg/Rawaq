@@ -67,13 +67,13 @@ export function WishlistHeart({ product, className = '' }: WishlistHeartProps) {
 
   return (
     <button
+      type="button"
       onClick={toggleWishlist}
-      className={`rounded-full border p-2.5 backdrop-blur-md transition-all ${
-        isWished ? 'border-brand bg-brand text-white shadow-sm' : 'border-accent/75 bg-linen/95 text-ink shadow-[0_2px_6px_rgba(91,42,30,.10)] hover:border-brand hover:bg-white'
-      } ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-brand transition-colors hover:border-brand ${className}`}
       aria-label={isWished ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+      aria-pressed={isWished}
     >
-      <Heart className={`w-5 h-5 ${isWished ? 'fill-current' : ''}`} />
+      <Heart className={`h-5 w-5 ${isWished ? 'fill-current' : ''}`} />
     </button>
   );
 }
