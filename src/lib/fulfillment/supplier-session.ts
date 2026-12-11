@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { prisma } from '@/lib/db';
 import { SUPPLIER_FULFILLMENT_STATUS, FULFILLMENT_STATUS, PACKAGE_STATUS } from './types';
 import { getMessageTemplate, compileTemplate } from '@/lib/message-templates';
+import { getSupplierItemImages } from './supplier-item-images';
 
 export interface CreateSessionResult {
   sessionId: string;
@@ -188,6 +189,7 @@ export async function getSupplierPortalData(rawToken: string) {
                   images: {
                     orderBy: { order: 'asc' },
                   },
+                  variants: { select: { id: true, mainImage: true } },
                 },
               },
             },
@@ -225,9 +227,8 @@ export async function getSupplierPortalData(rawToken: string) {
         address: f.pickupAddressSnapshot,
       },
       items: f.items.map((it: any) => {
-        const productImages = it.orderItem?.product?.images || [];
-        const mainImg = productImages.find((img: any) => img.isMain) || productImages[0];
-        const imageUrl = mainImg?.url ? mainImg.url.replace('local://', '/') : null;
+        const images = getSupplierItemImages(it.orderItem?.product, it.orderItem?.variantId);
+        const imageUrl = images[0] ?? null;
         return {
           id: it.id,
           productTitle: it.productTitle,
@@ -239,7 +240,7 @@ export async function getSupplierPortalData(rawToken: string) {
           outOfStockQuantity: it.outOfStockQuantity,
           outOfStockReason: it.outOfStockReason,
           imageUrl,
-          images: productImages.map((img: any) => img.url?.replace('local://', '/')).filter(Boolean),
+          images,
         };
       }),
       packages: f.packages.map((p) => ({
