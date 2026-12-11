@@ -291,7 +291,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <Link href={`/${locale}/shop`} className="btn-rawaq-primary bg-white !text-[#3F4832] hover:bg-[#F7F3EA] shadow-xl">
               {isAr ? 'اكتشفي المجموعة' : 'Discover the collection'}
             </Link>
-            <Link href={`/${locale}/contact`} className="btn-rawaq-ghost">
+            <Link href={`/${locale}/contact`} className="btn-rawaq-ghost btn-rawaq-ghost--on-dark">
               {isAr ? 'تواصلي معنا' : 'Contact us'}
             </Link>
           </div>

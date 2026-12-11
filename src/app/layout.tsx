@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Aref_Ruqaa, Tajawal, Marcellus } from "next/font/google";
 import { ActiveOrderBanner } from "@/components/ActiveOrderBanner";
 import "./globals.css";
+
+// Self-hosted by next/font so they satisfy the CSP `font-src 'self'` rule.
+const arefRuqaa = Aref_Ruqaa({ subsets: ['arabic'], weight: ['400', '700'], display: 'swap', variable: '--font-ruqaa' });
+const tajawal = Tajawal({ subsets: ['arabic'], weight: ['400', '500', '700'], display: 'swap', variable: '--font-tajawal' });
+const marcellus = Marcellus({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-marcellus' });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#ffffff',
+  themeColor: '#8A1C2B',
 };
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://www.rawaq-jo.online';
@@ -75,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" style={{ colorScheme: 'light' }}>
+    <html lang="ar" dir="rtl" className={`${arefRuqaa.variable} ${tajawal.variable} ${marcellus.variable}`} style={{ colorScheme: 'light' }}>
       <body className="antialiased min-h-screen flex flex-col">
         <ActiveOrderBanner />
         {children}

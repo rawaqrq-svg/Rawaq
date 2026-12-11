@@ -188,7 +188,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
                 style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(183,147,95,.5), transparent)' }}
                 aria-hidden="true"
               />
-              <Link href={`/${locale}/about`} className="btn-rawaq-ghost text-sm">
+              <Link href={`/${locale}/about`} className="btn-rawaq-ghost btn-rawaq-ghost--on-dark text-sm">
                 {isAr ? 'تعرّفي على قصتنا' : 'Discover our story'}
               </Link>
             </div>

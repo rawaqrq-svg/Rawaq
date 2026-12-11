@@ -7,7 +7,7 @@
 
 :root {
   color-scheme: only light;
-  background-color: #ffffff;
+  background-color: #FAF5EC;
 }
 
 @font-face {
@@ -19,9 +19,9 @@
 html,
 body {
   min-height: 100%;
-  background-color: #ffffff;
-  color: #3F4832;
-  font-family: 'EnglishDigits', 'Noto Naskh Arabic', 'Geeza Pro', system-ui, sans-serif;
+  background-color: #FAF5EC;
+  color: #2B1D17;
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums lining-nums;
   -webkit-font-feature-settings: "locl" 0;
   font-feature-settings: "locl" 0;
@@ -37,23 +37,39 @@ input,
 select,
 textarea {
   color-scheme: only light;
-  font-family: 'EnglishDigits', 'Noto Naskh Arabic', 'Geeza Pro', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
 @theme {
-  /* ─── RAWAQ Color Palette (الهوية الأصلية المعتمدة) ─── */
-  --color-olive: #3F4832;
-  --color-olive-dark: #2D3424;
-  --color-olive-light: #4E5A3E;
-  --color-warm-sand: #D9C6A8;
-  --color-ivory: #F7F3EA;
-  --color-ivory-soft: #fbfaf8;
-  --color-blush-nude: #D6ACA1;
-  --color-blush-dusty: #C9A89E;   /* وردي ترابي للعروض */
-  --color-sand-warm: #E8D5B7;     /* رملي فاتح للخلفيات */
-  --color-antique-gold: #B7935F;
-  --color-gold-muted: #a68250;
+  /* ─── Buqja Color Palette ─── */
+  --color-brand: #8A1C2B;
+  --color-brand-hover: #6E1622;
+  --color-accent: #E0A43A;        /* decoration only on light; text on dark only */
+  --color-accent-hover: #B9822A;
+  --color-olive: #4F5D2F;
+  --color-ink: #2B1D17;
+  --color-ink-muted: #6B5A50;
+  --color-linen: #F3EADB;
+  --color-bg: #FAF5EC;
+  --color-surface: #FFFFFF;
+  --color-line: #E3D3B9;
+  --color-blush: #EBD3D3;
+  --color-danger: #C62828;
+  --color-success: #4F5D2F;
+
+  /* Legacy token names, re-pointed to the Buqja palette */
+  --color-olive-dark: #6E1622;
+  --color-olive-light: #4F5D2F;
+  --color-warm-sand: #F3EADB;
+  --color-ivory: #F3EADB;
+  --color-ivory-100: #F3EADB;
+  --color-ivory-soft: #FAF5EC;
+  --color-blush-nude: #EBD3D3;
+  --color-blush-dusty: #EBD3D3;
+  --color-sand-warm: #F3EADB;
+  --color-antique-gold: #E0A43A;
+  --color-gold-muted: #B9822A;
 
   /* ─── Radii ─── */
   --radius-pill: 9999px;           /* أزرار الإجراءات الرئيسية ممتدة */
@@ -64,24 +80,25 @@ textarea {
   --radius-card-accent: 2.5rem;   /* زوايا مميزة */
 
   /* ─── Typography ─── */
-  --font-heading: 'EnglishDigits', 'Noto Naskh Arabic', 'Geeza Pro', system-ui, sans-serif;
-  --font-body: 'EnglishDigits', 'Noto Naskh Arabic', 'Geeza Pro', system-ui, sans-serif;
-  --font-english: 'Cormorant Garamond', Georgia, serif;
+  /* --font-ruqaa / --font-tajawal / --font-marcellus come from next/font (app/layout.tsx) */
+  --font-heading: 'EnglishDigits', var(--font-ruqaa), 'Geeza Pro', system-ui, sans-serif;
+  --font-body: 'EnglishDigits', var(--font-tajawal), 'Geeza Pro', system-ui, sans-serif;
+  --font-english: var(--font-marcellus), Georgia, serif;
 }
 
 /* The storefront uses a deliberately restrained visual language: one dark
    anchor, calm neutrals, square edges and thin separators. */
 [data-brand="rawaq"] footer {
-  background: #3F4832 !important;
+  background: var(--color-brand) !important;
 }
 
 [data-brand="rawaq"] .rawaq-nav-link::after {
   height: 1px;
-  background: #3F4832;
+  background: var(--color-brand);
 }
 
 [data-brand="rawaq"] .rawaq-section-heading .divider {
-  background: #3F4832;
+  background: var(--color-accent);
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -90,33 +107,33 @@ textarea {
    ═══════════════════════════════════════════════════════════ */
 [data-brand="rawaq"] {
   color-scheme: only light;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   /* Primary brand surfaces */
-  --brand-primary:       var(--color-olive);
-  --brand-primary-hover: #2d3623;
-  --brand-secondary:     var(--color-warm-sand);
-  --brand-accent:        var(--color-antique-gold);
-  --brand-accent-muted:  #a68250;
+  --brand-primary:       var(--color-brand);
+  --brand-primary-hover: var(--color-brand-hover);
+  --brand-secondary:     var(--color-linen);
+  --brand-accent:        var(--color-accent);
+  --brand-accent-muted:  var(--color-accent-hover);
 
   /* Page surfaces */
-  --surface-primary:   #ffffff;
-  --surface-secondary: #f0e8d5;
-  --surface-warm:      var(--color-warm-sand);
-  --surface-elevated:  #FFFFFF;
+  --surface-primary:   var(--color-bg);
+  --surface-secondary: var(--color-linen);
+  --surface-warm:      var(--color-linen);
+  --surface-elevated:  var(--color-surface);
 
   /* Text */
-  --text-primary:   #2B2B2B;
-  --text-secondary: var(--color-olive);
-  --text-quiet:     #96918b;
+  --text-primary:   var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --text-quiet:     var(--color-ink-muted);
 
   /* Borders */
-  --border-soft:    var(--color-warm-sand);
-  --border-medium:  var(--color-antique-gold);
-  --border-gold:    rgba(183, 147, 95, .42);
+  --border-soft:    var(--color-line);
+  --border-medium:  var(--color-line);
+  --border-gold:    rgba(224, 164, 58, .42);
 
   /* Semantic */
-  --status-success: #3F4832;
-  --status-error:   #A61E22;
+  --status-success: var(--color-success);
+  --status-error:   var(--color-danger);
 
   color: var(--text-primary);
 }
@@ -140,16 +157,24 @@ textarea {
    ═══════════════════════════════════════════════════════════ */
 @layer base {
   body {
-    @apply bg-[var(--color-ivory)] text-[var(--color-olive)] font-body;
+    @apply bg-bg text-ink font-body;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-[var(--color-olive)];
+  h1, h2 {
+    @apply font-heading font-bold text-ink;
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-body font-bold text-ink;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--font-body);
   }
 
   ::selection {
-    background: var(--color-antique-gold);
-    color: white;
+    background: var(--color-brand);
+    color: var(--color-bg);
   }
 }
 
@@ -183,7 +208,7 @@ textarea {
     text-align: center;
   }
   .rawaq-section-heading .eyebrow {
-    color: var(--color-antique-gold);
+    color: var(--color-brand);
     letter-spacing: .14em;
     font-weight: 700;
     font-size: .7rem;
@@ -194,7 +219,7 @@ textarea {
   .rawaq-section-heading h2 {
     font-size: clamp(1.6rem, 4vw, 2.5rem);
     line-height: 1.35;
-    color: var(--color-olive);
+    color: var(--color-ink);
   }
   .rawaq-section-heading .divider {
     width: 3rem;
@@ -203,23 +228,20 @@ textarea {
     margin: 1.25rem auto 0;
   }
 
-  /* ── Tatreez Divider (uses SVG) ── */
+  /* ── Tatreez Divider (cross-stitch band, one 48×42 tile repeated) ── */
   .rawaq-tatreez-divider {
     display: block;
     width: 100%;
     max-width: 560px;
-    height: 20px;
-    background-image: linear-gradient(90deg, transparent, rgba(183, 147, 95, .65), transparent);
-    background-repeat: no-repeat;
+    height: 21px;
+    background-image: url('/brand/patterns/tatreez-band-tile-burgundy.svg');
+    background-repeat: repeat-x;
     background-position: center;
-    background-size: contain;
+    background-size: auto 100%;
     margin: 0 auto;
-    opacity: 0.85;
   }
   .rawaq-tatreez-divider--full {
     max-width: 100%;
-    background-size: auto 100%;
-    background-repeat: repeat-x;
   }
 
   /* ═══════════════════════════════════
@@ -233,10 +255,10 @@ textarea {
     align-items: center;
     justify-content: center;
     gap: .5rem;
-    background-color: var(--brand-primary, var(--color-olive));
-    color: #fff;
+    background-color: var(--color-brand);
+    color: var(--color-bg);
     font-weight: 700;
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     padding: .8rem 2.2rem;
     border-radius: var(--radius-pill);
     border: 2px solid transparent;
@@ -247,8 +269,8 @@ textarea {
     white-space: nowrap;
   }
   .btn-rawaq-primary:hover {
-    background-color: var(--brand-primary-hover, #2D3424);
-    box-shadow: 0 4px 20px rgba(63,72,50,.25);
+    background-color: var(--color-brand-hover);
+    box-shadow: 0 4px 20px rgba(138,28,43,.25);
   }
   .btn-rawaq-primary:active { transform: scale(.97); }
 
@@ -259,12 +281,12 @@ textarea {
     justify-content: center;
     gap: .5rem;
     background-color: transparent;
-    color: white;
+    color: var(--color-brand);
     font-weight: 700;
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     padding: .75rem 1.8rem;
     border-radius: var(--radius-filter);
-    border: 1.5px solid rgba(255,255,255,.6);
+    border: 1.5px solid var(--color-brand);
     transition: border-color 200ms ease, background-color 200ms ease;
     cursor: pointer;
     text-decoration: none;
@@ -272,8 +294,16 @@ textarea {
     white-space: nowrap;
   }
   .btn-rawaq-ghost:hover {
-    border-color: white;
-    background-color: rgba(255,255,255,.12);
+    border-color: var(--color-brand-hover);
+    background-color: rgba(138,28,43,.08);
+  }
+  .btn-rawaq-ghost--on-dark {
+    color: var(--color-bg);
+    border-color: rgba(250,245,236,.6);
+  }
+  .btn-rawaq-ghost--on-dark:hover {
+    border-color: var(--color-bg);
+    background-color: rgba(250,245,236,.12);
   }
 
   /* ── Gold Accent Button (دائري ممتد للفرص الخاصة) ── */
@@ -282,10 +312,10 @@ textarea {
     align-items: center;
     justify-content: center;
     gap: .5rem;
-    background-color: var(--color-antique-gold);
-    color: white;
+    background-color: var(--color-accent);
+    color: var(--color-ink);
     font-weight: 700;
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     padding: .8rem 2.2rem;
     border-radius: var(--radius-pill);
     border: 2px solid transparent;
@@ -296,8 +326,8 @@ textarea {
     white-space: nowrap;
   }
   .btn-rawaq-gold:hover {
-    background-color: #a3814f;
-    box-shadow: 0 4px 16px rgba(183,147,95,.3);
+    background-color: var(--color-accent-hover);
+    box-shadow: 0 4px 16px rgba(224,164,58,.3);
   }
 
   /* ── Filter / Tab Button (حواف ناعمة متوازنة للفلاتر والتبويبات) ── */
@@ -306,13 +336,13 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
-    background-color: var(--color-ivory);
-    color: var(--color-olive);
+    background-color: var(--color-linen);
+    color: var(--color-ink);
     font-weight: 600;
     font-size: .85rem;
     padding: .5rem 1.2rem;
     border-radius: var(--radius-filter);
-    border: 1px solid var(--color-warm-sand);
+    border: 1px solid var(--color-line);
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     cursor: pointer;
     text-decoration: none;
@@ -320,14 +350,14 @@ textarea {
   }
   .btn-rawaq-filter:hover,
   .btn-rawaq-pill-sm:hover {
-    border-color: var(--color-olive);
-    background-color: #f1ebdE;
+    border-color: var(--color-brand);
+    background-color: var(--color-bg);
   }
   .btn-rawaq-filter.active,
   .btn-rawaq-pill-sm.active {
-    background-color: var(--color-olive);
-    color: white;
-    border-color: var(--color-olive);
+    background-color: var(--color-brand);
+    color: var(--color-bg);
+    border-color: var(--color-brand);
   }
 
   /* ════════════════════════════════════════════
@@ -338,7 +368,7 @@ textarea {
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    background: var(--color-ivory);
+    background: var(--color-linen);
     border: 1px solid var(--border-soft);
     border-radius: 8px;
     border-top-left-radius: 40px;
@@ -363,7 +393,7 @@ textarea {
     border: 1px solid transparent;
   }
   .rawaq-storefront .rawaq-product-frame--card .rawaq-product-frame__inner {
-    border: 1px solid rgba(183, 147, 95, 0.15);
+    border: 1px solid rgba(224, 164, 58, 0.15);
   }
   .rawaq-storefront .rawaq-product-frame__accent {
     height: 3px;
@@ -381,7 +411,7 @@ textarea {
   }
   .rawaq-storefront .group:hover .rawaq-product-frame {
     border-color: var(--border-medium);
-    box-shadow: 0 10px 30px -10px rgba(63, 75, 50, 0.1);
+    box-shadow: 0 10px 30px -10px rgba(138, 28, 43, 0.1);
   }
 
   /* ── Hero Frame ── */
@@ -873,8 +903,8 @@ textarea {
     bottom: 1.5rem;
     inset-inline-end: 1.5rem;
     z-index: 9999;
-    background: var(--color-olive);
-    color: white;
+    background: var(--color-brand);
+    color: var(--color-bg);
     padding: .75rem 1.5rem;
     border-radius: var(--radius-pill);
     font-weight: 600;
@@ -886,7 +916,7 @@ textarea {
 
   /* ── Skeleton Loading ── */
   .rawaq-skeleton {
-    background: linear-gradient(90deg, #e8e3d9 25%, #f0ece4 50%, #e8e3d9 75%);
+    background: linear-gradient(90deg, #E3D3B9 25%, #F3EADB 50%, #E3D3B9 75%);
     background-size: 200% 100%;
     animation: rawaqSkeleton 1.4s ease infinite;
     border-radius: var(--radius-card);
