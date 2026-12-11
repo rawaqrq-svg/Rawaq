@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { prisma } from '@/lib/db';
 import { hashPassword, verifyPassword } from '@/lib/auth';
 import { resendService } from '@/services/resend-service';
-import { issueResetCode, MAX_CODE_ATTEMPTS, resetPasswordWithCode } from './password-reset';
+import { issueResetCode, MAX_CODE_ATTEMPTS, resetPasswordWithCode } from '@/lib/password-reset';
 
 const email = `reset-${Date.now()}@qa.invalid`;
 const NEW_PASSWORD = 'Zaytoun-River-42';
