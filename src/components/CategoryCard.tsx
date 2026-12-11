@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { StoreImage } from '@/components/StoreImage';
 import Link from 'next/link';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { formatProductCount, type CategoryKind } from '@/lib/category-cards';
@@ -35,11 +35,10 @@ export function CategoryCard({
     >
       <div className={`relative aspect-[4/3] w-full ${TINTS[kind]}`}>
         {photoUrl ? (
-          <Image
+          <StoreImage
             src={photoUrl}
             alt=""
             fill
-            unoptimized
             sizes="(max-width: 768px) 50vw, 340px"
             // multiply lets a studio photo's white backdrop take the card tint
             className="object-contain p-3 mix-blend-multiply"

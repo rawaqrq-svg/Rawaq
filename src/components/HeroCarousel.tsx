@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import Image from 'next/image';
+import { StoreImage } from '@/components/StoreImage';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { isRemoteMediaUrl, normalizeMediaUrl, normalizeSiteUploadUrl } from '@/lib/media';
+import { normalizeMediaUrl, normalizeSiteUploadUrl } from '@/lib/media';
 
 export interface HeroSlide {
   id: string;
@@ -238,14 +238,12 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
             </>
           ) : (
             <>
-              <Image
+              <StoreImage
                 src={mobileMediaPath} alt={alt} width={1920} height={1080} sizes="100vw" priority={index === 0}
-                unoptimized={isRemoteMediaUrl(mobileMediaPath)}
                 className={`${mediaClass} md:hidden`}
               />
-              <Image
+              <StoreImage
                 src={desktopMediaPath} alt={alt} width={1920} height={1080} sizes="100vw" priority={index === 0}
-                unoptimized={isRemoteMediaUrl(desktopMediaPath)}
                 className={`${mediaClass} !hidden md:!block`}
               />
             </>
@@ -300,9 +298,8 @@ export function HeroCarousel({ slides, settings }: HeroCarouselProps) {
                 <div className="relative w-full min-h-[560px] md:h-[85vh] md:min-h-[600px] md:max-h-[900px] bg-linen flex flex-col md:flex-row">
                   <div className="w-full md:w-1/2 h-72 md:h-full relative overflow-hidden">
                      {slide.imageDesktopPath ? (
-                        <Image
+                        <StoreImage
                           src={desktopMediaPath} alt={isAr ? slide.altAr : slide.altEn} fill priority={index === 0}
-                          unoptimized={isRemoteMediaUrl(desktopMediaPath)}
                           className="absolute inset-0 h-full w-full object-contain"
                         />
                       ) : (

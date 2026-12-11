@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Image from 'next/image';
+import { StoreImage } from '@/components/StoreImage';
 import Link from 'next/link';
 import { WishlistHeart } from '@/components/WishlistHeart';
-import { isRemoteMediaUrl } from '@/lib/media';
 import { formatCardPrice, type CardProduct } from '@/lib/product-card';
 
 const BUTTON =
@@ -45,11 +44,10 @@ export function ProductCard({ product, locale, className = '' }: { product: Card
       <Link href={href} className="flex flex-col">
         <div className="relative aspect-square w-full border-b border-line bg-surface">
           {product.imageUrl ? (
-            <Image
+            <StoreImage
               src={product.imageUrl}
               alt={name}
               fill
-              unoptimized={isRemoteMediaUrl(product.imageUrl)}
               sizes="(max-width: 640px) 48vw, (max-width: 1024px) 30vw, 270px"
               className="object-contain p-[12%]"
             />

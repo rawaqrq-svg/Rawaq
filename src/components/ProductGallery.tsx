@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
+import { StoreImage } from '@/components/StoreImage';
 import { useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { RawaqProductFrame } from '@/components/RawaqProductFrame';
-import { isRemoteMediaUrl, normalizeMediaUrl } from '@/lib/media';
+import { normalizeMediaUrl } from '@/lib/media';
 
 export function ProductGallery({ images, productName, isAr }: { images: { id?: string; url: string; isMain?: boolean; variantId?: string | null }[]; productName: string; isAr: boolean; categorySlug?: string }) {
   const uploadedImages = useMemo(
@@ -54,12 +54,11 @@ export function ProductGallery({ images, productName, isAr }: { images: { id?: s
               {/* Subtle radial gradient overlay */}
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.4)_0%,transparent_100%)] pointer-events-none" />
               
-              <Image 
+              <StoreImage 
                 src={imageUrl} 
                 alt={productName} 
                 fill
                 priority 
-                unoptimized={isRemoteMediaUrl(imageUrl)}
                 sizes="(max-width: 768px) 100vw, 50vw" 
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -97,11 +96,10 @@ export function ProductGallery({ images, productName, isAr }: { images: { id?: s
             >
               <X size={21} strokeWidth={2.5} />
             </button>
-            <Image 
+            <StoreImage 
               src={imageUrl} 
               alt={productName} 
               fill 
-              unoptimized={isRemoteMediaUrl(imageUrl)}
               sizes="(max-width: 768px) 92vw, 680px"
               className="object-contain p-4"
               quality={100}
