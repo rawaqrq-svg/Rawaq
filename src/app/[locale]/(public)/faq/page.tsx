@@ -55,7 +55,7 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: st
                   <span className="text-brand mt-1" aria-hidden="true">✦</span>
                   {isAr ? faq.qAr : faq.qEn}
                 </h3>
-                <p className="text-ink-muted leading-8 ps-8 border-s-2 border-line ml-2 rtl:mr-2 rtl:ml-0 rtl:border-r-2 rtl:border-l-0">
+                <p className="text-ink-muted leading-8 ps-8 border-s-2 border-line ms-2">
                   {isAr ? faq.aAr : faq.aEn}
                 </p>
               </div>

@@ -72,7 +72,7 @@ export function MobileCategoriesFeed({ categories, locale, isAr }: { categories:
                     className={`group relative flex flex-col outline-none transition-all snap-start shrink-0 ${isExpanded ? 'w-full h-full' : 'w-[200px]'}`}
                   >
                     <RawaqProductFrame className="w-full shrink-0">
-                      <div className="absolute top-2.5 right-2.5 z-20">
+                      <div className="absolute top-2.5 start-2.5 z-20">
                         <WishlistHeart product={{
                           id: product.id,
                           nameAr: product.nameAr,

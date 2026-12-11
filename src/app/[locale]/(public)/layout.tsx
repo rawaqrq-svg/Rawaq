@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { HtmlLocale } from '@/components/HtmlLocale';
 import { FloatingCart } from '@/components/FloatingCart';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { prisma } from '@/lib/db';
@@ -72,6 +73,7 @@ export default async function PublicLayout({
 
   return (
     <div data-brand="rawaq" className="rawaq-storefront flex flex-col min-h-screen" dir={dir} lang={locale}>
+      <HtmlLocale locale={locale} />
       <AnnouncementBar locale={locale} />
       <Header categories={rootHeaderCategories} hasActiveOffers={hasActiveOffers} />
       <div className="flex-grow flex-1 bg-[var(--surface-primary)]">

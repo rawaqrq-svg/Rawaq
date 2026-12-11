@@ -93,7 +93,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
               <p className="font-bold text-zinc-900 text-lg">{order.customerName}</p>
               <p className="text-zinc-600 font-mono text-sm mt-0.5" dir="ltr">{order.customerPhone}</p>
             </div>
-            <div className="sm:text-left">
+            <div className="sm:text-end">
               <h3 className="text-xs font-bold text-zinc-500 uppercase mb-2">تفاصيل الفاتورة</h3>
               <p className="font-bold text-zinc-900">{dateStr}</p>
               <div className="mt-2.5">
@@ -107,7 +107,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
 
         {/* Invoice Items */}
         <div className="p-8">
-          <table className="w-full text-right mb-8">
+          <table className="w-full text-start mb-8">
             <thead>
               <tr className="border-b-2 border-zinc-200 text-zinc-600 text-sm">
                 <th className="pb-3 font-bold">المنتج</th>

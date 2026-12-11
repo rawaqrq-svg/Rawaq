@@ -215,7 +215,7 @@ export function ProductVariantSelector({
       <div className="flex items-baseline gap-3">
         {selectedVariant ? (
           <>
-            <span className="text-3xl font-extrabold text-ink font-heading">
+            <span className="text-3xl font-extrabold text-ink font-body whitespace-nowrap">
               {filsToDisplay(selectedVariant.price, locale === 'ar' ? 'ar' : 'en')}
             </span>
             {selectedVariant.compareAt && selectedVariant.compareAt > selectedVariant.price && (
@@ -226,7 +226,7 @@ export function ProductVariantSelector({
           </>
         ) : (
           <div className="flex flex-col gap-1">
-            <span className="text-2xl font-bold text-ink font-heading">
+            <span className="text-2xl font-bold text-ink font-body whitespace-nowrap">
               {isAr ? `يبدأ من ${filsToDisplay(lowestPrice, 'ar')}` : `From ${filsToDisplay(lowestPrice, 'en')}`}
             </span>
             <span className="text-xs text-stone-500 font-medium">

@@ -102,7 +102,7 @@ export function ShopFilters({
     <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_4px_16px_rgba(138,28,43,.04)] flex flex-col md:flex-row flex-wrap gap-5 lg:gap-6">
 
       {/* Search Input */}
-      <div className="flex-1 min-w-[220px]">
+      <div className="flex-1 min-w-full sm:min-w-[220px]">
         <label className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">{isAr ? 'بحث بالاسم' : 'Search'}</label>
         <div className="relative">
           <input
@@ -117,7 +117,7 @@ export function ShopFilters({
       </div>
 
       {/* Category Select */}
-      <div className="flex-1 min-w-[160px]">
+      <div className="flex-1 min-w-0 sm:min-w-[160px]">
         <label className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">{isAr ? 'الفئة' : 'Category'}</label>
         <select
           value={selectedCategory}

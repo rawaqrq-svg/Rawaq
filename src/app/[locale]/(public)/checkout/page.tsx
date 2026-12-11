@@ -229,7 +229,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                   required
                   dir="ltr"
                   placeholder="07XXXXXXXX"
-                  className="w-full border border-line rounded-xl px-4 py-2.5 text-right focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                  className={`w-full border border-line rounded-xl px-4 py-2.5 ${isAr ? 'text-right' : 'text-left'} focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all`}
                 />
               </div>
 
@@ -294,7 +294,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
             )}
 
             {/* شروط وأحكام الشراء وسياسة الإرجاع المتوافقة مع القانون الأردني */}
-            <div className="mt-6 p-4 rounded-2xl bg-bg border border-line space-y-3 text-right">
+            <div className="mt-6 p-4 rounded-2xl bg-bg border border-line space-y-3 text-start">
               <div>
                 <label className="flex items-start gap-3 cursor-pointer select-none">
                   <input
@@ -314,7 +314,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
                 </label>
               </div>
 
-              <div className="pt-2 border-t border-line/70 text-left flex items-center justify-between text-xs">
+              <div className="pt-2 border-t border-line/70 text-end flex items-center justify-between text-xs">
                 <span className="text-[10px] text-stone-500 font-mono">الإصدار: JO-2026-v1.0</span>
                 <button
                   type="button"
@@ -462,7 +462,7 @@ export default function CheckoutPage({ params }: { params: Promise<{ locale: str
               </p>
             </div>
 
-            <div className="p-4 bg-bg rounded-2xl border border-line text-stone-800 space-y-3 text-sm text-right">
+            <div className="p-4 bg-bg rounded-2xl border border-line text-stone-800 space-y-3 text-sm text-start">
               {confirmedRef && (
                 <div className="flex justify-between items-center border-b border-line pb-2">
                   <span className="text-xs text-stone-500 font-bold">{isAr ? 'رقم الطلب:' : 'Order Ref:'}</span>

@@ -1207,3 +1207,11 @@ textarea {
     color: #64748b !important;
   }
 }
+
+/* Aref Ruqaa is tall: cap page titles on phones. Unlayered so it beats size utilities. */
+@media (max-width: 639px) {
+  .rawaq-storefront h1 {
+    font-size: clamp(1.75rem, 7vw, 3rem);
+    line-height: 1.3;
+  }
+}

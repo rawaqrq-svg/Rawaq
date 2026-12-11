@@ -57,7 +57,7 @@ export default async function OrderSuccessPage({
           </p>
         </div>
 
-        <div className="bg-[var(--color-ivory-100)] p-6 rounded-lg text-right mb-8">
+        <div className="bg-[var(--color-ivory-100)] p-6 rounded-lg text-start mb-8">
           <div className="flex justify-between border-b pb-2 mb-2 text-sm text-zinc-600">
             <span>{isAr ? 'رقم مرجع الطلب:' : 'Order Reference:'}</span>
             <span className="font-bold font-mono">{order.reference}</span>

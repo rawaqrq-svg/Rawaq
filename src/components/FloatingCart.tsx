@@ -93,10 +93,13 @@ export function FloatingCart({ locale = 'ar', rewardRule }: { locale?: string, r
   const remaining = isRewardActive ? targetThreshold - totalPrice : 0;
 
   return (
-    <div className="fixed z-[100] animate-bounce-in w-full bottom-0 start-0 end-0 md:w-auto md:bottom-6 md:left-auto md:right-6" dir={isAr ? 'rtl' : 'ltr'}>
+    <>
+    {/* Keeps the fixed mobile bar from covering the end of the page. */}
+    <div aria-hidden="true" className="h-28 bg-brand md:hidden" />
+    <div className="fixed z-[100] animate-bounce-in w-full bottom-0 start-0 end-0 md:w-auto md:bottom-6 md:start-auto md:end-6" dir={isAr ? 'rtl' : 'ltr'}>
       {/* Reward Tooltip */}
       {showTooltip && isRewardActive && (
-        <div className="absolute bottom-full mb-3 right-4 left-4 md:right-0 md:left-auto md:w-80 bg-white rounded-2xl shadow-[0_12px_40px_rgba(138,28,43,.15)] border border-line p-5 animate-fade-in z-[101]">
+        <div className="absolute bottom-full mb-3 start-4 end-4 md:start-auto md:end-0 md:w-80 bg-white rounded-2xl shadow-[0_12px_40px_rgba(138,28,43,.15)] border border-line p-5 animate-fade-in z-[101]">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xl">{isRewardUnlocked ? '✨' : '🎁'}</span>
             <span className="font-bold text-sm text-ink tracking-wide uppercase">
@@ -184,5 +187,6 @@ export function FloatingCart({ locale = 'ar', rewardRule }: { locale?: string, r
         </div>
       </Link>
     </div>
+    </>
   );
 }

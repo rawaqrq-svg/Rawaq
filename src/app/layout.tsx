@@ -63,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${arefRuqaa.variable} ${tajawal.variable} ${marcellus.variable}`} style={{ colorScheme: 'light' }}>
+    <html lang="ar" dir="rtl" suppressHydrationWarning className={`${arefRuqaa.variable} ${tajawal.variable} ${marcellus.variable}`} style={{ colorScheme: 'light' }}>
       <body className="antialiased min-h-screen flex flex-col">
         <ActiveOrderBanner />
         {children}
