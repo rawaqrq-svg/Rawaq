@@ -1,5 +1,7 @@
 import { vi, it } from 'vitest';
 import fs from 'fs';
+import os from 'os';
+import path from 'path';
 
 let currentToken: string | undefined;
 vi.mock('server-only', () => ({}));
@@ -49,6 +51,6 @@ it('mutation proof with DB state', async () => {
     await run(who, 'createEmployee', () => emps.createEmployee({ name: 'QA X', email: `qa-x-${who}-${n}@qa.invalid`, password: 'Aa1!aaaaaaaaaaaaaaaaaaa', roleId: role!.id, isActive: true, selectedPermissionIds: [] } as any), empCount);
     await run(who, 'getIntegrationsSettings', () => settings.getIntegrationsSettings(), async () => 0);
   }
-  fs.writeFileSync('/tmp/mutation-proof.json', JSON.stringify(out, null, 1));
+  fs.writeFileSync(path.join(os.tmpdir(), 'mutation-proof.json'), JSON.stringify(out, null, 1));
   for (const o of out) console.log('ROW', JSON.stringify(o));
 }, 120000);
