@@ -1,5 +1,5 @@
+import { BuqjaLogo } from '@/components/BuqjaLogo';
 import Link from 'next/link';
-import Image from 'next/image';
 import { getCMSContent } from '@/lib/cms';
 import { STORE_INSTAGRAM_URL, STORE_WHATSAPP_URL } from '@/lib/contact';
 
@@ -22,16 +22,8 @@ export async function Footer({ locale = 'ar' }: { locale?: string }) {
 
           {/* ─ Column 1: Brand ─ */}
           <div>
-            <Link href={`/${locale}`} className="mb-6 inline-flex items-center" aria-label={isAr ? 'رَواق — الرئيسية' : 'Rawaq — Home'}>
-              <span className="inline-flex bg-bg px-3 py-2">
-                <Image
-                  src="/brand/logo_rawaq.png"
-                  alt="رَواق"
-                  width={130}
-                  height={90}
-                  className="h-12 w-auto object-contain"
-                />
-              </span>
+            <Link href={`/${locale}`} className="mb-6 inline-flex items-center" aria-label={isAr ? 'بُقجة — الرئيسية' : 'Buqja — Home'}>
+              <BuqjaLogo variant="onDark" layout="stacked" size="lg" showLatin />
             </Link>
 
             <p className="mb-6 max-w-xs leading-7 text-white/65 text-sm">

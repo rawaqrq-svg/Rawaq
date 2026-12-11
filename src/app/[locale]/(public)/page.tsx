@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { isRemoteMediaUrl, normalizeMediaUrl } from '@/lib/media';
 import { prisma } from '@/lib/db';
 import { filsToDisplay } from '@/lib/money';
-import { OliveBranchDecoration } from '@/components/RawaqMotifs';
+import { TatreezDiamond, TatreezBand } from '@/components/RawaqMotifs';
+import { BuqjaLogo } from '@/components/BuqjaLogo';
 import { getHeroSlides, getHeroCarouselSettings } from '@/actions/homepage-cms';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { BestSellersSection } from '@/components/BestSellersSection';
@@ -76,7 +77,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
       ═══════════════════════════════════════════ */}
       {categories.length > 0 && (
         <section className="bg-bg py-14 sm:py-20 relative overflow-hidden">
-          <OliveBranchDecoration className="absolute -start-32 top-0 w-96 text-ink opacity-[0.04] pointer-events-none" />
+          <TatreezDiamond className="absolute -start-32 top-0 w-96 text-ink opacity-[0.04] pointer-events-none" />
           <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
             <div className="mb-12 text-center">
               <span className="rawaq-eyebrow">{isAr ? 'اكتشفي تشكيلاتنا' : 'DISCOVER OUR WORLD'}</span>
@@ -164,8 +165,8 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
           07 — من تراثنا إلى جمالكِ (Heritage)
       ═══════════════════════════════════════════ */}
       <section className="bg-brand py-16 sm:py-24 relative overflow-hidden" dir={isAr ? 'rtl' : 'ltr'}>
-        <OliveBranchDecoration className="absolute -end-16 -bottom-16 w-80 text-white opacity-[0.07] pointer-events-none" />
-        <OliveBranchDecoration className="absolute -start-16 top-0 w-64 text-white opacity-[0.05] pointer-events-none rotate-180" />
+        <TatreezDiamond className="absolute -end-16 -bottom-16 w-80 text-white opacity-[0.07] pointer-events-none" />
+        <TatreezDiamond className="absolute -start-16 top-0 w-64 text-white opacity-[0.05] pointer-events-none rotate-180" />
 
         <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
           <div className="grid md:grid-cols-[1fr_auto] gap-10 items-center">
@@ -183,11 +184,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
                   : 'In every Rawaq detail, we seek the beautiful balance between the heritage we carry and the choices we make today.'}
               </p>
               {/* Tatreez divider */}
-              <div
-                className="my-7 h-5 max-w-[200px] opacity-60"
-                style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(224,164,58,.5), transparent)' }}
-                aria-hidden="true"
-              />
+              <TatreezBand color="saffron" className="my-7 max-w-[200px]" />
               <Link href={`/${locale}/about`} className="btn-rawaq-ghost btn-rawaq-ghost--on-dark text-sm">
                 {isAr ? 'تعرّفي على قصتنا' : 'Discover our story'}
               </Link>
@@ -197,12 +194,7 @@ export default async function StoreFrontPage({ params }: { params: Promise<{ loc
             <div className="flex items-center justify-center md:justify-end">
               <div className="relative flex items-center justify-center w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-white/5 border border-white/10">
                 <div className="absolute inset-3 rounded-full bg-white/5 border border-white/10" />
-                <Image
-                  src="/brand/logo_rawaq.png"
-                  alt={isAr ? 'شعار رَواق' : 'Rawaq logo'}
-                  width={160} height={160}
-                  className="relative h-28 w-auto object-contain opacity-90"
-                />
+                <BuqjaLogo variant="onBrand" layout="stacked" size="lg" showLatin className="relative" />
               </div>
             </div>
           </div>

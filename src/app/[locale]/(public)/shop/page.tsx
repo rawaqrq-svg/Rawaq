@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db';
 import { PaginatedProductGrid } from '@/components/PaginatedProductGrid';
-import { OliveBranchDecoration } from '@/components/RawaqMotifs';
+import { TatreezDiamond } from '@/components/RawaqMotifs';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -226,7 +226,7 @@ export default async function ShopPage({
     <div className="min-h-screen bg-white pb-16 sm:pb-24">
       {/* ── Header Banner ── */}
       <div className="relative overflow-hidden border-b border-accent/60 bg-brand py-14 text-center text-white sm:py-20">
-        <OliveBranchDecoration className="absolute -start-20 -bottom-20 w-80 text-white opacity-10 pointer-events-none scale-x-[-1]" />
+        <TatreezDiamond className="absolute -start-20 -bottom-20 w-80 text-white opacity-10 pointer-events-none scale-x-[-1]" />
         <p className="relative z-10 rawaq-eyebrow text-linen">RAWAQ · SMART CATALOG & DISCOVERY</p>
         <h1 className="relative z-10 mt-3 text-4xl !text-white font-heading md:text-5xl">
           {activeCatName ? activeCatName : (isAr ? 'تسوّقي رَواق' : 'Shop Rawaq')}

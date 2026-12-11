@@ -288,3 +288,37 @@ export const ArchFrame = ({ className, children }: { className?: string, childre
     </div>
   </div>
 );
+
+/**
+ * شريط تطريز بالغرزة المتصالبة (بلاطة 48×42 تتكرر أفقياً)
+ */
+export const TatreezBand = ({ color = 'burgundy', className = '' }: { color?: 'burgundy' | 'saffron'; className?: string }) => (
+  <div
+    aria-hidden="true"
+    className={`h-[21px] w-full ${className}`}
+    style={{
+      backgroundImage: `url('/brand/patterns/tatreez-band-tile-${color}.svg')`,
+      backgroundRepeat: 'repeat-x',
+      backgroundSize: 'auto 100%',
+    }}
+  />
+);
+
+const DIAMOND_PATHS: { stroke: string; d: string }[] = [
+  { stroke: '#8A1C2B', d: 'M71.5 1.5l7 7M78.5 1.5l-7 7M61.5 11.5l7 7M68.5 11.5l-7 7M81.5 11.5l7 7M88.5 11.5l-7 7M51.5 21.5l7 7M58.5 21.5l-7 7M91.5 21.5l7 7M98.5 21.5l-7 7M41.5 31.5l7 7M48.5 31.5l-7 7M101.5 31.5l7 7M108.5 31.5l-7 7M31.5 41.5l7 7M38.5 41.5l-7 7M111.5 41.5l7 7M118.5 41.5l-7 7M21.5 51.5l7 7M28.5 51.5l-7 7M121.5 51.5l7 7M128.5 51.5l-7 7M11.5 61.5l7 7M18.5 61.5l-7 7M131.5 61.5l7 7M138.5 61.5l-7 7M1.5 71.5l7 7M8.5 71.5l-7 7M141.5 71.5l7 7M148.5 71.5l-7 7M11.5 81.5l7 7M18.5 81.5l-7 7M131.5 81.5l7 7M138.5 81.5l-7 7M21.5 91.5l7 7M28.5 91.5l-7 7M121.5 91.5l7 7M128.5 91.5l-7 7M31.5 101.5l7 7M38.5 101.5l-7 7M111.5 101.5l7 7M118.5 101.5l-7 7M41.5 111.5l7 7M48.5 111.5l-7 7M101.5 111.5l7 7M108.5 111.5l-7 7M51.5 121.5l7 7M58.5 121.5l-7 7M91.5 121.5l7 7M98.5 121.5l-7 7M61.5 131.5l7 7M68.5 131.5l-7 7M81.5 131.5l7 7M88.5 131.5l-7 7M71.5 141.5l7 7M78.5 141.5l-7 7' },
+  { stroke: '#E0A43A', d: 'M71.5 31.5l7 7M78.5 31.5l-7 7M61.5 41.5l7 7M68.5 41.5l-7 7M81.5 41.5l7 7M88.5 41.5l-7 7M51.5 51.5l7 7M58.5 51.5l-7 7M91.5 51.5l7 7M98.5 51.5l-7 7M41.5 61.5l7 7M48.5 61.5l-7 7M101.5 61.5l7 7M108.5 61.5l-7 7M31.5 71.5l7 7M38.5 71.5l-7 7M111.5 71.5l7 7M118.5 71.5l-7 7M41.5 81.5l7 7M48.5 81.5l-7 7M101.5 81.5l7 7M108.5 81.5l-7 7M51.5 91.5l7 7M58.5 91.5l-7 7M91.5 91.5l7 7M98.5 91.5l-7 7M61.5 101.5l7 7M68.5 101.5l-7 7M81.5 101.5l7 7M88.5 101.5l-7 7M71.5 111.5l7 7M78.5 111.5l-7 7' },
+  { stroke: '#4F5D2F', d: 'M71.5 61.5l7 7M78.5 61.5l-7 7M61.5 71.5l7 7M68.5 71.5l-7 7M71.5 71.5l7 7M78.5 71.5l-7 7M81.5 71.5l7 7M88.5 71.5l-7 7M71.5 81.5l7 7M78.5 81.5l-7 7' },
+];
+
+/**
+ * معيّن التطريز الكبير. يأخذ ألوان الهوية؛ مرّري mono ليأخذ لون النص (للخلفيات الشفافة).
+ */
+export const TatreezDiamond = ({ className = 'w-10 h-10', mono = true }: { className?: string; mono?: boolean }) => (
+  <svg viewBox="0 0 150 150" className={className} aria-hidden="true" focusable="false">
+    <g fill="none" strokeLinecap="round" strokeWidth="2">
+      {DIAMOND_PATHS.map((p) => (
+        <path key={p.d.slice(0, 24)} stroke={mono ? 'currentColor' : p.stroke} d={p.d} />
+      ))}
+    </g>
+  </svg>
+);

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getCMSContent } from '@/lib/cms';
-import { OliveBranchDecoration, SevenPointedStar } from '@/components/RawaqMotifs';
+import { TatreezDiamond } from '@/components/RawaqMotifs';
 import { STORE_INSTAGRAM_URL, STORE_WHATSAPP_URL } from '@/lib/contact';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -26,14 +26,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <main className="min-h-screen bg-linen">
       {/* Header */}
       <section className="bg-brand py-20 sm:py-28 relative overflow-hidden border-b border-accent/60 text-center text-white">
-        <OliveBranchDecoration className="absolute -end-20 -bottom-20 w-80 text-white opacity-10 pointer-events-none" />
+        <TatreezDiamond className="absolute -end-20 -bottom-20 w-80 text-white opacity-10 pointer-events-none" />
         <p className="rawaq-eyebrow text-linen">WE ARE HERE FOR YOU</p>
         <h1 className="mt-4 text-4xl md:text-5xl !text-white font-heading">{isAr ? 'تواصل معنا' : 'Contact Us'}</h1>
       </section>
 
       <section className="py-16 sm:py-20 px-5 sm:px-8 max-w-3xl mx-auto -mt-10 relative z-10">
         <div className="rounded-3xl border border-line bg-white p-8 sm:p-12 shadow-[0_20px_60px_rgba(138,28,43,.08)] text-center relative overflow-hidden">
-          <SevenPointedStar className="absolute top-0 start-0 w-40 text-brand opacity-5 -translate-x-1/2 -translate-y-1/2" />
+          <TatreezDiamond className="absolute top-0 start-0 w-40 text-brand opacity-5 -translate-x-1/2 -translate-y-1/2" />
           <span aria-hidden="true" className="block text-5xl text-brand mb-6">✦</span>
           <h2 className="text-2xl font-bold text-ink mb-4 font-heading">
             {isAr ? 'كيف يمكننا مساعدتك؟' : 'How can we help?'}

@@ -55,7 +55,7 @@ export async function generateMetadata({
   const rawImageUrl = normalizeMediaUrl(product.images[0]?.url?.replace('local://', '/'));
   const imageUrl = rawImageUrl
     ? (BASE_URL && rawImageUrl.startsWith('/') ? `${BASE_URL}${rawImageUrl}` : rawImageUrl)
-    : BASE_URL ? `${BASE_URL}/brand/logo_rawaq.png` : '/brand/logo_rawaq.png';
+    : BASE_URL ? `${BASE_URL}/opengraph-image.png` : '/opengraph-image.png';
 
   return {
     title: `${name} | رَواق`,
@@ -158,7 +158,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const rawMainImageUrl = normalizeMediaUrl(mainImage?.url?.replace('local://', '/'));
   const mainImageUrl = rawMainImageUrl
     ? (BASE_URL && rawMainImageUrl.startsWith('/') ? `${BASE_URL}${rawMainImageUrl}` : rawMainImageUrl)
-    : BASE_URL ? `${BASE_URL}/brand/logo_rawaq.png` : '/brand/logo_rawaq.png';
+    : BASE_URL ? `${BASE_URL}/opengraph-image.png` : '/opengraph-image.png';
 
   let suggestedProductsData: Array<{
     id: string;

@@ -25,14 +25,8 @@ export const metadata: Metadata = {
   },
   description:
     'رَواق — كوزمتكس وعبايات وأثواب أردنية وفساتين بروح أردنية معاصرة.',
-  icons: {
-    icon: [
-      { url: '/brand/logo_rawaq.png', type: 'image/png' },
-    ],
-    apple: [
-      { url: '/brand/logo_rawaq.png', type: 'image/png' },
-    ],
-  },
+  // Icons and the share image come from the files next to this layout
+  // (icon.svg, icon1.png, apple-icon.png, opengraph-image.png).
   keywords: [
     'رَواق', 'RAWAQ', 'عبايات', 'أثواب أردنية', 'فساتين',
     'مكياج',
@@ -65,12 +59,10 @@ export const metadata: Metadata = {
     siteName: 'رَواق | RAWAQ', title: 'رَواق | أناقة من روح الأصالة',
     description:
       'اكتشفي رَواق: أناقة من روح الأصالة الأردنية.',
-    ...(BASE_URL ? { images: [{ url: `${BASE_URL}/brand/logo_rawaq.png`, alt: 'رَواق — RAWAQ' }] } : {}),
   },
   twitter: {
     card: 'summary_large_image',
     title: 'رَواق | RAWAQ', description: 'أناقة من روح الأصالة الأردنية',
-    ...(BASE_URL ? { images: [`${BASE_URL}/brand/logo_rawaq.png`] } : {}),
   },
   ...(BASE_URL ? { alternates: { canonical: BASE_URL, languages: { ar: `${BASE_URL}/ar`, en: `${BASE_URL}/en` } } } : {}),
 };

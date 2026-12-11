@@ -1,13 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
-import {
-  OliveBranchDecoration,
-  OliveBranchIcon,
-  JordanianStoneArchIcon,
-  TatreezEmbroideryIcon,
-  JordanStarIcon,
-} from '@/components/RawaqMotifs';
+import { TatreezDiamond, TatreezEmbroideryIcon } from '@/components/RawaqMotifs';
+import { BuqjaLogo } from '@/components/BuqjaLogo';
 
 export const metadata: Metadata = {
   title: 'قصتنا | رَواق — أناقة من روح الأصالة',
@@ -36,8 +30,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         />
 
         {/* زخارف أغصان الزيتون الطبيعية في الأركان */}
-        <OliveBranchDecoration className="absolute -start-24 -top-24 w-96 text-white opacity-[0.08] pointer-events-none rotate-45" />
-        <OliveBranchDecoration className="absolute -end-24 -bottom-24 w-96 text-white opacity-[0.08] pointer-events-none -rotate-135" />
+        <TatreezDiamond className="absolute -start-24 -top-24 w-96 text-white opacity-[0.08] pointer-events-none rotate-45" />
+        <TatreezDiamond className="absolute -end-24 -bottom-24 w-96 text-white opacity-[0.08] pointer-events-none -rotate-135" />
 
         {/* قوس معماري رمزي في الخلفية */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -122,7 +116,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               {/* بطاقة معمار الحجر وأقواسه التاريخية */}
               <div className="flex flex-col items-center justify-center p-7 sm:p-8 rounded-t-[4rem] rounded-b-2xl bg-brand text-white shadow-lg text-center group hover:bg-brand-hover transition-all duration-300">
                 <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-4 p-2.5 border border-line/30 shadow-inner group-hover:scale-105 transition-transform duration-300">
-                  <JordanianStoneArchIcon className="w-full h-full" primaryColor="#F3EADB" stoneColor="#F3EADB" />
+                  <TatreezDiamond className="w-full h-full" />
                 </div>
                 <h3 className="font-heading font-bold text-lg mb-1 text-linen">
                   {isAr ? 'معمار الحجر' : 'Stone Heritage'}
@@ -172,14 +166,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="flex items-center justify-center">
               <div className="relative flex items-center justify-center w-56 h-56 sm:w-68 sm:h-68 rounded-full bg-brand shadow-2xl p-6">
                 <div className="absolute inset-3 rounded-full border border-accent/30" />
-                <Image
-                  src="/brand/logo_rawaq.png"
-                  alt={isAr ? 'شعار رَواق الرسمي' : 'Official Rawaq logo'}
-                  width={220}
-                  height={220}
-                  className="relative h-32 sm:h-40 w-auto object-contain filter drop-shadow"
-                  priority
-                />
+                <BuqjaLogo variant="onBrand" layout="stacked" size="lg" showLatin className="relative" />
               </div>
             </div>
 
@@ -199,21 +186,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <div className="grid sm:grid-cols-3 gap-5">
                 {[
                   {
-                    icon: <JordanianStoneArchIcon className="w-9 h-9" primaryColor="#E0A43A" stoneColor="#F3EADB" />,
+                    icon: <TatreezDiamond className="w-9 h-9" />,
                     title: isAr ? 'القوس المعماري' : 'The Arch',
                     desc: isAr
                       ? 'يستحضر فناء البيت الأردني ورَواقه، حيث تتلاقى التهوية والضوء والسكينة والمداميك التاريخية.'
                       : 'Recalling the traditional Jordanian portico (Rawaq) filled with light and calm.',
                   },
                   {
-                    icon: <OliveBranchIcon className="w-9 h-9" />,
+                    icon: <TatreezDiamond className="w-9 h-9" />,
                     title: isAr ? 'غصن الزيتون' : 'The Olive Branch',
                     desc: isAr
                       ? 'رمز النقاء والبركة والوفاء للأرض، يعبّر عن استمرارية الجمال عبر العصور وخير تلالنا.'
                       : 'A symbol of purity, blessed land, and enduring beauty across centuries.',
                   },
                   {
-                    icon: <JordanStarIcon className="w-9 h-9" color="#E0A43A" />,
+                    icon: <TatreezDiamond className="w-9 h-9" />,
                     title: isAr ? 'النجمة السباعية' : 'The Jordan Star',
                     desc: isAr
                       ? 'النجمة السباعية الأردنية الخالدة، لمسة إشراق وتميز تتوّج الهوية وتعلن عن روح معاصرة فخورة بأصلها.'
@@ -268,8 +255,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           المشهد 06 — الخاتمة والدعوة (لكل يوم تفاصيله... ولكِ رَواقكِ)
       ═══════════════════════════════════════════════════ */}
       <section className="bg-brand py-20 sm:py-28 relative overflow-hidden text-white">
-        <OliveBranchDecoration className="absolute -end-20 -bottom-20 w-80 text-white opacity-[0.06] pointer-events-none" />
-        <OliveBranchDecoration className="absolute -start-20 -top-20 w-80 text-white opacity-[0.06] pointer-events-none rotate-180" />
+        <TatreezDiamond className="absolute -end-20 -bottom-20 w-80 text-white opacity-[0.06] pointer-events-none" />
+        <TatreezDiamond className="absolute -start-20 -top-20 w-80 text-white opacity-[0.06] pointer-events-none rotate-180" />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 text-center">
           <span className="inline-block mb-4 text-linen text-xs font-bold tracking-[0.25em] uppercase">

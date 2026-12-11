@@ -46,7 +46,7 @@ export default function SuggestedProducts({ products, locale }: SuggestedProduct
       {products.map((product) => {
         const imageUrl = product.imageUrl?.startsWith('local://')
           ? product.imageUrl.replace('local://', '/')
-          : product.imageUrl || '/brand/logo_rawaq.png';
+          : product.imageUrl || '/brand/buqja-mark-burgundy.svg';
 
         const productName = isAr ? product.nameAr : product.nameEn;
 

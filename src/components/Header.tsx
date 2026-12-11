@@ -1,5 +1,6 @@
 'use client';
 
+import { BuqjaLogo } from '@/components/BuqjaLogo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -237,13 +238,8 @@ export function Header({}: HeaderProps = {}) {
 
             {/* Col 1 — Logo (right/start in RTL) */}
             <div className="flex items-center">
-              <Link href={`/${locale}`} aria-label={isAr ? 'رَواق — الرئيسية' : 'Rawaq — Home'}>
-                <Image
-                  src="/brand/logo_rawaq.png"
-                  alt="رَواق"
-                  width={160} height={110} priority
-                  className={`w-auto object-contain transition-all duration-300 ${isCompact ? 'h-9' : 'h-12 sm:h-14'}`}
-                />
+              <Link href={`/${locale}`} aria-label={isAr ? 'بُقجة — الرئيسية' : 'Buqja — Home'}>
+                <BuqjaLogo layout="horizontal" size={isCompact ? 'sm' : 'md'} />
               </Link>
             </div>
 
@@ -303,13 +299,8 @@ export function Header({}: HeaderProps = {}) {
             </button>
 
             {/* Center — Logo */}
-            <Link href={`/${locale}`} aria-label={isAr ? 'رَواق — الرئيسية' : 'Rawaq — Home'}>
-              <Image
-                src="/brand/logo_rawaq.png"
-                alt="رَواق"
-                width={130} height={90} priority
-                className="h-9 w-auto object-contain"
-              />
+            <Link href={`/${locale}`} aria-label={isAr ? 'بُقجة — الرئيسية' : 'Buqja — Home'}>
+              <BuqjaLogo layout="horizontal" size="sm" />
             </Link>
 
             {/* Left — Search + Cart */}
@@ -420,7 +411,7 @@ export function Header({}: HeaderProps = {}) {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <Link href={`/${locale}`} onClick={() => setIsMobileMenuOpen(false)}>
-                <Image src="/brand/logo_rawaq.png" alt="رَواق" width={120} height={80} className="h-9 w-auto object-contain" />
+                <BuqjaLogo layout="horizontal" size="sm" />
               </Link>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}

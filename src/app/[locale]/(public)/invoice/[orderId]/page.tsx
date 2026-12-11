@@ -72,7 +72,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
           {/* Logo added for print and display */}
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center p-2 shadow-md">
-              <img src="/brand/logo_rawaq.png" alt="شعار رَواق" className="max-w-full max-h-full object-contain" />
+              <img src="/brand/buqja-mark-burgundy.svg" alt="بُقجة" className="max-w-full max-h-full object-contain" />
             </div>
             <div>
               <h1 className="text-3xl font-bold font-heading mb-1">رَواق</h1>
