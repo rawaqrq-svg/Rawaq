@@ -80,7 +80,7 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
       {/* Mobile Top Header containing Hamburger Toggle */}
       <div className="no-print print:hidden md:hidden flex items-center justify-between bg-[#3F4832] text-white px-4 py-3 sticky top-0 z-40 w-full shadow-md border-b border-[#B7935F]">
         <span className="font-heading font-bold text-lg text-[#B7935F]">
-          رَواق
+          بُقجة
         </span>
         <button
           onClick={() => setSidebarOpen(!isOpen)}
@@ -142,12 +142,12 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
           </button>
 
           <div className={`flex items-center justify-center mb-3 ${isCollapsed ? 'md:w-10 md:h-10 md:mb-0' : 'w-24 h-24'}`}>
-            <img src="/brand/logo_rawaq.png" alt="Rawaq Logo" className="object-contain w-full h-full drop-shadow-md filter invert" />
+            <img src="/brand/buqja-mark-linen.svg" alt="بُقجة" className="object-contain w-full h-full drop-shadow-md" />
           </div>
           {!isCollapsed && (
             <>
               <span className="font-heading font-bold text-2xl tracking-widest text-[#B7935F] mb-1">
-                رَواق
+                بُقجة
               </span>
               <span className="text-xs text-zinc-400">لوحة الإدارة والتحكم</span>
             </>

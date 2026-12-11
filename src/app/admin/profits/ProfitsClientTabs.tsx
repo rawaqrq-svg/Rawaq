@@ -477,7 +477,7 @@ export default function ProfitsClientTabs({
               <PieChart className="w-4 h-4" />
             </span>
             <h1 className="text-lg sm:text-xl font-black text-stone-900">
-              رَواق | الأرباح وتوزيع المستحقات
+              بُقجة | الأرباح وتوزيع المستحقات
             </h1>
           </div>
             <p className="text-xs text-stone-500 mt-1">
@@ -907,7 +907,7 @@ export default function ProfitsClientTabs({
             <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-900 text-[11px] leading-relaxed space-y-1">
               <span className="font-bold block flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>قاعدة الأمان المالي لرَواق:</span>
+                <span>قاعدة الأمان المالي لبُقجة:</span>
               </span>
               <span>
                 لا يُسمح بسحب أي مبالغ تتجاوز السيولة الحرة حتى لو كانت الأرباح الدفترية أعلى، تجنباً لتعطيل سداد الموردين أو شركة التوصيل.

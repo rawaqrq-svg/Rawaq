@@ -47,7 +47,7 @@ export function RewardRuleForm({ variants, initial = {}, compact = false }: {
   return <form action={formAction} className={`grid gap-4 ${compact ? 'border-t border-[#E9DDCC] p-4 sm:grid-cols-2 md:p-5' : ''}`}>
     {initial.id && <input type="hidden" name="id" value={initial.id} />}
     <label className={fieldLabel}>اسم المكافأة
-      <input name="name" required minLength={2} maxLength={100} defaultValue={initial.name ?? ''} placeholder="مثال: هدية رَواق مع الطلبات الكبيرة" className={inputClass} />
+      <input name="name" required minLength={2} maxLength={100} defaultValue={initial.name ?? ''} placeholder="مثال: هدية بُقجة مع الطلبات الكبيرة" className={inputClass} />
     </label>
     <label className={fieldLabel}>الحد الأدنى لسلة المنتجات (د.أ)
       <input name="minimumAmount" type="number" min="0" step="0.001" required defaultValue={initial.minimumAmount == null ? '' : (initial.minimumAmount / 1000).toFixed(3)} placeholder="مثال: 30" className={inputClass} />

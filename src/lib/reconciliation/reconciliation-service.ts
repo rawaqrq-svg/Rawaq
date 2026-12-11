@@ -337,7 +337,7 @@ export class ReconciliationService {
           id: `cod-company-${company}`,
           type: 'CAPTAIN_CUSTODY',
           title: `عهدة COD بذمة: ${company}`,
-          subtitle: `نقد محصّل من العملاء لم يُورَّد إلى خزينة رَواق بعد`,
+          subtitle: `نقد محصّل من العملاء لم يُورَّد إلى خزينة بُقجة بعد`,
           entityName: company,
           expectedAmountFils: amount,
           badge: 'عهدة COD معلقة',
@@ -449,7 +449,7 @@ export class ReconciliationService {
 
       const isDelivered = item.order.status === 'DELIVERED';
       const isPrepaid = item.order.paymentStatus === 'PAID' || item.order.paymentStatus === 'PREPAID';
-      // سياسة الصرف المحافظة المعتمدة لرَواق:
+      // سياسة الصرف المحافظة المعتمدة لبُقجة:
       // 1. تسليم الطلب للزبونة (DELIVERED)
       // 2. التحصيل مؤكد لطلبات COD أو مدفوع مسبقاً
       const isCollectionVerified = isPrepaid ||

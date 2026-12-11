@@ -726,7 +726,7 @@ export function UnifiedProductManager({
                 <span className="text-xs font-bold uppercase tracking-wider text-[#3F4832] bg-[#3F4832]/10 px-3 py-1 rounded-full">
                   الخطوة 0: اختيار نوع المنتج
                 </span>
-                <h2 className="text-2xl font-bold font-heading text-zinc-900 mt-2">ماذا تريد أن تضيف إلى متجر رَواق؟</h2>
+                <h2 className="text-2xl font-bold font-heading text-zinc-900 mt-2">ماذا تريد أن تضيف إلى متجر بُقجة؟</h2>
                 <p className="text-xs text-zinc-500 mt-1">
                   اختر نوع المنتج ليتم تهيئة الحقول التخصصية والخيارات وقواعد التسعير المناسبة له تلقائياً.
                 </p>
@@ -902,7 +902,7 @@ export function UnifiedProductManager({
                   setNameAr(e.target.value);
                   setIsDirty(true);
                 }}
-                placeholder="مثال: عطر رَواق الملكي، عباية حرير مطرزة"
+                placeholder="مثال: عطر بُقجة الملكي، عباية حرير مطرزة"
                 className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none"
               />
             </div>
@@ -916,7 +916,7 @@ export function UnifiedProductManager({
                   setNameEn(e.target.value);
                   setIsDirty(true);
                 }}
-                placeholder="Example: Rawaq Royal Oud Eau De Parfum"
+                placeholder="Example: Buqja Royal Oud Eau De Parfum"
                 className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none"
                 dir="ltr"
               />
@@ -1023,7 +1023,7 @@ export function UnifiedProductManager({
                 }}
                 className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none bg-white"
               >
-                <option value="">-- علامة خاصة بـ رَواق (Private Label) أو بدون --</option>
+                <option value="">-- علامة خاصة بـ بُقجة (Private Label) أو بدون --</option>
                 {brands.map(b => (
                   <option key={b.id} value={b.id}>
                     {b.nameAr} {b.nameEn ? `(${b.nameEn})` : ''}
@@ -1560,7 +1560,7 @@ export function UnifiedProductManager({
                 <div>
                   <span className="font-bold text-xs text-zinc-900 block">{v.size}</span>
                   <span className="text-[11px] text-zinc-500">
-                    المصدر: {v.inventorySource === 'SUPPLIER' ? 'توريد خارجي من تاجر/مورد' : 'مخزون رَواق الداخلي'}
+                    المصدر: {v.inventorySource === 'SUPPLIER' ? 'توريد خارجي من تاجر/مورد' : 'مخزون بُقجة الداخلي'}
                   </span>
                 </div>
 
@@ -1827,7 +1827,7 @@ export function UnifiedProductManager({
             </label>
 
             <label className={`p-3 rounded-2xl border cursor-pointer flex items-center justify-between transition-colors ${isTrending ? 'bg-rose-50 border-rose-300' : 'bg-zinc-50 border-zinc-200'}`}>
-              <span className="text-xs font-bold text-zinc-800">ترند رَواق 🚀</span>
+              <span className="text-xs font-bold text-zinc-800">ترند بُقجة 🚀</span>
               <input
                 type="checkbox"
                 checked={isTrending}
@@ -1860,10 +1860,10 @@ export function UnifiedProductManager({
               <span className="text-[10px] font-bold text-zinc-400 block mb-2" dir="rtl">معاينة نتيجة بحث جوجل (SERP Preview):</span>
               <div className="text-xs text-[#202124]">https://www.rawaq-jo.online/ar/products/{nameAr ? encodeURIComponent(nameAr.slice(0, 15)) : 'example-product'}</div>
               <div className="text-base text-[#1a0dab] font-medium hover:underline cursor-pointer">
-                {nameAr || 'اسم المنتج'} | رَواق للأزياء والعطور الفاخرة
+                {nameAr || 'اسم المنتج'} | بُقجة للأزياء والعطور الفاخرة
               </div>
               <div className="text-xs text-[#4d5156] mt-0.5 line-clamp-2">
-                {shortDescription || longDescription || 'تسوق أرقى المنتجات التراثية والعطور والعناية من متجر رَواق مع شحن سريع وضمان الأصالة.'}
+                {shortDescription || longDescription || 'تسوق أرقى المنتجات التراثية والعطور والعناية من متجر بُقجة مع شحن سريع وضمان الأصالة.'}
               </div>
             </div>
           </div>

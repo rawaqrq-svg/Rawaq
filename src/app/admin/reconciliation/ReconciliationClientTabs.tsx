@@ -152,7 +152,7 @@ export function ReconciliationClientTabs({
           { label: 'المستحق المحاسبي للمحل', value: filsToDisplay(entity.totalAccountingObligationFils) },
           { label: 'المبلغ القابل للصرف حالياً', value: filsToDisplay(entity.eligiblePayoutFils) },
           { label: 'المدفوع سابقاً للمحل', value: filsToDisplay(entity.totalPaidFils) },
-          { label: 'الرصيد المتبقي بذمة رَواق للمحل', value: filsToDisplay(entity.remainingBalanceFils) },
+          { label: 'الرصيد المتبقي بذمة بُقجة للمحل', value: filsToDisplay(entity.remainingBalanceFils) },
           { label: 'الجرد العيني: إجمالي القطع الموردة', value: `${entity.totalSuppliedUnits || 0} قطعة` },
           { label: 'الجرد العيني: القطع المسلمة فعلياً', value: `${entity.deliveredUnits || 0} قطعة` },
         ]
@@ -499,7 +499,7 @@ export function ReconciliationClientTabs({
                       <span>صافي موقف ذمة الشركة:</span>
                       <span className="font-mono" dir="ltr">
                         {c.netPositionFils > 0
-                          ? `بذمتها عهدة COD لرَواق: ${filsToDisplay(c.netPositionFils)}`
+                          ? `بذمتها عهدة COD لبُقجة: ${filsToDisplay(c.netPositionFils)}`
                           : c.netPositionFils < 0
                           ? `تستحق صرف دفعة: ${filsToDisplay(Math.abs(c.netPositionFils))}`
                           : 'متطابق بالكامل'}
@@ -1289,7 +1289,7 @@ export function ReconciliationClientTabs({
                 <label className="text-xs font-bold text-zinc-700 block mb-1">نوع الإجراء المالي مع الشركة</label>
                 <select name="actionType" className="w-full rounded-lg border border-zinc-300 p-2 text-sm">
                   <option value="OFFSET_CLEARING">مقاصة مالية موثقة (خصم رسوم التوصيل المستحقة للشركة من عهدة COD)</option>
-                  <option value="RECEIVE_COD">توريد عهدة نقدية من شركة التوصيل إلى خزينة رَواق</option>
+                  <option value="RECEIVE_COD">توريد عهدة نقدية من شركة التوصيل إلى خزينة بُقجة</option>
                   <option value="PAY_EARNINGS">صرف وسداد رسوم التوصيل المستحقة لشركة التوصيل</option>
                 </select>
               </div>
@@ -1463,12 +1463,12 @@ export function ReconciliationClientTabs({
             <div className="no-print bg-emerald-950 px-6 py-4 text-white flex justify-between items-center">
               <div>
                 <h3 className="font-bold text-lg text-amber-300">{statementData.title}</h3>
-                <p className="text-xs text-emerald-200 mt-0.5">صادر من مركز رَواق للمطابقة والتسويات</p>
+                <p className="text-xs text-emerald-200 mt-0.5">صادر من مركز بُقجة للمطابقة والتسويات</p>
               </div>
               <div className="flex items-center gap-3">
                 <PrintButton 
                   label="تصدير كشف PDF واضح (A4)" 
-                  documentTitle={`كشف_حساب_${statementData.subject || 'رواق'}`} 
+                  documentTitle={`كشف_حساب_${statementData.subject || 'بُقجة'}`} 
                 />
                 <button
                   onClick={closeStatement}

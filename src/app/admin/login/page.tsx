@@ -23,10 +23,10 @@ export default function AdminLoginPage() {
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg border border-zinc-100">
         <div className="flex flex-col items-center">
           <div className="flex items-center justify-center w-28 h-28 mb-4">
-            <img src="/brand/logo_rawaq.png" alt="Rawaq Logo" className="object-contain w-full h-full drop-shadow-md" />
+            <img src="/brand/buqja-mark-burgundy.svg" alt="بُقجة" className="object-contain w-full h-full drop-shadow-md" />
           </div>
           <h2 className="text-center text-3xl font-heading font-extrabold text-[#3F4832]">
-            رَواق
+            بُقجة
           </h2>
           <p className="mt-2 text-center text-sm text-[#B7935F] font-bold">
             لوحة الإدارة والتحكم

@@ -698,8 +698,8 @@ export default function UnifiedOrdersCommandCenter({
           badge: 'تم التسليم — بانتظار توريد النقد',
           badgeColor: 'emerald',
           title: 'تسوية النقد المحصل مع المحاسبة (COD Settlement)',
-          subtitle: 'المندوب سلم الطلب وحصّل النقد. قم بتوريده لخزينة رَواق واعتماد الفاتورة كـ PAID.',
-          buttonText: 'تسوية النقد وتأكيد توريده لخزينة رَواق',
+          subtitle: 'المندوب سلم الطلب وحصّل النقد. قم بتوريده لخزينة بُقجة واعتماد الفاتورة كـ PAID.',
+          buttonText: 'تسوية النقد وتأكيد توريده لخزينة بُقجة',
           buttonClass: 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-md',
         };
       } else {
@@ -708,7 +708,7 @@ export default function UnifiedOrdersCommandCenter({
           badge: 'مكتمل ومسوى بالكامل',
           badgeColor: 'emerald',
           title: 'اكتملت دورة الطلب بنجاح',
-          subtitle: 'تم التسليم وتوريد النقد لخزينة رَواق وإغلاق الفاتورة.',
+          subtitle: 'تم التسليم وتوريد النقد لخزينة بُقجة وإغلاق الفاتورة.',
           buttonText: null,
         };
       }
@@ -868,7 +868,7 @@ export default function UnifiedOrdersCommandCenter({
         } else if (smartAction.type === 'SETTLE_COD') {
           const res = await quickSettleOrderCodAction(orderId);
           if (res.success) {
-            alert('تم توريد النقد لخزينة رَواق واعتماد الفاتورة كـ PAID بنجاح!');
+            alert('تم توريد النقد لخزينة بُقجة واعتماد الفاتورة كـ PAID بنجاح!');
             refreshCurrentOrder();
           } else {
             alert((res as any).error || 'تعذر تسوية النقد.');
@@ -980,7 +980,7 @@ export default function UnifiedOrdersCommandCenter({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="text-2xl font-black text-stone-900 tracking-tight flex items-center gap-2">
-              <span>رَواق | مركز إدارة الطلبات الموحد</span>
+              <span>بُقجة | مركز إدارة الطلبات الموحد</span>
               <span className="text-xs bg-[#3F4832] text-white px-2.5 py-0.5 rounded-full font-bold">
                 Unified Command Center
               </span>
@@ -1995,7 +1995,7 @@ export default function UnifiedOrdersCommandCenter({
                   type="text"
                   value={courierCompanyInput}
                   onChange={(e) => setCourierCompanyInput(e.target.value)}
-                  placeholder="مثال: مناديب رَواق، أرامكس، شركة التوصيل..."
+                  placeholder="مثال: مناديب بُقجة، أرامكس، شركة التوصيل..."
                   className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#3F4832]"
                 />
               </div>

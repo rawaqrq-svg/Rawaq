@@ -5,7 +5,7 @@ import MessageTemplatesClient from './MessageTemplatesClient';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'إدارة قوالب الرسائل والواتساب | رَواق',
+  title: 'إدارة قوالب الرسائل والواتساب | بُقجة',
   description: 'إدارة واعتماد قوالب رسائل تأكيد الطلب وروابط التجهيز وإشعارات التوصيل',
 };
 

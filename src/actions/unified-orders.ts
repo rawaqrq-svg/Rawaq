@@ -1440,7 +1440,7 @@ export async function searchProductsForCatalogAction(query: string) {
       productName: p.nameAr,
       variantTitle: v.size || v.name || 'افتراضي',
       price: v.price,
-      supplierName: v.supplierOffers[0]?.supplier?.name || 'مخزن رَواق',
+      supplierName: v.supplierOffers[0]?.supplier?.name || 'مخزن بُقجة',
     }))
   );
 }

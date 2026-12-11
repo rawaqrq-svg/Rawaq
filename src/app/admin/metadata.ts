@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'تسجيل دخول الإدارة | makeup Admin',
+  title: 'بُقجة | لوحة التحكم',
   robots: {
     index: false,
     follow: false,

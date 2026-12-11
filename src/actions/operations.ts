@@ -472,7 +472,7 @@ export async function settleCourierCodToRawaqAction(
     revalidatePath('/admin/reconciliation');
     return { success: true, codStatus: result.codStatus };
   } catch (error: any) {
-    return { success: false, error: error?.message || 'تعذر تسوية المبلغ وتوريده إلى خزينة رَواق.' };
+    return { success: false, error: error?.message || 'تعذر تسوية المبلغ وتوريده إلى خزينة بُقجة.' };
   }
 }
 

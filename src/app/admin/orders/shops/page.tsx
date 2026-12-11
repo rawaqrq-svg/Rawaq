@@ -5,7 +5,7 @@ import { requirePermission } from '@/lib/dal';
 import { AdminSidebar } from '@/components/AdminSidebar';
 
 export const metadata: Metadata = {
-  title: 'مركز متابعة وتشغيل المحلات | رَواق',
+  title: 'مركز متابعة وتشغيل المحلات | بُقجة',
   description: 'متابعة تجهيز طرود المحلات، إرسال روابط التجهيز، وإدارة النواقص وكشوفات الاستلام',
 };
 

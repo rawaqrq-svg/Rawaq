@@ -1014,7 +1014,7 @@ export function CategoryTreeExplorer({
                   className="w-4 h-4 text-[#3F4832] rounded focus:ring-0 cursor-pointer"
                 />
                 <label htmlFor="formIsVisible" className="text-xs font-bold text-zinc-700 cursor-pointer">
-                  تفعيل ظهور هذا القسم في متجر رَواق للعملاء
+                  تفعيل ظهور هذا القسم في متجر بُقجة للعملاء
                 </label>
               </div>
 

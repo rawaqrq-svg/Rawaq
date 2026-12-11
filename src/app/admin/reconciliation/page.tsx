@@ -132,15 +132,15 @@ export default async function ReconciliationPage({
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-700 animate-pulse" />
               <h1 className="text-2xl md:text-3xl font-extrabold text-zinc-900 tracking-tight">
-                رَواق | الجرد والتسويات
+                بُقجة | الجرد والتسويات
               </h1>
             </div>
             <p className="mt-1 text-sm text-zinc-600 font-medium">
-              مركز المطابقة المالية وإدارة المستحقات · نموذج رَواق المعتمد للتسويات والمقاصة
+              مركز المطابقة المالية وإدارة المستحقات · نموذج بُقجة المعتمد للتسويات والمقاصة
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <PrintButton documentTitle="رواق_كشف_المطابقة_والتسويات_A4" />
+            <PrintButton documentTitle="بُقجة_كشف_المطابقة_والتسويات_A4" />
           </div>
         </header>
 

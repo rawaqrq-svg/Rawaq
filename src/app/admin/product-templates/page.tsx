@@ -71,7 +71,7 @@ export default async function ProductTemplatesPage() {
 
         {!templates.length ? (
           <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="font-bold text-lg text-zinc-900">تهيئة قوالب رَواق الأساسية</h2>
+            <h2 className="font-bold text-lg text-zinc-900">تهيئة قوالب بُقجة الأساسية</h2>
             <p className="my-2 text-sm text-zinc-600">
               يشمل العطور، المكياج، السيروم، العبايات، الثوب الأردني، الهدايا، الإكسسوارات، وبقية القوالب المعتمدة (32 قالباً جاهزاً).
             </p>

@@ -333,7 +333,7 @@ export class OrderLifecycleService {
       }
 
       if (job.codStatus === 'SETTLED_TO_RAWAQ') {
-        throw new Error('تم توريد وتسوية هذا المبلغ إلى خزينة رَواق مسبقاً.');
+        throw new Error('تم توريد وتسوية هذا المبلغ إلى خزينة بُقجة مسبقاً.');
       }
 
       await tx.deliveryJob.update({
@@ -363,7 +363,7 @@ export class OrderLifecycleService {
   }
 
   /**
-   * تسوية وإيداع النقد المحصل من المندوب في خزينة رَواق وتحديث الفاتورة (COD = SETTLED_TO_RAWAQ)
+   * تسوية وإيداع النقد المحصل من المندوب في خزينة بُقجة وتحديث الفاتورة (COD = SETTLED_TO_RAWAQ)
    * يفصل التحصيل عن التسوية ويربط المبالغ المحصلة بالفاتورة رسمياً.
    */
   static async settleCourierCodToRawaq(input: {
@@ -679,7 +679,7 @@ export class OrderLifecycleService {
   }
 
   /**
-   * تسجيل وصول الطرد وفحصه في نقطة تجميع رَواق المركزية (CROSS_DOCK Hub Check-in)
+   * تسجيل وصول الطرد وفحصه في نقطة تجميع بُقجة المركزية (CROSS_DOCK Hub Check-in)
    */
   static async checkinCrossDockPackageAtHub(input: {
     packageCode: string;

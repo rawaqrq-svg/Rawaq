@@ -80,7 +80,7 @@ interface Props {
   };
 }
 
-// الأقسام السبعة الأساسية المعتمدة في رَواق
+// الأقسام السبعة الأساسية المعتمدة في بُقجة
 const CATEGORIES: {
   id: string;
   label: string;
@@ -440,7 +440,7 @@ export function AuditLogsClient({
       return `بواسطة: مندوب / شركة التوصيل (${name})`;
     }
     if (item.actorType === 'SYSTEM') {
-      return `بواسطة: النظام الآلي لرَواق`;
+      return `بواسطة: النظام الآلي لبُقجة`;
     }
     return `بواسطة: ${name}`;
   };
@@ -459,7 +459,7 @@ export function AuditLogsClient({
             </h1>
           </div>
           <p className="mt-1 text-xs md:text-sm text-stone-600 font-medium">
-            متابعة العمليات والإجراءات داخل رَواق · سجل موثق ذرياً وغير قابل للتعديل
+            متابعة العمليات والإجراءات داخل بُقجة · سجل موثق ذرياً وغير قابل للتعديل
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -728,7 +728,7 @@ export function AuditLogsClient({
       {/* ── 4. The 7 Core Category Navigation Pills ── */}
       <section className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-stone-600">الأقسام السبعة المعتمدة في رَواق:</span>
+          <span className="text-xs font-bold text-stone-600">الأقسام السبعة المعتمدة في بُقجة:</span>
           {activeCategory && (
             <button
               type="button"
@@ -1093,7 +1093,7 @@ export function AuditLogsClient({
                 <div className="bg-stone-50 p-3 rounded-2xl border border-stone-200">
                   <span className="text-stone-500 block mb-0.5 font-semibold">نوع الجلسة</span>
                   <strong className="text-stone-900 block font-bold">
-                    {activeLog.actorType === 'ADMIN' ? 'موظف رَواق' : activeLog.actorType === 'SUPPLIER' ? 'جلسة مورد' : activeLog.actorType === 'COURIER' ? 'شركة التوصيل' : 'النظام التلقائي'}
+                    {activeLog.actorType === 'ADMIN' ? 'موظف بُقجة' : activeLog.actorType === 'SUPPLIER' ? 'جلسة مورد' : activeLog.actorType === 'COURIER' ? 'شركة التوصيل' : 'النظام التلقائي'}
                   </strong>
                 </div>
                 <div className="bg-stone-50 p-3 rounded-2xl border border-stone-200">

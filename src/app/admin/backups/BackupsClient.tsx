@@ -30,7 +30,7 @@ export function BackupsClient({ initialData }: { initialData: BackupOverviewData
   };
 
   const handleManualBackup = async () => {
-    if (!confirm('هل ترغب في بدء عملية نسخ احتياطي شاملة لبيانات ومستندات رَواق الآن؟')) return;
+    if (!confirm('هل ترغب في بدء عملية نسخ احتياطي شاملة لبيانات ومستندات بُقجة الآن؟')) return;
     setIsBackingUp(true);
     setFeedback({ type: 'info', message: 'جاري إنشاء النسخة الاحتياطية وفحصها في Neon وتشفيرها... قد يستغرق ذلك نصف دقيقة.' });
 
