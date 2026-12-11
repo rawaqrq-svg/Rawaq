@@ -442,7 +442,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-stone-200">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[#3F4832] text-white flex items-center justify-center font-bold text-sm">
+            <span className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-sm">
               ر
             </span>
             <h1 className="text-xl font-black text-stone-900 tracking-tight">
@@ -481,7 +481,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
               <Package className="w-3.5 h-3.5" />
               <span>مركز الطلبات</span>
             </Link>
-            <div className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-[#3F4832] shadow-xs border border-stone-200 flex items-center gap-1.5">
+            <div className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-brand shadow-xs border border-stone-200 flex items-center gap-1.5">
               <Store className="w-3.5 h-3.5" />
               <span>تجهيز المحلات والطرود (نشط)</span>
             </div>
@@ -570,7 +570,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
         <div className="lg:col-span-4 bg-white rounded-3xl border border-stone-200 shadow-xs p-4 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-stone-100">
             <div className="flex items-center gap-1.5 text-xs font-bold text-stone-800">
-              <Store className="w-4 h-4 text-[#3F4832]" />
+              <Store className="w-4 h-4 text-brand" />
               <span>المحلات ({filteredShops.length})</span>
             </div>
             {statusFilter !== 'ALL' && (
@@ -591,7 +591,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ابحث باسم المحل أو المسؤول أو الهاتف..."
-              className="w-full pr-9 pl-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#3F4832]"
+              className="w-full pr-9 pl-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand"
             />
           </div>
 
@@ -613,7 +613,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                     onClick={() => handleSelectShop(shop.id)}
                     className={`w-full text-right p-3.5 rounded-2xl border transition flex flex-col gap-2 ${
                       isSelected
-                        ? 'bg-stone-50 border-[#3F4832] ring-2 ring-[#3F4832]/30 shadow-xs'
+                        ? 'bg-stone-50 border-brand ring-2 ring-brand/30 shadow-xs'
                         : 'bg-white border-stone-200 hover:border-stone-300'
                     }`}
                   >
@@ -725,7 +725,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
 
                     <button
                       onClick={() => handleGeneratePickupManifest(selectedShop.id)}
-                      className="px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-900 hover:bg-stone-800 text-white transition flex items-center gap-1.5 shadow-xs"
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand hover:bg-brand-hover text-white transition flex items-center gap-1.5 shadow-xs"
                     >
                       <Truck className="w-3.5 h-3.5" />
                       <span>كشف المندوب للمحل</span>
@@ -769,7 +769,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                         handleBatchConfirmPickup(readyPackages.map((p) => p.packageCode))
                       }
                       disabled={isPending}
-                      className="px-4 py-2 bg-[#3F4832] hover:bg-[#2e3524] text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center gap-1.5"
+                      className="px-4 py-2 bg-brand hover:bg-brand-hover text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center gap-1.5"
                     >
                       <Check className="w-4 h-4" />
                       <span>تأكيد استلام كافة طرود المحل دفعة واحدة ({readyPackages.length})</span>
@@ -870,7 +870,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                               {fOrder.order.deliveryJob?.area ? ` (${fOrder.order.deliveryJob.area})` : ''}
                             </span>
                             <span>•</span>
-                            <span className="font-bold text-[#3F4832] font-mono" dir="ltr">
+                            <span className="font-bold text-brand font-mono" dir="ltr">
                               الإجمالي: {filsToDisplay(fOrder.order.totalAmount)}
                             </span>
                             {(() => {
@@ -901,7 +901,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                           onClick={() => setSelectedOrderModal(fOrder.order)}
                           className="px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 transition flex items-center justify-center gap-1.5 shrink-0 shadow-2xs cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5 text-[#3F4832]" />
+                          <Eye className="w-3.5 h-3.5 text-brand" />
                           <span>عرض تفاصيل الطلب الكاملة</span>
                         </button>
                       </div>
@@ -982,7 +982,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                                           setReplacementSearchResults([]);
                                           setReplacementSearchQuery('');
                                         }}
-                                        className="px-2 py-0.5 text-[10px] font-bold rounded-lg bg-[#3F4832] text-white hover:bg-[#2d3424] transition"
+                                        className="px-2 py-0.5 text-[10px] font-bold rounded-lg bg-brand text-white hover:bg-brand-hover transition"
                                       >
                                         استبدال
                                       </button>
@@ -1039,7 +1039,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                     <div className="bg-white border border-stone-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
-                          <Package className="w-5 h-5 text-[#3F4832]" />
+                          <Package className="w-5 h-5 text-brand" />
                           <div>
                             <h3 className="text-base font-black text-stone-900">
                               أوامر وتجهيز طرود المحل ({shopOrders.length})
@@ -1056,7 +1056,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                             onClick={() => handleSelectPrepStatus('all')}
                             className={`px-3 py-1.5 rounded-xl transition cursor-pointer ${
                               prepStatusFilter === 'all'
-                                ? 'bg-stone-900 text-white shadow-2xs'
+                                ? 'bg-brand text-white shadow-2xs'
                                 : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                             }`}
                           >
@@ -1103,7 +1103,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                           value={shopOrdersSearchQuery}
                           onChange={(e) => setShopOrdersSearchQuery(e.target.value)}
                           placeholder="بحث في طلبات هذا المحل (اسم الزبونة، رقم الطلب، الهاتف، المنطقة، اسم المنتج، رمز الطرد...)"
-                          className="w-full bg-stone-50 border border-stone-200 rounded-2xl ps-10 pe-10 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#3F4832]/20 font-medium"
+                          className="w-full bg-stone-50 border border-stone-200 rounded-2xl ps-10 pe-10 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand/20 font-medium"
                         />
                         {shopOrdersSearchQuery && (
                           <button
@@ -1226,7 +1226,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-2">
                 <div className="font-bold text-stone-900 flex items-center gap-1.5 border-b border-stone-200 pb-2">
-                  <User className="w-3.5 h-3.5 text-[#3F4832]" />
+                  <User className="w-3.5 h-3.5 text-brand" />
                   <span>بيانات العميلة والتوصيل</span>
                 </div>
                 <div className="space-y-1 text-stone-700">
@@ -1262,7 +1262,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
               {/* Financials & Invoice */}
               <div className="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-2">
                 <div className="font-bold text-stone-900 flex items-center gap-1.5 border-b border-stone-200 pb-2">
-                  <DollarSign className="w-3.5 h-3.5 text-[#3F4832]" />
+                  <DollarSign className="w-3.5 h-3.5 text-brand" />
                   <span>البيانات المالية والفاتورة</span>
                 </div>
                 <div className="space-y-1.5 text-stone-700">
@@ -1274,7 +1274,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                     <span>الخصم / الكوبون:</span>
                     <span className="font-mono text-emerald-700">-{filsToDisplay(selectedOrderModal.discountAmount || 0)}</span>
                   </div>
-                  <div className="flex justify-between font-extrabold text-sm text-[#3F4832] pt-1 border-t border-stone-200">
+                  <div className="flex justify-between font-extrabold text-sm text-brand pt-1 border-t border-stone-200">
                     <span>إجمالي الطلب المطلوب تحصيله (COD):</span>
                     <span className="font-mono" dir="ltr">{filsToDisplay(selectedOrderModal.totalAmount)}</span>
                   </div>
@@ -1305,7 +1305,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                         href={`/invoice/view/${selectedOrderModal.invoice.secureToken || selectedOrderModal.reference}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 transition"
+                        className="w-full bg-brand hover:bg-brand-hover text-white font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 transition"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span>معاينة الفاتورة الإلكترونية الثابتة</span>
@@ -1360,7 +1360,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                           <td className="p-3 text-left font-mono" dir="ltr">
                             {filsToDisplay(it.unitPrice)}
                           </td>
-                          <td className="p-3 text-left font-bold font-mono text-[#3F4832]" dir="ltr">
+                          <td className="p-3 text-left font-bold font-mono text-brand" dir="ltr">
                             {filsToDisplay(it.total)}
                           </td>
                           <td className="p-3 text-left font-bold font-mono text-emerald-800" dir="ltr">
@@ -1386,7 +1386,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                     setAddItemCustomPrice('');
                     setAddItemAdjustmentNote('');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100 hover:bg-[#3F4832] text-stone-700 hover:text-white rounded-xl text-xs font-bold transition shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100 hover:bg-brand text-stone-700 hover:text-white rounded-xl text-xs font-bold transition shadow-xs"
                 >
                   <PlusCircle className="w-3.5 h-3.5 text-stone-500 group-hover:text-white" />
                   <span>إضافة منتج للطلب والفاتورة مع ملاحظة</span>
@@ -1416,7 +1416,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-xl border border-stone-200 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <Store className="w-5 h-5 text-[#3F4832]" />
+                <Store className="w-5 h-5 text-brand" />
                 <h3 className="text-base font-bold text-stone-900">
                   رابط التجهيز للمحل جاهز للمشاركة
                 </h3>
@@ -1478,7 +1478,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => copyToClipboard(masterSessionModal.whatsappMessage)}
-                  className="flex-1 bg-stone-800 hover:bg-stone-900 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition"
+                  className="flex-1 bg-stone-800 hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copiedText ? 'تم النسخ!' : 'نسخ نص الرسالة'}</span>
@@ -1549,7 +1549,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                 <label className="text-[11px] font-bold text-stone-600 block">
                   نص كشف الاستلام المنسق لواتساب المندوب:
                 </label>
-                <div className="bg-stone-900 text-stone-100 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
+                <div className="bg-brand text-stone-100 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
                   {pickupManifestModal.whatsappText}
                 </div>
               </div>
@@ -1574,7 +1574,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#3F4832]" />
+                <Sparkles className="w-5 h-5 text-brand" />
                 <h3 className="font-extrabold text-sm text-stone-900">
                   استبدال صنف ناقص: {replacementModalItem.name}
                 </h3>
@@ -1595,7 +1595,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                   value={replacementSearchQuery}
                   onChange={(e) => handleSearchReplacements(e.target.value)}
                   placeholder="ابحث باسم المنتج البديل..."
-                  className="w-full pr-9 pl-3 py-2 border border-stone-200 rounded-xl text-xs bg-stone-50 focus:outline-none focus:ring-2 focus:ring-[#3F4832]"
+                  className="w-full pr-9 pl-3 py-2 border border-stone-200 rounded-xl text-xs bg-stone-50 focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -1667,7 +1667,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                       value={replacementAdjustmentNote}
                       onChange={(e) => setReplacementAdjustmentNote(e.target.value)}
                       placeholder="مثال: تم الاتفاق مع الزبونة هاتفياً على استبدال المقاس/اللون"
-                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs"
+                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs"
                     />
                   </div>
                 </div>
@@ -1678,7 +1678,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                   type="button"
                   disabled={!selectedReplacementVariant || isSubmittingAdjustment}
                   onClick={handleConfirmReplacement}
-                  className="flex-1 bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
+                  className="flex-1 bg-brand hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
                 >
                   {isSubmittingAdjustment ? 'جارٍ الاستبدال...' : 'تأكيد الاستبدال وتحديث الفاتورة'}
                 </button>
@@ -1701,8 +1701,8 @@ export default function ShopOperationsClient({ initialData }: Props) {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150 border border-stone-200">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-[#3F4832]/10 text-[#3F4832] flex items-center justify-center">
-                  <PlusCircle className="w-5 h-5 text-[#3F4832]" />
+                <div className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                  <PlusCircle className="w-5 h-5 text-brand" />
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm text-stone-900">
@@ -1731,7 +1731,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                   value={addItemSearchQuery}
                   onChange={(e) => handleSearchAddItem(e.target.value)}
                   placeholder="اكتب اسم المنتج للبحث..."
-                  className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs"
+                  className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs"
                 />
               </div>
 
@@ -1825,7 +1825,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                       value={addItemAdjustmentNote}
                       onChange={(e) => setAddItemAdjustmentNote(e.target.value)}
                       placeholder="مثال: تمت إضافة شال بيج بناءً على مكالمة تأكيد الطلب مع العميلة"
-                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs bg-white"
+                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs bg-white"
                     />
                   </div>
                 </div>
@@ -1836,7 +1836,7 @@ export default function ShopOperationsClient({ initialData }: Props) {
                   type="button"
                   disabled={!selectedAddItemVariant || isSubmittingAddItem}
                   onClick={handleConfirmAddItem}
-                  className="flex-1 bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
+                  className="flex-1 bg-brand hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
                 >
                   {isSubmittingAddItem ? 'جارٍ الإضافة...' : 'تأكيد إضافة المنتج وتحديث الفاتورة'}
                 </button>

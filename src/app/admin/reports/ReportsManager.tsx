@@ -936,7 +936,7 @@ export function ReportsManager({
           {selectedArchivedReport ? (
             /* Viewing a specific archived report */
             <div className="space-y-4">
-              <div className="no-print bg-zinc-900 text-white rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div className="no-print bg-brand text-white rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🔒</span>
                   <div>

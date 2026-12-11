@@ -51,7 +51,7 @@ export function AdminReviewsClient({ initialReviews }: { initialReviews: ReviewW
   return (
     <div className="space-y-6">
       <div className="flex gap-2 mb-4">
-        <button onClick={() => setFilter('ALL')} className={`px-4 py-2 rounded-md text-sm font-medium ${filter === 'ALL' ? 'bg-zinc-900 text-white' : 'bg-white border text-zinc-700'}`}>الكل</button>
+        <button onClick={() => setFilter('ALL')} className={`px-4 py-2 rounded-md text-sm font-medium ${filter === 'ALL' ? 'bg-brand text-white' : 'bg-white border text-zinc-700'}`}>الكل</button>
         <button onClick={() => setFilter('APPROVED')} className={`px-4 py-2 rounded-md text-sm font-medium ${filter === 'APPROVED' ? 'bg-green-600 text-white' : 'bg-white border text-zinc-700'}`}>مقبول (معروض)</button>
         <button onClick={() => setFilter('HIDDEN')} className={`px-4 py-2 rounded-md text-sm font-medium ${filter === 'HIDDEN' ? 'bg-amber-600 text-white' : 'bg-white border text-zinc-700'}`}>مخفي</button>
       </div>

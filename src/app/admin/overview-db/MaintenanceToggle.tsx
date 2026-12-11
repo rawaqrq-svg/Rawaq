@@ -41,7 +41,7 @@ export function MaintenanceToggle({ enabled, canManage }: { enabled: boolean; ca
             onClick={toggle}
             disabled={pending || !canManage}
             dir="ltr"
-            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B7935F] focus-visible:ring-offset-2 disabled:opacity-50 ${enabled ? 'bg-amber-600' : 'bg-zinc-300'}`}
+            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50 ${enabled ? 'bg-amber-600' : 'bg-zinc-300'}`}
           >
             <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${enabled ? 'translate-x-6' : ''}`} />
           </button>
@@ -49,7 +49,7 @@ export function MaintenanceToggle({ enabled, canManage }: { enabled: boolean; ca
       </div>
       <p className="mt-3 text-xs text-zinc-500">
         تظهر الرسالة لكل من يفتح المتجر، بمن فيهم الموظفون. صفحات الإدارة والموردين والتوصيل لا تتأثر. قد يستغرق التغيير حتى 10 ثوانٍ.{' '}
-        <a href="/ar?maintenance_preview=1" target="_blank" rel="noreferrer" className="font-bold text-[#3F4832] underline">معاينة رسالة الاعتذار</a>
+        <a href="/ar?maintenance_preview=1" target="_blank" rel="noreferrer" className="font-bold text-brand underline">معاينة رسالة الاعتذار</a>
       </p>
       {!canManage && <p className="mt-2 text-xs text-zinc-500">تغيير هذا الإعداد متاح للأدمن الرئيسي فقط.</p>}
       {error && <p role="alert" className="mt-2 text-sm font-bold text-red-700">{error}</p>}

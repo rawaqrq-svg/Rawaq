@@ -62,7 +62,7 @@ function OrderChoice({ order, checked, onChange }: { order: Order; checked: bool
 
   return (
     <label className="flex cursor-pointer items-start gap-3 border-b p-3 last:border-b-0 hover:bg-zinc-50 transition">
-      <input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} className="mt-1 h-4 w-4 rounded accent-[#3F4832]" />
+      <input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} className="mt-1 h-4 w-4 rounded accent-brand" />
       <span className="min-w-0 flex-1 text-sm">
         <div className="flex items-center justify-between">
           <span className="font-bold text-zinc-900">{order.reference} · {order.customerName}</span>
@@ -132,7 +132,7 @@ function BatchEditor({ batch, preparedOrders }: { batch: Batch; preparedOrders: 
             {batch.orders.map(order => <div key={order.id} className="flex flex-wrap items-center justify-between gap-2 border-b p-3 text-sm last:border-b-0"><Link href={`/admin/orders/${order.id}`} className="font-bold underline">{order.reference} · {order.customerName}</Link><span className="text-xs text-zinc-600">{order.status || '—'} · {filsToDisplay(order.totalAmount, 'ar')}</span></div>)}
             {!batch.orders.length && <p className="p-4 text-sm text-zinc-500">لا توجد طلبات في هذه الطلبية.</p>}
           </div>
-          {editable && <details className="mt-4 rounded border bg-zinc-50 p-3"><summary className="cursor-pointer font-bold text-sm">تعديل الطلبات داخل الطلبية</summary><div className="mt-3 max-h-80 overflow-y-auto rounded border bg-white">{candidates.map(order => <OrderChoice key={order.id} order={order} checked={selected.includes(order.id)} onChange={checked => toggle(order.id, checked)} />)}</div>{message && <p role="status" className="mt-2 text-xs text-zinc-700">{message}</p>}<button type="button" onClick={save} disabled={pending} className="mt-3 rounded bg-zinc-900 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{pending ? 'جارٍ الحفظ...' : 'حفظ محتوى الطلبية'}</button></details>}
+          {editable && <details className="mt-4 rounded border bg-zinc-50 p-3"><summary className="cursor-pointer font-bold text-sm">تعديل الطلبات داخل الطلبية</summary><div className="mt-3 max-h-80 overflow-y-auto rounded border bg-white">{candidates.map(order => <OrderChoice key={order.id} order={order} checked={selected.includes(order.id)} onChange={checked => toggle(order.id, checked)} />)}</div>{message && <p role="status" className="mt-2 text-xs text-zinc-700">{message}</p>}<button type="button" onClick={save} disabled={pending} className="mt-3 rounded bg-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{pending ? 'جارٍ الحفظ...' : 'حفظ محتوى الطلبية'}</button></details>}
         </section>
         <section><h3 className="mb-3 font-bold">متابعة الطلبية</h3><BatchStatusForm batchId={batch.id} status={batch.status} orders={batch.orders.map(order => ({ id: order.id, reference: order.reference, customerName: order.customerName, status: order.status || '', notes: null }))} /></section>
       </div>
@@ -279,7 +279,7 @@ export function DeliveryBatchWorkspace({ preparedOrders, batches, currentTariffs
                 type="button"
                 onClick={create}
                 disabled={pending || !selected.length || courierCompany.trim().length < 2}
-                className="rounded-xl bg-[#3F4832] hover:bg-[#2d3424] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-50"
+                className="rounded-xl bg-brand hover:bg-brand-hover px-5 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-50"
               >
                 {pending ? 'جارٍ إنشاء الطلبية...' : 'إنشاء وتجهيز كشف شركة التوصيل'}
               </button>

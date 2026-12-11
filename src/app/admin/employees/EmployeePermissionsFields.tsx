@@ -55,7 +55,7 @@ export function EmployeePermissionsFields({
           required
           value={roleId}
           onChange={(event) => changeRole(event.target.value)}
-          className="w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#2d3623]"
+          className="w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-hover"
         >
           <option value="">اختر الدور الوظيفي...</option>
           {roles.map((role) => (
@@ -83,7 +83,7 @@ export function EmployeePermissionsFields({
                 value={section.action}
                 checked={selected.has(section.action)}
                 onChange={(event) => togglePermission(section.action, event.target.checked)}
-                className="mt-1 h-4 w-4 accent-[#3F4832]"
+                className="mt-1 h-4 w-4 accent-brand"
               />
               <span>
                 <span className="block text-sm font-bold text-zinc-800">{section.label}</span>

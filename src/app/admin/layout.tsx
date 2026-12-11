@@ -21,7 +21,7 @@ export default async function AdminLayout({
   // Wait! That is the cleanest solution in Next.js! It allows the login page to have a clean simple card layout, while dashboard pages have the sidebar!
   
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 font-sans">
+    <div className="buqja-admin min-h-screen bg-bg text-ink font-body">
       {children}
     </div>
   );

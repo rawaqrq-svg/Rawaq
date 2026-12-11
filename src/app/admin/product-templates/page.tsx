@@ -45,14 +45,14 @@ export default async function ProductTemplatesPage() {
               <span className="text-zinc-300">/</span>
               <span className="text-sm font-bold text-zinc-700">القوالب والخصائص</span>
             </div>
-            <h1 className="text-3xl font-bold text-[#3F4832]">إدارة خصائص وقوالب المنتجات</h1>
+            <h1 className="text-3xl font-bold text-brand">إدارة خصائص وقوالب المنتجات</h1>
             <p className="mt-1 text-sm text-zinc-600">
               الحقول والقوالب الذكية تعمل الآن تلقائياً ومباشرة داخل شاشة إضافة وتعديل المنتجات (الموظف العادي لا يحتاج لفتح هذه الصفحة).
             </p>
           </div>
           <Link
             href="/admin/products/new"
-            className="rounded-xl bg-[#3F4832] px-5 py-2.5 font-bold text-white shadow-sm hover:bg-[#2d3623] transition-colors text-sm"
+            className="rounded-xl bg-brand px-5 py-2.5 font-bold text-white shadow-sm hover:bg-brand-hover transition-colors text-sm"
           >
             + إضافة منتج جديد
           </Link>
@@ -76,7 +76,7 @@ export default async function ProductTemplatesPage() {
               يشمل العطور، المكياج، السيروم، العبايات، الثوب الأردني، الهدايا، الإكسسوارات، وبقية القوالب المعتمدة (32 قالباً جاهزاً).
             </p>
             <form action={installRawaqProductTemplates}>
-              <button className="rounded-lg bg-[#3F4832] px-6 py-2.5 font-bold text-white shadow-sm hover:bg-[#2d3623] transition-colors">
+              <button className="rounded-lg bg-brand px-6 py-2.5 font-bold text-white shadow-sm hover:bg-brand-hover transition-colors">
                 تهيئة القوالب الأساسية الآن
               </button>
             </form>
@@ -86,7 +86,7 @@ export default async function ProductTemplatesPage() {
             <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {templates.map(template => (
                 <article key={template.id} className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
-                  <h2 className="font-bold text-sm text-[#3F4832]">{template.nameAr}</h2>
+                  <h2 className="font-bold text-sm text-brand">{template.nameAr}</h2>
                   <p className="mt-1.5 text-xs text-zinc-500 leading-relaxed">
                     {template.fields
                       .map(field => `${field.attributeDefinition.nameAr}${field.useAsVariant ? ' (متغير)' : ''}`)
@@ -139,7 +139,7 @@ export default async function ProductTemplatesPage() {
                     <input name="useAsVariant" value="true" type="checkbox" /> متغير
                   </label>
                 </div>
-                <button className="rounded-lg bg-[#3F4832] px-6 py-2.5 font-bold text-white shadow-sm hover:bg-[#2d3623] transition-colors md:col-span-3 w-fit">
+                <button className="rounded-lg bg-brand px-6 py-2.5 font-bold text-white shadow-sm hover:bg-brand-hover transition-colors md:col-span-3 w-fit">
                   حفظ الحقل
                 </button>
               </form>

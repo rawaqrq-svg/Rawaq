@@ -73,7 +73,7 @@ export function AdminProductsClient({
     <div className="w-full flex flex-col gap-6 font-sans">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[var(--color-ivory-200)] pb-4">
         <div>
-          <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+          <h1 className="text-3xl font-bold font-heading text-brand">
             إدارة المنتجات والأسعار
           </h1>
           <p className="text-zinc-500 mt-1 text-sm">
@@ -86,12 +86,12 @@ export function AdminProductsClient({
             placeholder="بحث بالاسم أو التصنيف..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="border border-zinc-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#3F4832] w-full sm:w-64"
+            className="border border-zinc-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand w-full sm:w-64"
           />
 
           <Link
             href="/admin/products/new"
-            className="bg-[#3F4832] hover:bg-[#2d3623] text-white px-6 py-2.5 rounded-lg font-bold transition-colors text-sm shadow-sm whitespace-nowrap text-center"
+            className="bg-brand hover:bg-brand-hover text-white px-6 py-2.5 rounded-lg font-bold transition-colors text-sm shadow-sm whitespace-nowrap text-center"
           >
             + إضافة منتج جديد
           </Link>
@@ -111,7 +111,7 @@ export function AdminProductsClient({
                 checked={selectedIds.includes(product.id)}
                 onChange={() => toggleSelect(product.id)}
                 aria-label={`تحديد ${product.nameAr}`}
-                className="mt-1 h-4 w-4 shrink-0 rounded border-zinc-300 text-[#3F4832] focus:ring-[#3F4832]"
+                className="mt-1 h-4 w-4 shrink-0 rounded border-zinc-300 text-brand focus:ring-brand"
               />
               <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -141,7 +141,7 @@ export function AdminProductsClient({
             <div className="mt-3 space-y-2">
               {product.variants.map((variant: any) => (
                 <div key={variant.id} className="rounded-lg bg-zinc-50 p-2">
-                  <p className="text-xs font-bold text-[#2d3623]">{variant.name || variant.size}</p>
+                  <p className="text-xs font-bold text-brand-hover">{variant.name || variant.size}</p>
                   <dl className="mt-1 grid grid-cols-3 gap-1 text-center text-[11px] font-bold">
                     <div><dt className="font-normal text-zinc-500">التكلفة</dt><dd>{money(variant.pricing.costFils)}</dd></div>
                     <div><dt className="font-normal text-zinc-500">البيع</dt><dd>{money(variant.price)}</dd></div>
@@ -150,7 +150,7 @@ export function AdminProductsClient({
                 </div>
               ))}
             </div>
-            <Link href={`/admin/products/${product.id}`} className="mt-3 block rounded-lg bg-[#3F4832] px-4 py-2 text-center text-sm font-bold text-white">
+            <Link href={`/admin/products/${product.id}`} className="mt-3 block rounded-lg bg-brand px-4 py-2 text-center text-sm font-bold text-white">
               تعديل المنتج
             </Link>
           </article>
@@ -168,7 +168,7 @@ export function AdminProductsClient({
                     type="checkbox"
                     checked={filteredProducts.length > 0 && selectedIds.length === filteredProducts.length}
                     onChange={toggleSelectAll}
-                    className="w-4 h-4 text-[#3F4832] rounded border-zinc-300 focus:ring-[#3F4832]"
+                    className="w-4 h-4 text-brand rounded border-zinc-300 focus:ring-brand"
                   />
                 </th>
                 <th className="px-3 py-4 w-14">صورة</th>
@@ -199,7 +199,7 @@ export function AdminProductsClient({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleSelect(product.id)}
-                        className="w-4 h-4 text-[#3F4832] rounded border-zinc-300 focus:ring-[#3F4832]"
+                        className="w-4 h-4 text-brand rounded border-zinc-300 focus:ring-brand"
                       />
                     </td>
                     <td className="px-3 py-3">
@@ -226,7 +226,7 @@ export function AdminProductsClient({
                     <td className="px-3 py-3 text-sm font-medium">{product.category?.name}</td>
                     <VariantColumn
                       variants={product.variants}
-                      render={v => <span className="rounded bg-[var(--color-ivory-200)] px-2 py-0.5 text-xs text-[#2d3623]">{v.size || v.name}</span>}
+                      render={v => <span className="rounded bg-[var(--color-ivory-200)] px-2 py-0.5 text-xs text-brand-hover">{v.size || v.name}</span>}
                     />
                     <VariantColumn variants={product.variants} render={v => money(v.pricing.costFils)} />
                     <VariantColumn variants={product.variants} render={v => money(v.price)} />
@@ -243,7 +243,7 @@ export function AdminProductsClient({
                     <td className="px-3 py-3 text-center text-sm font-bold">
                       <Link
                         href={`/admin/products/${product.id}`}
-                        className="text-[#3F4832] hover:underline"
+                        className="text-brand hover:underline"
                       >
                         تعديل
                       </Link>

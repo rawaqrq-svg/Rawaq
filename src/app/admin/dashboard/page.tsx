@@ -69,17 +69,17 @@ export default async function AdminDashboardPage() {
   if (lowStock !== null) cards.push(['درجات منخفضة المخزون', String(lowStock)]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-ivory-100)] md:flex-row" dir="rtl">
+    <div className="flex min-h-screen flex-col bg-bg md:flex-row" dir="rtl">
       <AdminSidebar employeeName={session.employee.name} roleName={session.employee.role.name} />
       <main className="min-w-0 max-w-full w-full flex-1 space-y-6 p-4 md:p-8">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div><h1 className="text-3xl font-bold">لوحة الأعمال</h1><p className="mt-1 text-sm text-zinc-600">ملخص الأقسام المصرح بها لهذا الحساب.</p></div>
-          {canSeeFinance && <div className="flex gap-2"><Link className="rounded border bg-white px-3 py-2 text-sm" href="/admin/reconciliation">التسويات</Link><Link className="rounded border bg-white px-3 py-2 text-sm" href="/admin/reconciliation?v=reports">التقارير</Link></div>}
+          {canSeeFinance && <div className="flex gap-2"><Link className="rounded-xl border bg-white px-4 py-2 text-sm font-bold text-brand hover:bg-linen" href="/admin/reconciliation">التسويات</Link><Link className="rounded-xl border bg-white px-4 py-2 text-sm font-bold text-brand hover:bg-linen" href="/admin/reconciliation?v=reports">التقارير</Link></div>}
         </header>
         {canSeeFinance && unknown > 0 && <div className="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">بيانات ربح الشهر غير مكتملة: توجد {unknown} عناصر أو طلبات بلا تكلفة تاريخية مسجلة.</div>}
         {cards.length ? (
-          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{cards.map(([label, value]) => <article key={label} className="rounded-lg border bg-white p-5"><h2 className="text-sm text-zinc-500">{label}</h2><p className="mt-2 text-2xl font-bold">{value}</p></article>)}</section>
-        ) : <p className="rounded-lg border bg-white p-5 text-sm text-zinc-600">لا توجد أقسام تشغيلية إضافية مفعلة في هذا الحساب.</p>}
+          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{cards.map(([label, value]) => <article key={label} className="rounded-2xl border bg-white p-5 shadow-xs"><h2 className="text-sm text-zinc-500">{label}</h2><p className="mt-2 text-2xl font-bold">{value}</p></article>)}</section>
+        ) : <p className="rounded-2xl border bg-white p-5 shadow-xs text-sm text-zinc-600">لا توجد أقسام تشغيلية إضافية مفعلة في هذا الحساب.</p>}
       </main>
     </div>
   );

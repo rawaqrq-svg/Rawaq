@@ -77,7 +77,7 @@ export default function OrderLifecycleTimelineModal({
         {/* Header */}
         <div className="flex items-start justify-between border-b border-stone-100 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#3F4832] text-white flex items-center justify-center shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shadow-xs">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -108,7 +108,7 @@ export default function OrderLifecycleTimelineModal({
         {/* Loading / Error States */}
         {loading && (
           <div className="py-16 text-center space-y-3">
-            <div className="w-8 h-8 border-3 border-stone-300 border-t-[#3F4832] rounded-full animate-spin mx-auto" />
+            <div className="w-8 h-8 border-3 border-stone-300 border-t-brand rounded-full animate-spin mx-auto" />
             <p className="text-xs text-stone-500 font-medium">جاري تتبع وجمع كافة أحداث الطلب من السجل المركزي...</p>
           </div>
         )}
@@ -135,7 +135,7 @@ export default function OrderLifecycleTimelineModal({
 
             <div>
               <span className="text-stone-400 text-[10px] block font-semibold">القيمة الإجمالية</span>
-              <strong className="text-[#3F4832] text-sm font-black font-mono block" dir="ltr">
+              <strong className="text-brand text-sm font-black font-mono block" dir="ltr">
                 {filsToDisplay(data.order.totalAmountFils)}
               </strong>
               <span className="text-[10px] text-stone-500">
@@ -181,8 +181,8 @@ export default function OrderLifecycleTimelineModal({
                 badgeIcon = <X className="w-4 h-4 text-rose-600" />;
                 dotBg = 'bg-rose-500';
               } else if (isConfirmed) {
-                badgeIcon = <ShieldCheck className="w-4 h-4 text-[#3F4832]" />;
-                dotBg = 'bg-[#3F4832]';
+                badgeIcon = <ShieldCheck className="w-4 h-4 text-brand" />;
+                dotBg = 'bg-brand';
               } else if (isDelivery) {
                 badgeIcon = <Truck className="w-4 h-4 text-amber-600" />;
                 dotBg = 'bg-amber-500';
@@ -272,7 +272,7 @@ export default function OrderLifecycleTimelineModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-stone-900 text-white hover:bg-stone-800 px-5 py-2 text-xs font-bold transition shadow-xs cursor-pointer"
+            className="rounded-xl bg-brand text-white hover:bg-brand-hover px-5 py-2 text-xs font-bold transition shadow-xs cursor-pointer"
           >
             إغلاق
           </button>

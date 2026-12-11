@@ -26,7 +26,7 @@ export function ShadeNewForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg border border-[var(--color-ivory-200)] shadow-sm h-fit">
-      <h3 className="text-lg font-bold text-[#3F4832] mb-4 border-b pb-2">
+      <h3 className="text-lg font-bold text-brand mb-4 border-b pb-2">
         إضافة درجة لون جديدة
       </h3>
       <div className="space-y-4">
@@ -37,7 +37,7 @@ export function ShadeNewForm() {
             name="name"
             required
             placeholder="مثال: أحمر غامق"
-            className="w-full border border-zinc-200 rounded px-3 py-2 text-sm bg-white outline-none focus:border-[#2d3623]"
+            className="w-full border border-zinc-200 rounded px-3 py-2 text-sm bg-white outline-none focus:border-brand-hover"
           />
         </div>
         <div>
@@ -57,18 +57,18 @@ export function ShadeNewForm() {
               type="text" 
               name="hexCode"
               placeholder="#FF0000"
-              className="flex-1 border border-zinc-200 rounded px-3 py-2 text-sm bg-white outline-none focus:border-[#2d3623] uppercase"
+              className="flex-1 border border-zinc-200 rounded px-3 py-2 text-sm bg-white outline-none focus:border-brand-hover uppercase"
             />
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <input type="checkbox" name="isActive" id="isActive" defaultChecked className="w-4 h-4 rounded text-[#3F4832]" />
+          <input type="checkbox" name="isActive" id="isActive" defaultChecked className="w-4 h-4 rounded text-brand" />
           <label htmlFor="isActive" className="text-sm font-medium text-zinc-700">نشط</label>
         </div>
         <button 
           type="submit"
           disabled={isPending} 
-          className="w-full bg-[#3F4832] text-white py-2.5 rounded font-bold text-sm hover:bg-[#2d3623] disabled:opacity-50 transition-colors"
+          className="w-full bg-brand text-white py-2.5 rounded font-bold text-sm hover:bg-brand-hover disabled:opacity-50 transition-colors"
         >
           {isPending ? 'جاري الإضافة...' : 'إضافة'}
         </button>

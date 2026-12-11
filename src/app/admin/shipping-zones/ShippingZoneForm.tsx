@@ -165,7 +165,7 @@ export function ShippingZoneForm({ zone, onClose }: { zone?: Zone | null, onClos
 
       <div className="mt-6 flex justify-end gap-3 border-t border-zinc-100 pt-4">
         <button type="button" onClick={onClose} className="rounded-xl px-4 py-2 text-zinc-600 hover:bg-zinc-100 font-bold text-xs">إلغاء</button>
-        <button type="submit" disabled={isSubmitting} className="rounded-xl bg-zinc-900 hover:bg-zinc-800 px-6 py-2 text-white font-bold text-xs disabled:opacity-50">
+        <button type="submit" disabled={isSubmitting} className="rounded-xl bg-brand hover:bg-brand-hover px-6 py-2 text-white font-bold text-xs disabled:opacity-50">
           {isSubmitting ? 'جاري الحفظ...' : 'حفظ تسعير المنطقة'}
         </button>
       </div>

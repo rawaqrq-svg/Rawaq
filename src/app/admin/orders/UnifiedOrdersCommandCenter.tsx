@@ -632,7 +632,7 @@ export default function UnifiedOrdersCommandCenter({
         title: 'تأكيد الطلب وتجهيز رسالة واتساب والفاتورة',
         subtitle: 'اعتماد الطلب • إصدار الفاتورة الثابتة • بدء تجهيز المحلات • فتح رسالة العميل',
         buttonText: 'تأكيد الطلب وتجهيز واتساب',
-        buttonClass: 'bg-[#3F4832] hover:bg-[#2e3524] text-white shadow-md',
+        buttonClass: 'bg-brand hover:bg-brand-hover text-white shadow-md',
       };
     }
 
@@ -722,7 +722,7 @@ export default function UnifiedOrdersCommandCenter({
         title: 'إعداد كشف شركة التوصيل وإطلاق الشحنة',
         subtitle: 'تم استلام كافة طرود المحلات بنجاح. أطلق رحلة التوصيل النهائي لعنوان الزبونة.',
         buttonText: 'إطلاق التوصيل النهائي للزبونة (Out for Delivery)',
-        buttonClass: 'bg-[#3F4832] hover:bg-[#2e3524] text-white shadow-md',
+        buttonClass: 'bg-brand hover:bg-brand-hover text-white shadow-md',
       };
     }
 
@@ -749,7 +749,7 @@ export default function UnifiedOrdersCommandCenter({
       title: 'متابعة تجهيز المحلات ومشاركة الروابط',
       subtitle: 'أوامر التجهيز صادرة. شارك روابط التجهيز المؤقتة مع المحلات لمتابعة التغليف.',
       buttonText: 'متابعة المحلات وروابط التجهيز',
-      buttonClass: 'bg-zinc-800 hover:bg-zinc-900 text-white shadow-md',
+      buttonClass: 'bg-zinc-800 hover:bg-brand-hover text-white shadow-md',
     };
   };
 
@@ -941,7 +941,7 @@ export default function UnifiedOrdersCommandCenter({
           <div>
             <h1 className="text-2xl font-black text-stone-900 tracking-tight flex items-center gap-2">
               <span>بُقجة | مركز إدارة الطلبات الموحد</span>
-              <span className="text-xs bg-[#3F4832] text-white px-2.5 py-0.5 rounded-full font-bold">
+              <span className="text-xs bg-brand text-white px-2.5 py-0.5 rounded-full font-bold">
                 Unified Command Center
               </span>
             </h1>
@@ -969,7 +969,7 @@ export default function UnifiedOrdersCommandCenter({
             </div>
 
             <div className="flex items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200">
-              <div className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#3F4832] shadow-xs border border-stone-200 flex items-center gap-1.5">
+              <div className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-brand shadow-xs border border-stone-200 flex items-center gap-1.5">
                 <PackageIcon className="w-3.5 h-3.5" />
                 <span>مركز الطلبات (نشط)</span>
               </div>
@@ -1081,7 +1081,7 @@ export default function UnifiedOrdersCommandCenter({
               onClick={() => handleSelectTab(tab.id)}
               className={`text-xs font-bold px-3 py-1.5 rounded-xl whitespace-nowrap transition cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-stone-900 text-white shadow-2xs'
+                  ? 'bg-brand text-white shadow-2xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -1098,7 +1098,7 @@ export default function UnifiedOrdersCommandCenter({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="بحث برقم الطلب، اسم العميلة، الهاتف..."
-            className="w-full text-xs bg-stone-50 border border-stone-200 rounded-xl pr-9 pl-3 py-2 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#3F4832] transition"
+            className="w-full text-xs bg-stone-50 border border-stone-200 rounded-xl pr-9 pl-3 py-2 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand transition"
           />
         </div>
       </div>
@@ -1122,7 +1122,7 @@ export default function UnifiedOrdersCommandCenter({
                   onClick={() => setSelectedId(ord.id)}
                   className={`w-[min(86vw,22rem)] lg:w-[19rem] shrink-0 snap-start p-4 rounded-2xl border text-right cursor-pointer transition shadow-xs ${
                     isSelected
-                      ? 'bg-stone-50 border-[#3F4832] ring-2 ring-[#3F4832]'
+                      ? 'bg-stone-50 border-brand ring-2 ring-brand'
                       : 'bg-white border-stone-200 hover:border-stone-300'
                   }`}
                 >
@@ -1139,7 +1139,7 @@ export default function UnifiedOrdersCommandCenter({
                       )}
                     </div>
                     <div className="flex flex-col items-end">
-                      <span className="text-xs font-black text-[#3F4832] font-mono" dir="ltr">
+                      <span className="text-xs font-black text-brand font-mono" dir="ltr">
                         {filsToDisplay(ord.totalAmount)}
                       </span>
                       {(ord as any).platformProfitFils !== undefined && (
@@ -1194,7 +1194,7 @@ export default function UnifiedOrdersCommandCenter({
         <div className="lg:col-span-7 space-y-4">
           {!selectedOrderDetails || isLoadingDetails ? (
             <div className="bg-white rounded-3xl border border-stone-200 p-12 text-center text-xs text-stone-500 shadow-xs">
-              <div className="w-8 h-8 border-2 border-stone-300 border-t-[#3F4832] rounded-full animate-spin mx-auto mb-3"></div>
+              <div className="w-8 h-8 border-2 border-stone-300 border-t-brand rounded-full animate-spin mx-auto mb-3"></div>
               <span>جاري تحميل بيانات الطلب المحدّدة...</span>
             </div>
           ) : (
@@ -1266,7 +1266,7 @@ export default function UnifiedOrdersCommandCenter({
 
                       <button
                         onClick={() => handleOpenManifest(selectedOrderDetails.order.id)}
-                        className="px-3 py-1.5 text-xs font-bold rounded-xl bg-stone-900 text-white hover:bg-stone-800 transition flex items-center gap-1.5"
+                        className="px-3 py-1.5 text-xs font-bold rounded-xl bg-brand text-white hover:bg-brand-hover transition flex items-center gap-1.5"
                       >
                         <Truck className="w-3.5 h-3.5" />
                         <span>كشف التوصيل</span>
@@ -1347,7 +1347,7 @@ export default function UnifiedOrdersCommandCenter({
 
                   <div>
                     <span className="text-[11px] text-stone-400 block font-medium">طريقة الدفع والإجمالي</span>
-                    <span className="font-extrabold text-[#3F4832] font-mono text-sm block mt-0.5" dir="ltr">
+                    <span className="font-extrabold text-brand font-mono text-sm block mt-0.5" dir="ltr">
                       {filsToDisplay(selectedOrderDetails.order.totalAmount)}
                     </span>
                     <span className="text-[10px] text-stone-500 block">
@@ -1390,7 +1390,7 @@ export default function UnifiedOrdersCommandCenter({
                   </div>
                 ) : (
                   smartAction && (
-                    <div className="bg-gradient-to-br from-stone-900 to-[#2e3524] text-white p-5 rounded-2xl space-y-3 shadow-sm border border-stone-800">
+                    <div className="bg-gradient-to-br from-stone-900 to-brand-hover text-white p-5 rounded-2xl space-y-3 shadow-sm border border-stone-800">
                       <div className="flex items-center justify-between text-xs text-stone-300">
                         <span className="font-bold text-amber-400 flex items-center gap-1.5">
                           <Sparkles className="w-4 h-4" />
@@ -1412,7 +1412,7 @@ export default function UnifiedOrdersCommandCenter({
                             onClick={handleExecuteSmartAction}
                             disabled={isPending}
                             className={`w-full py-3 px-4 rounded-xl text-xs font-black transition flex items-center justify-center gap-2 ${
-                              smartAction.buttonClass || 'bg-[#3F4832] text-white'
+                              smartAction.buttonClass || 'bg-brand text-white'
                             } disabled:opacity-50`}
                           >
                             {isPending ? (
@@ -1693,7 +1693,7 @@ export default function UnifiedOrdersCommandCenter({
                                         setReplacementSearchResults([]);
                                         setReplacementSearchQuery('');
                                       }}
-                                      className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#3F4832] text-white hover:bg-[#2d3424] shadow-xs transition"
+                                      className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-brand text-white hover:bg-brand-hover shadow-xs transition"
                                     >
                                       استبدال ببديل
                                     </button>}
@@ -1732,7 +1732,7 @@ export default function UnifiedOrdersCommandCenter({
                         setAddItemCustomPrice('');
                         setAddItemAdjustmentNote('');
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100 hover:bg-[#3F4832] text-stone-700 hover:text-white rounded-xl text-xs font-bold transition shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100 hover:bg-brand text-stone-700 hover:text-white rounded-xl text-xs font-bold transition shadow-xs"
                     >
                       <PlusCircle className="w-3.5 h-3.5 text-stone-500 group-hover:text-white" />
                       <span>إضافة منتج للطلب والفاتورة مع ملاحظة</span>
@@ -1776,7 +1776,7 @@ export default function UnifiedOrdersCommandCenter({
                     <span className="font-extrabold text-stone-900 text-sm">
                       المبلغ الإجمالي النهائي:
                     </span>
-                    <span className="font-black text-base text-[#3F4832] font-mono" dir="ltr">
+                    <span className="font-black text-base text-brand font-mono" dir="ltr">
                       {filsToDisplay(selectedOrderDetails.order.totalAmount)}
                     </span>
                   </div>
@@ -1821,7 +1821,7 @@ export default function UnifiedOrdersCommandCenter({
           <div className="bg-white w-full max-w-md h-full shadow-2xl p-6 overflow-y-auto space-y-5 animate-in slide-in-from-left duration-200">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <Truck className="w-5 h-5 text-[#3F4832]" />
+                <Truck className="w-5 h-5 text-brand" />
                 <h3 className="font-extrabold text-base text-stone-900">
                   إعدادات التوصيل والمناديب السريعة
                 </h3>
@@ -1840,7 +1840,7 @@ export default function UnifiedOrdersCommandCenter({
                 <select
                   value={selectedCaptainId}
                   onChange={(e) => setSelectedCaptainId(e.target.value)}
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#3F4832]"
+                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand"
                 >
                   <option value="">اختر مندوباً للطلب...</option>
                   {captains.map((c) => (
@@ -1858,7 +1858,7 @@ export default function UnifiedOrdersCommandCenter({
                   value={courierCompanyInput}
                   onChange={(e) => setCourierCompanyInput(e.target.value)}
                   placeholder="مثال: مناديب بُقجة، أرامكس، شركة التوصيل..."
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#3F4832]"
+                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -1869,7 +1869,7 @@ export default function UnifiedOrdersCommandCenter({
                   value={deliveryNotesInput}
                   onChange={(e) => setDeliveryNotesInput(e.target.value)}
                   placeholder="ملاحظات حول العنوان، وقت التسليم المفضل للزبونة..."
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#3F4832]"
+                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -1877,7 +1877,7 @@ export default function UnifiedOrdersCommandCenter({
                 <button
                   onClick={handleSaveDeliveryQuickSettings}
                   disabled={isPending}
-                  className="flex-1 bg-[#3F4832] hover:bg-[#2e3524] text-white font-bold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-2"
+                  className="flex-1 bg-brand hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-2"
                 >
                   {isPending ? 'جاري الحفظ...' : 'حفظ بيانات التوصيل'}
                 </button>
@@ -1958,7 +1958,7 @@ export default function UnifiedOrdersCommandCenter({
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => copyToClipboard(supplierSessionModal.whatsappMessage, 'msg')}
-                  className="flex-1 bg-stone-800 hover:bg-stone-900 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition"
+                  className="flex-1 bg-stone-800 hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>نسخ نص الرسالة</span>
@@ -2084,7 +2084,7 @@ export default function UnifiedOrdersCommandCenter({
               {/* Formatted Text Box */}
               <div className="space-y-1.5">
                 <div className="font-bold text-stone-700">نص الكشف المنسق لواتساب المندوب:</div>
-                <div className="bg-stone-900 text-stone-100 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
+                <div className="bg-brand text-stone-100 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
                   {manifestModal.formattedWhatsAppText}
                 </div>
               </div>
@@ -2109,7 +2109,7 @@ export default function UnifiedOrdersCommandCenter({
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#3F4832]" />
+                <Sparkles className="w-5 h-5 text-brand" />
                 <h3 className="font-extrabold text-sm text-stone-900">
                   استبدال صنف ناقص: {replacementModalItem.name}
                 </h3>
@@ -2143,7 +2143,7 @@ export default function UnifiedOrdersCommandCenter({
                     value={replacementSearchQuery}
                     onChange={(e) => handleSearchReplacements(e.target.value)}
                     placeholder="ابحث باسم المنتج البديل..."
-                    className="flex-1 p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs"
+                    className="flex-1 p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs"
                   />
                 </div>
               </div>
@@ -2215,7 +2215,7 @@ export default function UnifiedOrdersCommandCenter({
                       value={replacementAdjustmentNote}
                       onChange={(e) => setReplacementAdjustmentNote(e.target.value)}
                       placeholder="مثال: تم الاتفاق مع الزبونة هاتفياً على استبدال المقاس/اللون"
-                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs"
+                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs"
                     />
                   </div>
                 </div>
@@ -2226,7 +2226,7 @@ export default function UnifiedOrdersCommandCenter({
                   type="button"
                   disabled={!selectedReplacementVariant || isSubmittingAdjustment}
                   onClick={handleConfirmReplacement}
-                  className="flex-1 bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
+                  className="flex-1 bg-brand hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
                 >
                   {isSubmittingAdjustment ? 'جارٍ الاستبدال...' : 'تأكيد الاستبدال وتحديث الفاتورة'}
                 </button>
@@ -2249,8 +2249,8 @@ export default function UnifiedOrdersCommandCenter({
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150 border border-stone-200">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-[#3F4832]/10 text-[#3F4832] flex items-center justify-center">
-                  <PlusCircle className="w-5 h-5 text-[#3F4832]" />
+                <div className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                  <PlusCircle className="w-5 h-5 text-brand" />
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm text-stone-900">
@@ -2279,7 +2279,7 @@ export default function UnifiedOrdersCommandCenter({
                   value={addItemSearchQuery}
                   onChange={(e) => handleSearchAddItem(e.target.value)}
                   placeholder="اكتب اسم المنتج للبحث..."
-                  className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs"
+                  className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs"
                 />
               </div>
 
@@ -2373,7 +2373,7 @@ export default function UnifiedOrdersCommandCenter({
                       value={addItemAdjustmentNote}
                       onChange={(e) => setAddItemAdjustmentNote(e.target.value)}
                       placeholder="مثال: تمت إضافة شال بيج بناءً على مكالمة تأكيد الطلب مع العميلة"
-                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#3F4832] text-xs bg-white"
+                      className="w-full p-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand text-xs bg-white"
                     />
                   </div>
                 </div>
@@ -2384,7 +2384,7 @@ export default function UnifiedOrdersCommandCenter({
                   type="button"
                   disabled={!selectedAddItemVariant || isSubmittingAddItem}
                   onClick={handleConfirmAddItem}
-                  className="flex-1 bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
+                  className="flex-1 bg-brand hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs transition disabled:opacity-50"
                 >
                   {isSubmittingAddItem ? 'جارٍ الإضافة...' : 'تأكيد إضافة المنتج وتحديث الفاتورة'}
                 </button>
@@ -2538,7 +2538,7 @@ export default function UnifiedOrdersCommandCenter({
                       false
                     )
                   }
-                  className="w-full bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-xs disabled:opacity-50"
+                  className="w-full bg-brand hover:bg-brand-hover text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-xs disabled:opacity-50"
                 >
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>إلغاء التوصيل المجاني واحتساب الرسوم (آمن - موصى به)</span>

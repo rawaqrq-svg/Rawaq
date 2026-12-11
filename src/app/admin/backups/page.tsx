@@ -25,7 +25,7 @@ export default async function AdminBackupsPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F3EA]/30 md:flex-row" dir="rtl">
+    <div className="flex min-h-screen flex-col bg-bg/30 md:flex-row" dir="rtl">
       <AdminSidebar employeeName={session.employee.name} roleName={session.employee.role.name} />
       <main className="min-w-0 w-full flex-1 p-4 md:p-8">
         <BackupsClient initialData={overviewResult.data} />

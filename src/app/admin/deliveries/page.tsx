@@ -36,7 +36,7 @@ export default async function DeliveriesPage() {
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-2xl bg-[#2d3623] text-white flex items-center justify-center shadow-xs">
+              <span className="w-9 h-9 rounded-2xl bg-brand-hover text-white flex items-center justify-center shadow-xs">
                 <Truck className="w-5 h-5 text-amber-300" />
               </span>
               <h1 className="text-2xl md:text-3xl font-black text-stone-900 tracking-tight">
@@ -57,7 +57,7 @@ export default async function DeliveriesPage() {
           >
             <button
               type="submit"
-              className="rounded-2xl bg-[#2d3623] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#3F4832] transition-colors flex items-center gap-2 shadow-xs cursor-pointer"
+              className="rounded-2xl bg-brand-hover px-4 py-2.5 text-xs font-bold text-white hover:bg-brand transition-colors flex items-center gap-2 shadow-xs cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-amber-300" />
               <span>تطبيق التسعيرة القياسية (3د زبائن / 2د تكلفة) لكافة المحافظات</span>
@@ -218,7 +218,7 @@ export default async function DeliveriesPage() {
                               min="0"
                               step="0.001"
                               defaultValue={feeJD}
-                              className="w-20 border border-stone-300 bg-stone-50 rounded-xl px-2.5 py-1 text-xs font-mono font-bold outline-none focus:border-[#2d3623] focus:bg-white"
+                              className="w-20 border border-stone-300 bg-stone-50 rounded-xl px-2.5 py-1 text-xs font-mono font-bold outline-none focus:border-brand-hover focus:bg-white"
                             />
                           </div>
 
@@ -230,7 +230,7 @@ export default async function DeliveriesPage() {
                               min="0"
                               step="0.001"
                               defaultValue={costJD}
-                              className="w-20 border border-stone-300 bg-stone-50 rounded-xl px-2.5 py-1 text-xs font-mono font-bold outline-none focus:border-[#2d3623] focus:bg-white"
+                              className="w-20 border border-stone-300 bg-stone-50 rounded-xl px-2.5 py-1 text-xs font-mono font-bold outline-none focus:border-brand-hover focus:bg-white"
                             />
                           </div>
 
@@ -239,14 +239,14 @@ export default async function DeliveriesPage() {
                               type="checkbox"
                               name="isEnabled"
                               defaultChecked={zone.isEnabled}
-                              className="rounded accent-[#2d3623]"
+                              className="rounded accent-brand-hover"
                             />
                             تفعيل
                           </label>
 
                           <button
                             type="submit"
-                            className="bg-[#2d3623] hover:bg-[#3F4832] text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors shadow-2xs mt-3 cursor-pointer"
+                            className="bg-brand-hover hover:bg-brand text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors shadow-2xs mt-3 cursor-pointer"
                           >
                             حفظ
                           </button>
@@ -350,7 +350,7 @@ export default async function DeliveriesPage() {
                         <select
                           name="captainId"
                           required
-                          className="rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-[#2d3623] focus:outline-none"
+                          className="rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-brand-hover focus:outline-none"
                         >
                           {captains.map((c) => (
                             <option key={c.id} value={c.id}>
@@ -360,7 +360,7 @@ export default async function DeliveriesPage() {
                         </select>
                         <button
                           type="submit"
-                          className="rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-black transition-colors"
+                          className="rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white hover:bg-black transition-colors"
                         >
                           إعادة التعيين
                         </button>

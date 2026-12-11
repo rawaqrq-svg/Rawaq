@@ -193,7 +193,7 @@ export default function MessageTemplatesClient({ initialTemplates }: Props) {
               onClick={() => setCategoryFilter(cat.id as any)}
               className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap ${
                 categoryFilter === cat.id
-                  ? 'bg-stone-900 text-white shadow-2xs'
+                  ? 'bg-brand text-white shadow-2xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -238,7 +238,7 @@ export default function MessageTemplatesClient({ initialTemplates }: Props) {
                   onClick={() => handleSelectTemplate(t.key)}
                   className={`w-full text-right p-4 rounded-2xl border transition flex flex-col gap-2 shadow-2xs cursor-pointer ${
                     isSelected
-                      ? 'bg-white border-[#3F4832] ring-2 ring-[#3F4832]/20'
+                      ? 'bg-white border-brand ring-2 ring-brand/20'
                       : 'bg-white border-stone-200 hover:border-stone-300'
                   }`}
                 >
@@ -352,7 +352,7 @@ export default function MessageTemplatesClient({ initialTemplates }: Props) {
                       key={v.name}
                       type="button"
                       onClick={() => handleInsertVariable(v.name)}
-                      className="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-[#3F4832] hover:text-white text-stone-800 text-xs font-mono font-bold transition flex items-center gap-1 border border-stone-200 cursor-pointer shadow-2xs group"
+                      className="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-brand hover:text-white text-stone-800 text-xs font-mono font-bold transition flex items-center gap-1 border border-stone-200 cursor-pointer shadow-2xs group"
                       title={`${v.label} (مثال: ${v.example})`}
                     >
                       <span className="text-emerald-700 group-hover:text-amber-300 font-sans font-bold text-[11px]">
@@ -379,7 +379,7 @@ export default function MessageTemplatesClient({ initialTemplates }: Props) {
                   value={editingContent}
                   onChange={(e) => setEditingContent(e.target.value)}
                   rows={10}
-                  className="w-full text-xs font-sans p-4 rounded-2xl border border-stone-300 bg-stone-50/50 text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3F4832]/30 leading-relaxed transition"
+                  className="w-full text-xs font-sans p-4 rounded-2xl border border-stone-300 bg-stone-50/50 text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 leading-relaxed transition"
                   placeholder="اكتب نص الرسالة هنا..."
                   dir="rtl"
                 />
@@ -410,7 +410,7 @@ export default function MessageTemplatesClient({ initialTemplates }: Props) {
                   </button>
                 </div>
 
-                <div className="bg-[#EFEAE2] p-4 sm:p-6 rounded-3xl border border-stone-200 max-w-xl mx-auto shadow-inner">
+                <div className="bg-linen p-4 sm:p-6 rounded-3xl border border-stone-200 max-w-xl mx-auto shadow-inner">
                   {/* WhatsApp Chat Bubble */}
                   <div className="bg-white rounded-2xl rounded-tr-xs p-4 shadow-sm border border-stone-200/60 max-w-md ml-auto text-xs text-stone-800 space-y-2 font-sans relative">
                     <div className="whitespace-pre-wrap leading-relaxed select-text font-normal">

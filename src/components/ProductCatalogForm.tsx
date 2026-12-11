@@ -137,7 +137,7 @@ export function ProductCatalogForm({
             value={nameAr}
             onChange={e => setNameAr(e.target.value)}
             placeholder="مثال: أحمر شفاه مخملي مطفي / عباية كريب مطرزة"
-            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-[#3F4832] focus:outline-none"
+            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-brand focus:outline-none"
           />
         </label>
         <label className="grid gap-1.5 text-sm font-bold text-zinc-800">
@@ -147,7 +147,7 @@ export function ProductCatalogForm({
             required
             defaultValue={initialData?.nameEn}
             placeholder="e.g. Velvet Matte Lipstick"
-            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-[#3F4832] focus:outline-none"
+            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-brand focus:outline-none"
             dir="ltr"
           />
         </label>
@@ -161,7 +161,7 @@ export function ProductCatalogForm({
               setCategoryId(e.target.value);
               setIsTemplateManuallyChanged(false);
             }}
-            className="rounded-lg border border-zinc-300 bg-white p-2.5 font-normal focus:border-[#3F4832] focus:outline-none"
+            className="rounded-lg border border-zinc-300 bg-white p-2.5 font-normal focus:border-brand focus:outline-none"
           >
             <option value="">اختر القسم المناسب</option>
             {categories.map(category => (
@@ -177,7 +177,7 @@ export function ProductCatalogForm({
             name="shortDescription"
             rows={2}
             defaultValue={initialData?.shortDescription || ''}
-            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-[#3F4832] focus:outline-none"
+            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-brand focus:outline-none"
           />
         </label>
         <label className="grid gap-1.5 text-sm font-bold text-zinc-800 md:col-span-2">
@@ -186,19 +186,19 @@ export function ProductCatalogForm({
             name="longDescription"
             rows={4}
             defaultValue={initialData?.longDescription || ''}
-            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-[#3F4832] focus:outline-none"
+            className="rounded-lg border border-zinc-300 p-2.5 font-normal focus:border-brand focus:outline-none"
           />
         </label>
       </section>
 
       {/* Automatic Template & Attributes Section */}
-      <section className="overflow-hidden rounded-xl border border-[#D9D3C7] bg-[#FAF8F5]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE5DC] bg-[#F4EFE6] px-5 py-3">
+      <section className="overflow-hidden rounded-xl border border-line bg-bg">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-linen px-5 py-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3F4832] text-xs text-white">✨</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-xs text-white">✨</span>
             <div>
               <span className="text-xs text-zinc-500 block">نظام القوالب والخصائص الذكي:</span>
-              <span className="font-bold text-sm text-[#3F4832]">
+              <span className="font-bold text-sm text-brand">
                 {activeTemplate ? `قالب مفعّل: ${activeTemplate.nameAr}` : 'منتج عام (بدون خصائص إضافية)'}
               </span>
             </div>
@@ -211,7 +211,7 @@ export function ProductCatalogForm({
                 setTemplateId(e.target.value);
                 setIsTemplateManuallyChanged(true);
               }}
-              className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 focus:border-[#3F4832] focus:outline-none"
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 focus:border-brand focus:outline-none"
             >
               <option value="">منتج عام</option>
               {templates.map(t => (
@@ -243,7 +243,7 @@ export function ProductCatalogForm({
                           onChange={e =>
                             setTemplateValues(cur => ({ ...cur, [field.attributeDefinitionId]: e.target.value }))
                           }
-                          className="rounded-lg border border-zinc-300 bg-white p-2 text-sm font-normal focus:border-[#3F4832] focus:outline-none"
+                          className="rounded-lg border border-zinc-300 bg-white p-2 text-sm font-normal focus:border-brand focus:outline-none"
                         >
                           <option value="">اختر {field.attributeDefinition.nameAr}</option>
                           {options.map(option => (
@@ -258,7 +258,7 @@ export function ProductCatalogForm({
                           onChange={e =>
                             setTemplateValues(cur => ({ ...cur, [field.attributeDefinitionId]: e.target.value }))
                           }
-                          className="rounded-lg border border-zinc-300 bg-white p-2 text-sm font-normal focus:border-[#3F4832] focus:outline-none"
+                          className="rounded-lg border border-zinc-300 bg-white p-2 text-sm font-normal focus:border-brand focus:outline-none"
                         >
                           <option value="">غير محدد</option>
                           <option value="true">نعم</option>
@@ -271,7 +271,7 @@ export function ProductCatalogForm({
                           onChange={e =>
                             setTemplateValues(cur => ({ ...cur, [field.attributeDefinitionId]: e.target.value }))
                           }
-                          className="rounded-lg border border-zinc-300 p-2 text-sm font-normal focus:border-[#3F4832] focus:outline-none"
+                          className="rounded-lg border border-zinc-300 p-2 text-sm font-normal focus:border-brand focus:outline-none"
                         />
                       ) : (
                         <input
@@ -286,7 +286,7 @@ export function ProductCatalogForm({
                           onChange={e =>
                             setTemplateValues(cur => ({ ...cur, [field.attributeDefinitionId]: e.target.value }))
                           }
-                          className="rounded-lg border border-zinc-300 p-2 text-sm font-normal focus:border-[#3F4832] focus:outline-none"
+                          className="rounded-lg border border-zinc-300 p-2 text-sm font-normal focus:border-brand focus:outline-none"
                         />
                       )}
                     </label>
@@ -312,7 +312,7 @@ export function ProductCatalogForm({
                 { size: '', price: 0, isActive: true, inventorySource: 'INTERNAL' },
               ])
             }
-            className="rounded-lg border border-[#3F4832] px-4 py-1.5 text-xs font-bold text-[#3F4832] hover:bg-[#3F4832] hover:text-white transition-colors"
+            className="rounded-lg border border-brand px-4 py-1.5 text-xs font-bold text-brand hover:bg-brand hover:text-white transition-colors"
           >
             + إضافة خيار
           </button>
@@ -327,7 +327,7 @@ export function ProductCatalogForm({
                 value={variant.size}
                 placeholder="مثال: قياسي، S، 01 أحمر كلاسيكي"
                 onChange={e => updateVariant(index, { size: e.target.value })}
-                className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-[#3F4832] focus:outline-none"
+                className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-brand focus:outline-none"
               />
             </label>
             <label className="grid gap-1 text-xs font-bold text-zinc-700">
@@ -339,7 +339,7 @@ export function ProductCatalogForm({
                 step="0.001"
                 value={(variant.price / 1000).toFixed(3)}
                 onChange={e => updateVariant(index, { price: Math.round(Number(e.target.value) * 1000) })}
-                className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-[#3F4832] focus:outline-none"
+                className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-brand focus:outline-none"
                 dir="ltr"
               />
             </label>
@@ -353,7 +353,7 @@ export function ProductCatalogForm({
                     supplierId: e.target.value === 'INTERNAL' ? '' : variant.supplierId,
                   })
                 }
-                className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-[#3F4832] focus:outline-none"
+                className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-brand focus:outline-none"
               >
                 <option value="INTERNAL">مخزون المتجر الداخلي</option>
                 <option value="SUPPLIER">مخزون مورد خارجي</option>
@@ -368,7 +368,7 @@ export function ProductCatalogForm({
                     required
                     value={variant.supplierId || ''}
                     onChange={e => updateVariant(index, { supplierId: e.target.value })}
-                    className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-[#3F4832] focus:outline-none"
+                    className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-brand focus:outline-none"
                   >
                     <option value="">اختر المورد</option>
                     {suppliers.map(supplier => (
@@ -387,7 +387,7 @@ export function ProductCatalogForm({
                     step="0.001"
                     value={variant.supplierUnitCost || ''}
                     onChange={e => updateVariant(index, { supplierUnitCost: e.target.value })}
-                    className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-[#3F4832] focus:outline-none"
+                    className="rounded-lg border border-zinc-300 bg-white p-2 font-normal focus:border-brand focus:outline-none"
                   />
                 </label>
               </>
@@ -401,7 +401,7 @@ export function ProductCatalogForm({
                   type="checkbox"
                   checked={variant.isActive}
                   onChange={e => updateVariant(index, { isActive: e.target.checked })}
-                  className="rounded text-[#3F4832] focus:ring-[#3F4832]"
+                  className="rounded text-brand focus:ring-brand"
                 />
                 خيار معروض ومتاح للطلب
               </label>
@@ -457,7 +457,7 @@ export function ProductCatalogForm({
             value="true"
             type="checkbox"
             defaultChecked={initialData?.isVisible ?? true}
-            className="rounded text-[#3F4832] focus:ring-[#3F4832]"
+            className="rounded text-brand focus:ring-brand"
           />
           ظاهر في المتجر
         </label>
@@ -467,7 +467,7 @@ export function ProductCatalogForm({
             value="true"
             type="checkbox"
             defaultChecked={initialData?.isFeatured ?? false}
-            className="rounded text-[#3F4832] focus:ring-[#3F4832]"
+            className="rounded text-brand focus:ring-brand"
           />
           منتج مميز في الصفحة الرئيسية
         </label>
@@ -480,7 +480,7 @@ export function ProductCatalogForm({
         </Link>
         <button
           disabled={pending}
-          className="rounded-lg bg-[#3F4832] px-7 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#2d3623] transition-colors disabled:opacity-50"
+          className="rounded-lg bg-brand px-7 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-brand-hover transition-colors disabled:opacity-50"
         >
           {pending ? 'جاري الحفظ…' : 'حفظ المنتج'}
         </button>

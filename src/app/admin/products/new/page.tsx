@@ -63,7 +63,7 @@ export default async function AdminProductsNewPage() {
             <span className="text-zinc-300">/</span>
             <span className="text-sm font-bold text-zinc-700">مركز إضافة المنتجات الموحد</span>
           </div>
-          <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+          <h1 className="text-3xl font-bold font-heading text-brand">
             إضافة وإدارة منتج جديد
           </h1>
           <p className="text-xs text-zinc-500 mt-1">

@@ -439,7 +439,7 @@ export function CategoryTreeExplorer({
 
     const levelBadge =
       level === 1
-        ? { text: 'مستوى 1 رئيسي', bg: 'bg-[#3F4832]/10 text-[#3F4832]' }
+        ? { text: 'مستوى 1 رئيسي', bg: 'bg-brand/10 text-brand' }
         : level === 2
         ? { text: 'مستوى 2 فرعي', bg: 'bg-amber-100 text-amber-900' }
         : { text: 'مستوى 3 تخصصي', bg: 'bg-blue-100 text-blue-900' };
@@ -449,10 +449,10 @@ export function CategoryTreeExplorer({
         {/* Drop Insertion Line (Before) */}
         {isDropBefore && (
           <div
-            className="h-2.5 w-full bg-[#3F4832] rounded-full my-1.5 animate-pulse flex items-center justify-center shadow-md"
+            className="h-2.5 w-full bg-brand rounded-full my-1.5 animate-pulse flex items-center justify-center shadow-md"
             style={{ marginInlineStart: `${(level - 1) * 24}px` }}
           >
-            <span className="text-[10px] bg-[#3F4832] text-white px-3 py-0.5 rounded-full font-bold shadow">
+            <span className="text-[10px] bg-brand text-white px-3 py-0.5 rounded-full font-bold shadow">
               ↑ إفلات للترتيب قبل &quot;{node.name}&quot;
             </span>
           </div>
@@ -467,7 +467,7 @@ export function CategoryTreeExplorer({
           onDrop={e => handleDrop(e, node, level)}
           className={`group flex flex-wrap items-center justify-between p-3.5 rounded-2xl border transition-all select-none ${
             isDraggingCurrent
-              ? 'opacity-40 border-dashed border-[#3F4832] bg-[#3F4832]/5 scale-[0.99]'
+              ? 'opacity-40 border-dashed border-brand bg-brand/5 scale-[0.99]'
               : isDropInside
               ? dropInsideValidity.allowed
                 ? 'bg-emerald-50/80 border-emerald-500 ring-2 ring-emerald-300 shadow-md'
@@ -475,7 +475,7 @@ export function CategoryTreeExplorer({
               : !node.isVisible
               ? 'bg-zinc-100/60 border-zinc-200 text-zinc-400'
               : level === 1
-              ? 'bg-white border-zinc-200 shadow-sm hover:border-[#3F4832]/40 hover:shadow'
+              ? 'bg-white border-zinc-200 shadow-sm hover:border-brand/40 hover:shadow'
               : level === 2
               ? 'bg-zinc-50/80 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50'
               : 'bg-white border-dashed border-zinc-200 hover:border-zinc-300'
@@ -485,7 +485,7 @@ export function CategoryTreeExplorer({
           <div className="flex items-center gap-3">
             {/* Drag Handle */}
             <div
-              className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors shrink-0 group-hover:text-[#3F4832]"
+              className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors shrink-0 group-hover:text-brand"
               title="اضغط مع السحب لنقل القسم أو إعادة ترتيبه"
             >
               <GripVertical className="w-4 h-4" />
@@ -569,7 +569,7 @@ export function CategoryTreeExplorer({
               <button
                 type="button"
                 onClick={() => openCreate(node.id)}
-                className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 hover:bg-[#3F4832]/20 px-3 py-1.5 rounded-xl transition-colors"
+                className="text-xs font-bold text-brand bg-brand/10 hover:bg-brand/20 px-3 py-1.5 rounded-xl transition-colors"
                 title="إضافة قسم فرعي تحت هذا القسم"
               >
                 + فرعي
@@ -625,10 +625,10 @@ export function CategoryTreeExplorer({
         {/* Drop Insertion Line (After) */}
         {isDropAfter && (
           <div
-            className="h-2.5 w-full bg-[#3F4832] rounded-full my-1.5 animate-pulse flex items-center justify-center shadow-md"
+            className="h-2.5 w-full bg-brand rounded-full my-1.5 animate-pulse flex items-center justify-center shadow-md"
             style={{ marginInlineStart: `${(level - 1) * 24}px` }}
           >
-            <span className="text-[10px] bg-[#3F4832] text-white px-3 py-0.5 rounded-full font-bold shadow">
+            <span className="text-[10px] bg-brand text-white px-3 py-0.5 rounded-full font-bold shadow">
               ↓ إفلات للترتيب بعد &quot;{node.name}&quot;
             </span>
           </div>
@@ -713,7 +713,7 @@ export function CategoryTreeExplorer({
               placeholder="بحث في شجرة الأقسام..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-zinc-200 ps-9 pe-4 py-2 text-xs outline-none focus:border-[#3F4832] bg-zinc-50"
+              className="w-full rounded-xl border border-zinc-200 ps-9 pe-4 py-2 text-xs outline-none focus:border-brand bg-zinc-50"
             />
             <Search className="w-4 h-4 text-zinc-400 absolute start-3 top-2.5 pointer-events-none" />
           </div>
@@ -738,7 +738,7 @@ export function CategoryTreeExplorer({
           <button
             type="button"
             onClick={() => openCreate(null)}
-            className="text-xs font-bold text-white bg-[#3F4832] hover:bg-[#2d3623] px-5 py-2.5 rounded-xl transition-colors shadow-sm"
+            className="text-xs font-bold text-white bg-brand hover:bg-brand-hover px-5 py-2.5 rounded-xl transition-colors shadow-sm"
           >
             + قسم رئيسي جديد
           </button>
@@ -757,11 +757,11 @@ export function CategoryTreeExplorer({
           onDrop={handleDropOnRoot}
           className={`p-5 rounded-3xl border-2 border-dashed transition-all text-center flex items-center justify-center gap-3 animate-in fade-in duration-200 ${
             isOverRootZone
-              ? 'border-[#3F4832] bg-[#3F4832]/10 text-[#3F4832] shadow-lg scale-[1.01]'
-              : 'border-zinc-300 bg-zinc-50 text-zinc-600 hover:border-[#3F4832]'
+              ? 'border-brand bg-brand/10 text-brand shadow-lg scale-[1.01]'
+              : 'border-zinc-300 bg-zinc-50 text-zinc-600 hover:border-brand'
           }`}
         >
-          <FolderInput className={`w-6 h-6 ${isOverRootZone ? 'text-[#3F4832]' : 'text-zinc-400'}`} />
+          <FolderInput className={`w-6 h-6 ${isOverRootZone ? 'text-brand' : 'text-zinc-400'}`} />
           <div>
             <span className="text-xs font-bold block">
               📥 إفلات هنا لتحويل القسم &quot;{draggedNode.name}&quot; إلى قسم رئيسي (المستوى 1 بدون أب)
@@ -794,7 +794,7 @@ export function CategoryTreeExplorer({
           <div className="bg-white rounded-3xl shadow-2xl border border-zinc-100 max-w-md w-full p-6 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-[#3F4832]/10 text-[#3F4832] rounded-xl">
+                <div className="p-2 bg-brand/10 text-brand rounded-xl">
                   <Move className="w-5 h-5" />
                 </div>
                 <div>
@@ -823,7 +823,7 @@ export function CategoryTreeExplorer({
                 <select
                   value={quickMoveTargetId}
                   onChange={e => setQuickMoveTargetId(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-[#3F4832] bg-white font-medium"
+                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-brand bg-white font-medium"
                 >
                   <option value="ROOT">⭐ المستوى الرئيسي (Level 1 بدون أب)</option>
                   <optgroup label="الأقسام المتاحة للنقل داخلها:">
@@ -860,7 +860,7 @@ export function CategoryTreeExplorer({
                     setQuickMoveCategory(null);
                     executeMove(catId, target, 'inside');
                   }}
-                  className="px-6 py-2.5 text-xs font-bold rounded-xl text-white bg-[#3F4832] hover:bg-[#2d3623] shadow-sm disabled:opacity-50"
+                  className="px-6 py-2.5 text-xs font-bold rounded-xl text-white bg-brand hover:bg-brand-hover shadow-sm disabled:opacity-50"
                 >
                   {isPending ? 'جارِ النقل...' : 'تأكيد النقل'}
                 </button>
@@ -904,7 +904,7 @@ export function CategoryTreeExplorer({
                   value={formName}
                   onChange={e => setFormName(e.target.value)}
                   placeholder="مثال: أحمر شفاه، عبايات مناسبات، دهن عود"
-                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-[#3F4832]"
+                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-brand"
                 />
               </div>
 
@@ -913,7 +913,7 @@ export function CategoryTreeExplorer({
                 <select
                   value={formParentId}
                   onChange={e => setFormParentId(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-[#3F4832] bg-white font-medium"
+                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-brand bg-white font-medium"
                 >
                   <option value="">-- بدون أب (قسم رئيسي Level 1) --</option>
                   {flatCategories
@@ -933,7 +933,7 @@ export function CategoryTreeExplorer({
                 <select
                   value={formDefaultTemplateId}
                   onChange={e => setFormDefaultTemplateId(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-[#3F4832] bg-white font-medium"
+                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-brand bg-white font-medium"
                 >
                   <option value="">-- بدون قالب محدد أو يرث من الأب --</option>
                   {templates.map(t => (
@@ -954,7 +954,7 @@ export function CategoryTreeExplorer({
                   value={formDescription}
                   onChange={e => setFormDescription(e.target.value)}
                   placeholder="موجز عن المنتجات التي يشملها هذا القسم..."
-                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-[#3F4832]"
+                  className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs outline-none focus:border-brand"
                 />
               </div>
 
@@ -989,7 +989,7 @@ export function CategoryTreeExplorer({
                           setImagePreview(URL.createObjectURL(file));
                         }
                       }}
-                      className="block w-full text-xs text-zinc-500 file:me-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#3F4832]/10 file:text-[#3F4832] hover:file:bg-[#3F4832]/20 cursor-pointer"
+                      className="block w-full text-xs text-zinc-500 file:me-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                     />
                     <input
                       type="text"
@@ -999,7 +999,7 @@ export function CategoryTreeExplorer({
                         setImagePreview(e.target.value.trim() || null);
                       }}
                       placeholder="أو أدخلي رابط/مسار الصورة (مثال: /images/categories/makeup.jpg)"
-                      className="w-full rounded-xl border border-zinc-200 p-2 text-[11px] outline-none focus:border-[#3F4832]"
+                      className="w-full rounded-xl border border-zinc-200 p-2 text-[11px] outline-none focus:border-brand"
                     />
                   </div>
                 </div>
@@ -1011,7 +1011,7 @@ export function CategoryTreeExplorer({
                   id="formIsVisible"
                   checked={formIsVisible}
                   onChange={e => setFormIsVisible(e.target.checked)}
-                  className="w-4 h-4 text-[#3F4832] rounded focus:ring-0 cursor-pointer"
+                  className="w-4 h-4 text-brand rounded focus:ring-0 cursor-pointer"
                 />
                 <label htmlFor="formIsVisible" className="text-xs font-bold text-zinc-700 cursor-pointer">
                   تفعيل ظهور هذا القسم في متجر بُقجة للعملاء
@@ -1029,7 +1029,7 @@ export function CategoryTreeExplorer({
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-6 py-2.5 text-xs font-bold rounded-xl text-white bg-[#3F4832] hover:bg-[#2d3623] shadow-sm disabled:opacity-50"
+                  className="px-6 py-2.5 text-xs font-bold rounded-xl text-white bg-brand hover:bg-brand-hover shadow-sm disabled:opacity-50"
                 >
                   {isPending ? 'جارِ الحفظ...' : modalMode === 'EDIT' ? 'حفظ التعديلات' : 'إضافة القسم'}
                 </button>

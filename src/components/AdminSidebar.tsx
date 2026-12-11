@@ -4,8 +4,33 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { logout } from '@/actions/auth';
-import Image from 'next/image';
+import {
+  BarChart3, Database, FileText, Gift, HardDriveDownload, Image as ImageIcon, LayoutDashboard, MapPin,
+  MessageSquare, Package, Scale, ScrollText, ShoppingBag, Store, Truck, Users, Wallet, LayoutGrid,
+  type LucideIcon,
+} from 'lucide-react';
 import { AdminNotificationsDropdown } from './AdminNotificationsDropdown';
+
+const ICONS: Record<string, LucideIcon> = {
+  '/admin/dashboard': LayoutDashboard,
+  '/admin/orders': ShoppingBag,
+  '/admin/products': Package,
+  '/admin/categories': LayoutGrid,
+  '/admin/profits': Wallet,
+  '/admin/reconciliation': Scale,
+  '/admin/settings': Truck,
+  '/admin/deliveries': BarChart3,
+  '/admin/suppliers': Store,
+  '/admin/shipping-zones': MapPin,
+  '/admin/rewards': Gift,
+  '/admin/overview-db': Database,
+  '/admin/backups': HardDriveDownload,
+  '/admin/content': FileText,
+  '/admin/media': ImageIcon,
+  '/admin/message-templates': MessageSquare,
+  '/admin/employees': Users,
+  '/admin/logs': ScrollText,
+};
 
 interface AdminSidebarProps {
   employeeName: string;
@@ -78,13 +103,13 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
   return (
     <>
       {/* Mobile Top Header containing Hamburger Toggle */}
-      <div className="no-print print:hidden md:hidden flex items-center justify-between bg-[#3F4832] text-white px-4 py-3 sticky top-0 z-40 w-full shadow-md border-b border-[#B7935F]">
-        <span className="font-heading font-bold text-lg text-[#B7935F]">
+      <div className="no-print print:hidden md:hidden flex items-center justify-between bg-brand text-white px-4 py-3 sticky top-0 z-40 w-full shadow-md border-b border-brand-hover">
+        <span className="font-heading font-bold text-xl text-bg">
           بُقجة
         </span>
         <button
           onClick={() => setSidebarOpen(!isOpen)}
-          className="p-2 text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B7935F] hover:text-[#B7935F]"
+          className="p-2 text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:text-accent"
           aria-label={isOpen ? 'إغلاق القائمة الجانبية' : 'فتح القائمة الجانبية'}
           aria-expanded={isOpen}
           aria-controls="admin-sidebar-navigation"
@@ -110,7 +135,7 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
       {/* Sidebar Content container */}
       <aside
         id="admin-sidebar-navigation"
-        className={`no-print print:hidden fixed md:sticky top-0 right-0 z-50 bg-[#3F4832] text-white flex flex-col h-screen font-sans border-l-4 border-[#B7935F] transition-all duration-300 transform md:transform-none ${
+        className={`no-print print:hidden fixed md:sticky top-0 right-0 z-50 bg-brand text-white flex flex-col h-screen font-sans border-l border-brand-hover transition-all duration-300 transform md:transform-none ${
           isOpen ? 'translate-x-0' : 'translate-x-full md:translate-x-0'
         } ${isCollapsed ? 'md:w-16' : 'md:w-64'} w-64`}
         dir="rtl"
@@ -118,7 +143,7 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
         {/* Desktop Toggle Button */}
         <button 
           onClick={() => setSidebarCollapsed(!isCollapsed)}
-          className="hidden md:flex absolute -left-4 top-6 bg-[#B7935F] text-white p-1 rounded-full shadow-md hover:bg-[#a68250] transition-colors z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="hidden md:flex absolute -left-4 top-6 bg-accent text-ink p-1 rounded-full shadow-md hover:bg-accent-hover transition-colors z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           aria-label={isCollapsed ? 'توسيع القائمة الجانبية' : 'طي القائمة الجانبية'}
           title={isCollapsed ? "توسيع" : "طي"}
         >
@@ -131,38 +156,36 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
           </svg>
         </button>
         {/* Brand Header */}
-        <div className={`p-6 border-b border-[#2d3623] flex flex-col items-center transition-all relative ${isCollapsed ? 'md:p-3 md:pb-4' : ''}`}>
+        <div className={`p-4 border-b border-brand-hover flex flex-col items-center transition-all relative ${isCollapsed ? 'md:p-3 md:pb-4' : ''}`}>
           {/* Mobile Close Button */}
           <button 
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden absolute top-4 left-4 p-2 text-zinc-400 hover:text-white rounded-full hover:bg-[#2d3623] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B7935F]"
+            className="md:hidden absolute top-4 left-4 p-2 text-bg/70 hover:text-white rounded-full hover:bg-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="إغلاق القائمة الجانبية"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
 
-          <div className={`flex items-center justify-center mb-3 ${isCollapsed ? 'md:w-10 md:h-10 md:mb-0' : 'w-24 h-24'}`}>
-            <img src="/brand/buqja-mark-linen.svg" alt="بُقجة" className="object-contain w-full h-full drop-shadow-md" />
+          <div className={`flex items-center gap-3 ${isCollapsed ? 'md:justify-center' : ''}`}>
+            <img src="/brand/buqja-mark-linen.svg" alt="بُقجة" className={`shrink-0 object-contain ${isCollapsed ? 'h-9 w-9' : 'h-12 w-12'}`} />
+            {!isCollapsed && (
+              <div className="flex flex-col">
+                <span className="font-heading text-2xl font-bold leading-tight text-bg">بُقجة</span>
+                <span className="text-xs text-bg/70">لوحة الإدارة والتحكم</span>
+              </div>
+            )}
           </div>
-          {!isCollapsed && (
-            <>
-              <span className="font-heading font-bold text-2xl tracking-widest text-[#B7935F] mb-1">
-                بُقجة
-              </span>
-              <span className="text-xs text-zinc-400">لوحة الإدارة والتحكم</span>
-            </>
-          )}
         </div>
 
         {/* Employee Welcome & Log Out */}
-        <div className={`p-4 border-b border-[#2d3623] text-xs text-zinc-300 flex ${isCollapsed ? 'md:flex-col md:gap-2' : 'justify-between items-center'}`}>
+        <div className={`p-4 border-b border-brand-hover text-xs text-bg/70 flex ${isCollapsed ? 'md:flex-col md:gap-2' : 'justify-between items-center'}`}>
           {!isCollapsed && <span className="truncate max-w-[120px]">مرحباً، {employeeName}</span>}
           <div className={`flex items-center ${isCollapsed ? 'flex-col gap-3' : 'gap-3'}`}>
             <AdminNotificationsDropdown />
             <form action={logout}>
               <button
                 type="submit"
-                className="text-[#B7935F] hover:text-white underline font-bold"
+                className="text-accent hover:text-white underline font-bold"
                 title="تسجيل الخروج"
               >
                 {isCollapsed ? (
@@ -174,33 +197,21 @@ export function AdminSidebar({ employeeName, roleName = 'ADMIN' }: AdminSidebarP
         </div>
 
         {/* Nav Links */}
-        <nav className="flex-1 overflow-y-auto p-4 space-y-1 overflow-x-hidden">
+        <nav className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-3">
           {filteredLinks.map((link) => {
-            // Very simple deterministic icon generation based on first letter or specific keywords
-            let iconPath = <circle cx="12" cy="12" r="3" />; // fallback
-            if (link.href.includes('dashboard')) iconPath = <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />;
-            else if (link.href.includes('products')) iconPath = <path d="M20.9 9.3l-8.6-8.6c-.4-.4-1-.6-1.5-.6H4c-1.1 0-2 .9-2 2v6.8c0 .5.2 1.1.6 1.5l8.6 8.6c.8.8 2.1.8 2.9 0l6.8-6.8c.8-.8.8-2.1 0-2.9z" />;
-            else if (link.href.includes('categories')) iconPath = <path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z" />;
-            else if (link.href.includes('orders')) iconPath = <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />;
-            else if (link.href.includes('sales')) iconPath = <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />;
-            else if (link.href.includes('inventory')) iconPath = <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />;
-            else if (link.href.includes('employees')) iconPath = <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />;
-            else if (link.href.includes('shipping')) iconPath = <path d="M5 18H3c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h3 M5 18a2 2 0 0 0 4 0 M9 18h6 M15 18a2 2 0 0 0 4 0 M19 18h2c1.1 0 2-.9 2-2v-4l-3-4h-5v10z M14 6h5l3 4v2h-8V6z" />;
-            else if (link.href.includes('content')) iconPath = <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8" />;
-            else if (link.href.includes('message-templates')) iconPath = <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />;
-            else if (link.href.includes('audit-logs')) iconPath = <path d="M2 12h4l2-9 5 18 3-9h6" />;
-
+            const Icon = ICONS[link.href] ?? LayoutDashboard;
+            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? 'page' : undefined}
-                className={`flex items-center gap-3 px-4 py-2.5 rounded hover:bg-[#2d3623] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B7935F] ${pathname === link.href || pathname.startsWith(`${link.href}/`) ? 'bg-[#2d3623] text-white ring-1 ring-[#B7935F]/50' : 'text-zinc-200 hover:text-white'} ${isCollapsed ? 'md:justify-center md:px-2' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent ${
+                  active ? 'bg-bg font-bold text-brand shadow-sm' : 'font-medium text-bg/85 hover:bg-white/10 hover:text-white'
+                } ${isCollapsed ? 'md:justify-center md:px-2' : ''}`}
                 title={link.label}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-                  {iconPath}
-                </svg>
+                <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
                 {!isCollapsed && <span>{link.label}</span>}
               </Link>
             );

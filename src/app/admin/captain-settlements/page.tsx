@@ -91,7 +91,7 @@ export default async function CaptainSettlementsPage() {
                 <input type="text" name="notes" className="w-full rounded border p-2" />
               </div>
 
-              <button type="submit" className="w-full rounded bg-zinc-900 px-4 py-2 text-white font-bold hover:bg-zinc-800">
+              <button type="submit" className="w-full rounded bg-brand px-4 py-2 text-white font-bold hover:bg-brand-hover">
                 تسجيل الدفعة
               </button>
             </form>

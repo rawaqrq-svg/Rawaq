@@ -107,7 +107,7 @@ export function BackupsClient({ initialData }: { initialData: BackupOverviewData
           <button
             onClick={handleManualBackup}
             disabled={isBackingUp}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#3F4832] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#323927] focus:outline-none focus:ring-2 focus:ring-[#B7935F] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50"
           >
             {isBackingUp ? (
               <>
@@ -181,7 +181,7 @@ export function BackupsClient({ initialData }: { initialData: BackupOverviewData
         <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
           <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">النسخ المحفوظة المعتمدة</span>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-[#3F4832]">{data.stats.retainedCount}</span>
+            <span className="text-2xl font-bold text-brand">{data.stats.retainedCount}</span>
             <span className="text-sm font-semibold text-zinc-500">/ {data.stats.maxRetention} نسختان كحد أقصى</span>
           </div>
           <span className="mt-1 block text-xs text-emerald-700">✓ سياسة الحذف التلقائي للأقدم نشطة</span>
@@ -298,7 +298,7 @@ export function BackupsClient({ initialData }: { initialData: BackupOverviewData
                 key={backup.backupId}
                 className={`rounded-xl border p-5 transition-all ${
                   backup.isLatest
-                    ? 'border-[#B7935F] bg-[#FAF8F5]/80 shadow-xs ring-1 ring-[#B7935F]/30'
+                    ? 'border-accent bg-bg/80 shadow-xs ring-1 ring-accent/30'
                     : 'border-zinc-200 bg-white'
                 }`}
               >
@@ -306,7 +306,7 @@ export function BackupsClient({ initialData }: { initialData: BackupOverviewData
                   <span
                     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
                       backup.isLatest
-                        ? 'bg-[#3F4832] text-[#F7F3EA]'
+                        ? 'bg-brand text-bg'
                         : 'bg-zinc-100 text-zinc-700'
                     }`}
                   >

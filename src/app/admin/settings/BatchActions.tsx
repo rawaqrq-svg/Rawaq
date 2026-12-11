@@ -19,7 +19,7 @@ export function BatchActions({ batchId, reference, secureToken, deleteAction, st
     {message && <p role="status" className="break-all text-xs text-zinc-700 bg-emerald-50 border border-emerald-200 p-1.5 rounded">{message}</p>}
     <div className="flex gap-2">
       <Link href={manifestPath} target="_blank" className="flex-1 rounded border bg-zinc-50 px-3 py-2 text-center text-sm font-semibold hover:bg-zinc-100">عرض الرابط</Link>
-      <button type="button" onClick={copyLink} className="flex-1 rounded border bg-[#3F4832] text-white px-3 py-2 text-sm font-semibold hover:bg-[#2e3524]">نسخ الرابط الرسمي</button>
+      <button type="button" onClick={copyLink} className="flex-1 rounded border bg-brand text-white px-3 py-2 text-sm font-semibold hover:bg-brand-hover">نسخ الرابط الرسمي</button>
     </div>
     {status !== 'COMPLETED' && status !== 'CANCELLED' && <button type="button" onClick={remove} className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">إلغاء الطلبية وإرجاع الطلبات</button>}
   </div>;

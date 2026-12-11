@@ -89,7 +89,7 @@ export default async function SuppliersPage() {
       <AdminSidebar employeeName={session.employee.name} roleName={session.employee.role.name} />
       <main className="min-w-0 max-w-full w-full flex-1 space-y-6 overflow-y-auto p-4 md:p-8">
         <header>
-          <h1 className="font-heading text-3xl font-bold text-[#3F4832]">المحلات والعروض</h1>
+          <h1 className="font-heading text-3xl font-bold text-brand">المحلات والعروض</h1>
           <p className="mt-1 text-sm text-zinc-600">
             إدارة بيانات المحلات، أصحاب المحلات، أرقام واتساب، ومواقع الخرائط لتسهيل التنسيق والتوصيل.
           </p>
@@ -102,7 +102,7 @@ export default async function SuppliersPage() {
             className="grid gap-3.5 rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs"
           >
             <div className="flex items-center gap-2 border-b border-zinc-100 pb-3">
-              <Store className="w-5 h-5 text-[#3F4832]" />
+              <Store className="w-5 h-5 text-brand" />
               <h2 className="font-extrabold text-base text-zinc-900">إضافة محل جديد</h2>
             </div>
 
@@ -115,7 +115,7 @@ export default async function SuppliersPage() {
                   minLength={2}
                   maxLength={120}
                   placeholder="مثال: متجر لافندر للعبايات"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -124,7 +124,7 @@ export default async function SuppliersPage() {
                 <input
                   name="ownerName"
                   placeholder="مثال: محمد العمري"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -135,7 +135,7 @@ export default async function SuppliersPage() {
                   required
                   placeholder="مثال: 0791234567"
                   dir="ltr"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs font-mono focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs font-mono focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -146,7 +146,7 @@ export default async function SuppliersPage() {
                   name="email"
                   placeholder="shop@example.com"
                   dir="ltr"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -156,7 +156,7 @@ export default async function SuppliersPage() {
                   name="mapLocationUrl"
                   placeholder="https://maps.google.com/?q=..."
                   dir="ltr"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs font-mono focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs font-mono focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -165,7 +165,7 @@ export default async function SuppliersPage() {
                 <input
                   name="address"
                   placeholder="عمان - الصويفية، شارع الوكالات، مجمع رقم 12"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -178,12 +178,12 @@ export default async function SuppliersPage() {
                   max="100"
                   defaultValue="0"
                   placeholder="نسبة الربح %"
-                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-[#3F4832] focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
                 />
               </div>
             </div>
 
-            <button className="justify-self-start rounded-xl bg-[#3F4832] hover:bg-[#2d3424] px-6 py-2.5 font-bold text-xs text-white transition shadow-xs">
+            <button className="justify-self-start rounded-xl bg-brand hover:bg-brand-hover px-6 py-2.5 font-bold text-xs text-white transition shadow-xs">
               حفظ المحل
             </button>
           </form>
@@ -400,7 +400,7 @@ export default async function SuppliersPage() {
                       />
                     </div>
                     <div className="sm:col-span-2 lg:col-span-4 flex items-center gap-2 pt-2">
-                      <button className="rounded-xl bg-zinc-900 hover:bg-black px-5 py-2 text-xs font-bold text-white transition">
+                      <button className="rounded-xl bg-brand hover:bg-black px-5 py-2 text-xs font-bold text-white transition">
                         حفظ تعديلات المحل
                       </button>
                       <DeleteSupplierButton supplierId={supplier.id} supplierName={supplier.name} />

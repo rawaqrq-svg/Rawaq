@@ -22,7 +22,7 @@ export default async function AdminShadesPage() {
       <main className="min-w-0 max-w-full flex-1 overflow-y-auto p-4 md:p-8 font-sans w-full max-w-full">
         <div className="flex justify-between items-center mb-8 border-b border-[var(--color-ivory-200)] pb-4">
           <div>
-            <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+            <h1 className="text-3xl font-bold font-heading text-brand">
               درجات الألوان (Shades)
             </h1>
             <p className="text-zinc-650 mt-1">إدارة درجات الألوان للمنتجات</p>
@@ -55,7 +55,7 @@ export default async function AdminShadesPage() {
                       </td>
                       <td className="px-6 py-4 font-bold text-zinc-900">{shade.name}</td>
                       <td className="px-6 py-4 font-mono text-sm uppercase">{shade.hexCode || '-'}</td>
-                      <td className="px-6 py-4 text-center font-bold text-[#2d3623]">
+                      <td className="px-6 py-4 text-center font-bold text-brand-hover">
                         {shade._count.variants}
                       </td>
                       <td className="px-6 py-4">

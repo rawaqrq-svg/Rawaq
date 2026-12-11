@@ -21,7 +21,7 @@ type RuleValues = {
 };
 
 const initialState = { status: 'idle' as const, message: '' };
-const inputClass = 'min-h-11 rounded-xl border border-[#E9DDCC] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#3F4832] focus:ring-2 focus:ring-[#3F4832]/15';
+const inputClass = 'min-h-11 rounded-xl border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15';
 
 function saudiDate(value?: string | null) {
   if (!value) return '';
@@ -44,7 +44,7 @@ export function RewardRuleForm({ variants, initial = {}, compact = false }: {
   const defaultDate = (value?: string | null) => value ? saudiDate(value) : '';
   const fieldLabel = compact ? 'grid gap-1 text-xs font-semibold' : 'grid gap-1.5 text-sm font-semibold';
 
-  return <form action={formAction} className={`grid gap-4 ${compact ? 'border-t border-[#E9DDCC] p-4 sm:grid-cols-2 md:p-5' : ''}`}>
+  return <form action={formAction} className={`grid gap-4 ${compact ? 'border-t border-line p-4 sm:grid-cols-2 md:p-5' : ''}`}>
     {initial.id && <input type="hidden" name="id" value={initial.id} />}
     <label className={fieldLabel}>اسم المكافأة
       <input name="name" required minLength={2} maxLength={100} defaultValue={initial.name ?? ''} placeholder="مثال: هدية بُقجة مع الطلبات الكبيرة" className={inputClass} />
@@ -83,7 +83,7 @@ export function RewardRuleForm({ variants, initial = {}, compact = false }: {
     {rewardType === 'FREE_PRODUCT' && <RewardGiftPicker variants={variants} initialIds={initialGiftIds} initialMode={initialMode} />}
 
     <div className={`${compact ? 'sm:col-span-2' : ''} flex flex-wrap items-center gap-3`}>
-      <button disabled={pending} className="min-h-11 rounded-xl bg-[#3F4832] px-5 py-3 font-bold text-white transition hover:bg-[#2B3422] disabled:cursor-wait disabled:opacity-60">
+      <button disabled={pending} className="min-h-11 rounded-xl bg-brand px-5 py-3 font-bold text-white transition hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60">
         {pending ? 'جارٍ الحفظ…' : initial.id ? 'حفظ التعديلات' : 'حفظ المكافأة'}
       </button>
       {initial.id && <button type="submit" formAction={toggleRewardRule.bind(null, initial.id, !initial.isActive)} className="min-h-11 rounded-xl border border-zinc-300 px-4 py-2.5 font-bold">{initial.isActive ? 'إيقاف المكافأة' : 'تفعيل المكافأة'}</button>}

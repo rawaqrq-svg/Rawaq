@@ -47,7 +47,7 @@ export default async function AdminCategoriesPage() {
               <span className="text-zinc-300">/</span>
               <span className="text-sm font-bold text-zinc-700">شجرة الأقسام والأنواع</span>
             </div>
-            <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+            <h1 className="text-3xl font-bold font-heading text-brand">
               إدارة شجرة الأقسام والأنواع (3 مستويات)
             </h1>
             <p className="text-zinc-500 text-xs mt-1">
@@ -58,7 +58,7 @@ export default async function AdminCategoriesPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/admin/products/new"
-              className="px-5 py-2.5 rounded-xl bg-[#3F4832] text-white text-xs font-bold shadow-sm hover:bg-[#2d3623] transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-bold shadow-sm hover:bg-brand-hover transition-colors"
             >
               + إضافة منتج جديد
             </Link>

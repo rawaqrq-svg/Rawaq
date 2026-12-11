@@ -30,7 +30,7 @@ export default async function AdminBrandsPage() {
       <main className="min-w-0 max-w-full flex-1 overflow-y-auto p-4 md:p-8 font-sans w-full max-w-full">
         <div className="flex justify-between items-center mb-8 border-b border-[var(--color-ivory-200)] pb-4">
           <div>
-            <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+            <h1 className="text-3xl font-bold font-heading text-brand">
               الماركات (Brands)
             </h1>
             <p className="text-zinc-650 mt-1">إدارة الماركات التجارية للمنتجات</p>
@@ -67,7 +67,7 @@ export default async function AdminBrandsPage() {
                         {!brand.isVisible && <span className="text-[10px] text-red-500 bg-red-50 px-1 rounded ml-2">مخفية</span>}
                       </td>
                       <td className="px-6 py-4 font-mono text-sm">{brand.slug}</td>
-                      <td className="px-6 py-4 text-center font-bold text-[#2d3623]">
+                      <td className="px-6 py-4 text-center font-bold text-brand-hover">
                         {brand._count.products}
                       </td>
                       <td className="px-6 py-4 text-left">

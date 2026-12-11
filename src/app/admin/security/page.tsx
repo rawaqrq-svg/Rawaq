@@ -18,7 +18,7 @@ export default async function AdminPage() {
       {/* Main Content Area */}
       <main className="min-w-0 max-w-full flex-1 overflow-y-auto p-4 md:p-8 font-sans w-full">
         <div className="bg-white rounded-xl shadow-sm border border-zinc-100 p-6 md:p-8">
-          <h1 className="text-xl md:text-2xl font-bold text-[#3F4832] mb-4 border-b border-zinc-100 pb-4">
+          <h1 className="text-xl md:text-2xl font-bold text-brand mb-4 border-b border-zinc-100 pb-4">
             لوحة التحكم / الأمان وتسجيل الدخول (Security)
           </h1>
           <p className="text-zinc-500 mb-6 text-sm md:text-base">

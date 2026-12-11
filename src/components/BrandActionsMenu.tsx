@@ -166,7 +166,7 @@ export function BrandActionsMenu({
                     type="checkbox" 
                     checked={editIsVisible}
                     onChange={e => setEditIsVisible(e.target.checked)}
-                    className="w-4 h-4 text-[#3F4832]"
+                    className="w-4 h-4 text-brand"
                   />
                   <span className="text-sm font-bold text-zinc-700">مرئية للعملاء</span>
                 </label>
@@ -237,7 +237,7 @@ export function BrandActionsMenu({
               <button 
                 onClick={handleUpdate}
                 disabled={isPending}
-                className="px-4 py-2 bg-[#3F4832] text-white rounded-md hover:bg-zinc-800 transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-brand text-white rounded-md hover:bg-brand-hover transition-colors disabled:opacity-50"
               >
                 {isPending ? 'جاري الحفظ...' : 'حفظ التعديلات'}
               </button>
@@ -262,7 +262,7 @@ export function BrandActionsMenu({
                   name="deleteOption" 
                   checked={!deleteWithProducts}
                   onChange={() => setDeleteWithProducts(false)}
-                  className="mt-1 accent-[#3F4832]"
+                  className="mt-1 accent-brand"
                 />
                 <div>
                   <span className="block font-bold text-sm">الاحتفاظ بالمنتجات (موصى به)</span>

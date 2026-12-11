@@ -220,7 +220,7 @@ export default async function AdminEmployeesPage({
         {/* Header */}
         <div className="flex justify-between items-center mb-6 border-b border-[var(--color-ivory-200)] pb-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold font-heading text-[#3F4832]">
+            <h1 className="text-2xl md:text-3xl font-bold font-heading text-brand">
               {action === 'new' ? 'إضافة موظف جديد' : action === 'edit' ? 'تعديل بيانات الموظف' : 'إدارة الموظفين والصلاحيات'}
             </h1>
             <p className="text-zinc-650 text-xs md:text-sm mt-1">التحكم بحسابات الموظفين وصلاحياتهم المباشرة</p>
@@ -228,7 +228,7 @@ export default async function AdminEmployeesPage({
           {!action && (
             <Link
               href="/admin/employees?action=new"
-              className="bg-[#2d3623] text-white text-xs md:text-sm px-4 py-2 rounded font-bold hover:bg-[#3F4832] transition-colors"
+              className="bg-brand-hover text-white text-xs md:text-sm px-4 py-2 rounded font-bold hover:bg-brand transition-colors"
             >
               + إضافة موظف
             </Link>
@@ -248,7 +248,7 @@ export default async function AdminEmployeesPage({
                   name="name"
                   required
                   defaultValue={editEmployee?.name || ''}
-                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none focus:border-[#2d3623]"
+                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none focus:border-brand-hover"
                 />
               </div>
 
@@ -259,7 +259,7 @@ export default async function AdminEmployeesPage({
                   name="email"
                   required
                   defaultValue={editEmployee?.email || ''}
-                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none focus:border-[#2d3623]"
+                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none focus:border-brand-hover"
                 />
               </div>
 
@@ -271,7 +271,7 @@ export default async function AdminEmployeesPage({
                   type="text"
                   name="password"
                   placeholder={action === 'new' ? 'أدخل كلمة مرور قوية (أو اتركها فارغة لتوليدها تلقائياً)' : 'اتركه فارغاً لعدم التغيير'}
-                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none focus:border-[#2d3623]"
+                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none focus:border-brand-hover"
                 />
                 <p className="mt-1 text-xs text-zinc-500">
                   {action === 'new' ? 'يمكنك تحديد كلمة مرور مخصصة أو تركها لتوليد كلمة مرور عشوائية آمنة.' : 'أدخل 6 خانات على الأقل لتغيير كلمة المرور.'}
@@ -291,7 +291,7 @@ export default async function AdminEmployeesPage({
                   name="isActive"
                   required
                   defaultValue={editEmployee ? String(editEmployee.isActive) : 'true'}
-                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none bg-white focus:border-[#2d3623]"
+                  className="w-full border border-zinc-200 rounded px-3 py-2 text-sm outline-none bg-white focus:border-brand-hover"
                 >
                   <option value="true">نشط</option>
                   <option value="false">معطل / موقف</option>
@@ -308,7 +308,7 @@ export default async function AdminEmployeesPage({
               </Link>
               <button
                 type="submit"
-                className="bg-[#2d3623] text-white text-xs md:text-sm px-5 py-2 rounded font-bold hover:bg-[#3F4832] transition-colors"
+                className="bg-brand-hover text-white text-xs md:text-sm px-5 py-2 rounded font-bold hover:bg-brand transition-colors"
               >
                 حفظ التغييرات
               </button>
@@ -333,7 +333,7 @@ export default async function AdminEmployeesPage({
                 </div>
 
                 <div className="flex flex-wrap gap-2 text-xs pt-1">
-                  <span className="bg-[var(--color-ivory-200)] px-2 py-0.5 rounded font-bold text-[#3F4832]">
+                  <span className="bg-[var(--color-ivory-200)] px-2 py-0.5 rounded font-bold text-brand">
                     الدور: {emp.role.name === 'Admin' ? 'أدمن رئيسي' : emp.role.name === 'Cashier' ? 'كاشير' : emp.role.name}
                   </span>
                   
@@ -382,7 +382,7 @@ export default async function AdminEmployeesPage({
                   )}
                   <Link
                     href={`/admin/employees?action=edit&id=${emp.id}`}
-                    className="text-xs text-[#2d3623] bg-[var(--color-ivory-200)] hover:bg-[var(--color-champagne-200)] px-4 py-1.5 rounded font-bold transition-colors border border-[var(--color-ivory-300,#e5e0d3)]"
+                    className="text-xs text-brand-hover bg-[var(--color-ivory-200)] hover:bg-[var(--color-champagne-200)] px-4 py-1.5 rounded font-bold transition-colors border border-[var(--color-ivory-300,#e5e0d3)]"
                   >
                     تعديل
                   </Link>

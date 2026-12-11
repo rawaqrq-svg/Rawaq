@@ -23,7 +23,7 @@ export default async function AdminCustomersPage() {
       <main className="min-w-0 max-w-full flex-1 overflow-y-auto p-4 md:p-8 font-sans w-full max-w-full">
         <div className="flex justify-between items-center mb-8 border-b border-[var(--color-ivory-200)] pb-4">
           <div>
-            <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+            <h1 className="text-3xl font-bold font-heading text-brand">
               العملاء (CRM)
             </h1>
             <p className="text-zinc-650 mt-1">إدارة بيانات العملاء، الحسابات، وتتبع نقاط الولاء والطلبات</p>
@@ -57,10 +57,10 @@ export default async function AdminCustomersPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <span className="font-bold text-[#2d3623]">{c._count.orders}</span> / <span className="text-zinc-500">{c._count.sales}</span>
+                      <span className="font-bold text-brand-hover">{c._count.orders}</span> / <span className="text-zinc-500">{c._count.sales}</span>
                     </td>
                     <td className="px-6 py-4 text-left">
-                      <Link href={`/admin/customers/${c.id}`} className="inline-flex items-center justify-center px-4 py-2 bg-zinc-900 text-white rounded hover:bg-zinc-800 transition-colors text-sm font-bold">
+                      <Link href={`/admin/customers/${c.id}`} className="inline-flex items-center justify-center px-4 py-2 bg-brand text-white rounded hover:bg-brand-hover transition-colors text-sm font-bold">
                         الملف الشخصي
                       </Link>
                     </td>

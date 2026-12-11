@@ -473,7 +473,7 @@ export default function ProfitsClientTabs({
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[#3F4832]/10 text-[#3F4832] flex items-center justify-center font-bold">
+            <span className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center font-bold">
               <PieChart className="w-4 h-4" />
             </span>
             <h1 className="text-lg sm:text-xl font-black text-stone-900">
@@ -499,7 +499,7 @@ export default function ProfitsClientTabs({
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[#3F4832]/10 text-[#3F4832] flex items-center justify-center font-bold shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center font-bold shrink-0">
               <Calendar className="w-4 h-4" />
             </span>
             <div>
@@ -518,7 +518,7 @@ export default function ProfitsClientTabs({
               onClick={() => handlePresetSelect('all')}
               className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap shrink-0 min-h-[34px] ${
                 activePreset === 'all'
-                  ? 'bg-[#3F4832] text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -528,7 +528,7 @@ export default function ProfitsClientTabs({
               onClick={() => handlePresetSelect('today')}
               className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap shrink-0 min-h-[34px] ${
                 activePreset === 'today'
-                  ? 'bg-[#3F4832] text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -538,7 +538,7 @@ export default function ProfitsClientTabs({
               onClick={() => handlePresetSelect('week')}
               className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap shrink-0 min-h-[34px] ${
                 activePreset === 'week'
-                  ? 'bg-[#3F4832] text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -548,7 +548,7 @@ export default function ProfitsClientTabs({
               onClick={() => handlePresetSelect('month')}
               className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap shrink-0 min-h-[34px] ${
                 activePreset === 'month'
-                  ? 'bg-[#3F4832] text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -558,7 +558,7 @@ export default function ProfitsClientTabs({
               onClick={() => handlePresetSelect('last30')}
               className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap shrink-0 min-h-[34px] ${
                 activePreset === 'last30'
-                  ? 'bg-[#3F4832] text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -578,7 +578,7 @@ export default function ProfitsClientTabs({
                 setFromDate(e.target.value);
                 setActivePreset('custom');
               }}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#3F4832]"
+              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-brand"
             />
           </div>
 
@@ -591,7 +591,7 @@ export default function ProfitsClientTabs({
                 setToDate(e.target.value);
                 setActivePreset('custom');
               }}
-              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#3F4832]"
+              className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-brand"
             />
           </div>
 
@@ -599,7 +599,7 @@ export default function ProfitsClientTabs({
             <button
               onClick={() => applyDateFilter(fromDate, toDate)}
               disabled={isPending}
-              className="flex-1 sm:flex-initial px-4 py-2.5 sm:py-2 rounded-xl bg-[#3F4832] hover:bg-[#2f3625] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50 min-h-[42px] sm:min-h-0"
+              className="flex-1 sm:flex-initial px-4 py-2.5 sm:py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50 min-h-[42px] sm:min-h-0"
             >
               <Filter className="w-3.5 h-3.5" />
               <span>{isPending ? 'جاري التحديث...' : 'تطبيق الفلترة'}</span>
@@ -621,7 +621,7 @@ export default function ProfitsClientTabs({
 
         {/* Active Filter Indicator Badge */}
         {(fromDate || toDate) && (
-          <div className="flex items-center gap-2 text-xs text-[#3F4832] bg-[#3F4832]/5 border border-[#3F4832]/10 rounded-xl px-3 py-1.5">
+          <div className="flex items-center gap-2 text-xs text-brand bg-brand/5 border border-brand/10 rounded-xl px-3 py-1.5">
             <span className="font-bold">الفترة المعروضة حالياً:</span>
             <span>
               {fromDate ? `من ${fromDate}` : 'من البداية'} {toDate ? `إلى ${toDate}` : 'حتى الآن'}
@@ -711,7 +711,7 @@ export default function ProfitsClientTabs({
           onClick={() => switchTab('OVERVIEW')}
           className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[38px] ${
             activeTab === 'OVERVIEW'
-              ? 'bg-[#3F4832] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'text-stone-600 hover:bg-stone-100 bg-white sm:bg-transparent border border-stone-200 sm:border-transparent'
           }`}
         >
@@ -723,7 +723,7 @@ export default function ProfitsClientTabs({
           onClick={() => switchTab('PAYROLL')}
           className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[38px] ${
             activeTab === 'PAYROLL'
-              ? 'bg-[#3F4832] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'text-stone-600 hover:bg-stone-100 bg-white sm:bg-transparent border border-stone-200 sm:border-transparent'
           }`}
         >
@@ -740,7 +740,7 @@ export default function ProfitsClientTabs({
           onClick={() => switchTab('PARTNERS')}
           className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[38px] ${
             activeTab === 'PARTNERS'
-              ? 'bg-[#3F4832] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'text-stone-600 hover:bg-stone-100 bg-white sm:bg-transparent border border-stone-200 sm:border-transparent'
           }`}
         >
@@ -752,7 +752,7 @@ export default function ProfitsClientTabs({
           onClick={() => switchTab('LEDGER')}
           className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[38px] ${
             activeTab === 'LEDGER'
-              ? 'bg-[#3F4832] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'text-stone-600 hover:bg-stone-100 bg-white sm:bg-transparent border border-stone-200 sm:border-transparent'
           }`}
         >
@@ -769,7 +769,7 @@ export default function ProfitsClientTabs({
           {/* Financial Breakdown Card */}
           <div className="lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-xs space-y-4">
             <h3 className="font-extrabold text-sm text-stone-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#3F4832]" />
+              <TrendingUp className="w-4 h-4 text-brand" />
               <span>مخطط شلال الأرباح والتدفق المحاسبي</span>
             </h3>
 
@@ -853,7 +853,7 @@ export default function ProfitsClientTabs({
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-stone-900 to-[#3F4832] text-white font-extrabold">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-stone-900 to-brand text-white font-extrabold">
                 <div>
                   <span className="block text-sm">الأرباح النهائية المقترحة للتوزيع</span>
                   <span className="text-[10px] text-stone-300 font-normal">
@@ -1186,7 +1186,7 @@ export default function ProfitsClientTabs({
                       });
                       setPartnerAmountInput((partner.remainingDueFils / 1000).toFixed(3));
                     }}
-                    className="w-full py-3 sm:py-2.5 rounded-xl bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-xs min-h-[44px]"
+                    className="w-full py-3 sm:py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-xs min-h-[44px]"
                   >
                     <Wallet className="w-4 h-4" />
                     <span>تسجيل تحويل / صرف للشريك ({filsToDisplay(partner.remainingDueFils)})</span>
@@ -1208,7 +1208,7 @@ export default function ProfitsClientTabs({
         <div className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 border-b border-stone-100 pb-3">
             <h3 className="font-extrabold text-sm text-stone-900 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#3F4832]" />
+              <FileText className="w-4 h-4 text-brand" />
               <span>سجل جميع الحركات المالية</span>
             </h3>
             <span className="text-[11px] sm:text-xs text-stone-400 font-mono">
@@ -1230,7 +1230,7 @@ export default function ProfitsClientTabs({
           </form>}
           <form onSubmit={async e => { e.preventDefault(); const result = await recordCashDepositAction(Math.round(Number(depositInput) * 1000), undefined, depositRequestKey); if (result.success) { setDepositInput(''); setDepositRequestKey(globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`); window.location.reload(); } else alert(result.error); }} className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 flex flex-col sm:flex-row gap-3 sm:items-end">
             <div className="flex-1"><label htmlFor="cashDeposit" className="block text-xs font-bold text-stone-800 mb-1">إيداع نقد الصندوق في البنك (د.أ)</label><input id="cashDeposit" type="number" min="0.001" step="0.001" required value={depositInput} onChange={e => setDepositInput(e.target.value)} className="w-full rounded-xl border border-stone-300 p-2.5 text-sm" /></div>
-            <button className="rounded-xl bg-[#3F4832] text-white px-4 py-2.5 text-xs font-bold">تسجيل الإيداع ونقل الرصيد للبنك</button>
+            <button className="rounded-xl bg-brand text-white px-4 py-2.5 text-xs font-bold">تسجيل الإيداع ونقل الرصيد للبنك</button>
           </form>
           <form method="get" action="/admin/profits" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 rounded-2xl bg-stone-50 border border-stone-200 p-3">
             <input type="hidden" name="tab" value="ledger" />
@@ -1344,7 +1344,7 @@ export default function ProfitsClientTabs({
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div>
                 <h3 className="flex items-center gap-2 text-sm font-extrabold text-stone-900">
-                  <Settings className="h-5 w-5 text-[#3F4832]" />
+                  <Settings className="h-5 w-5 text-brand" />
                   إعدادات احتساب الأرباح
                 </h3>
                 <p className="mt-1 text-[11px] text-stone-500">هذه القيم محفوظة في قاعدة البيانات وتؤثر على الحسابات الجديدة.</p>
@@ -1364,7 +1364,7 @@ export default function ProfitsClientTabs({
                   step="0.1"
                   value={reservePercentageInput}
                   onChange={(event) => setReservePercentageInput(event.target.value)}
-                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-[#3F4832]"
+                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-brand"
                 />
               </label>
               <label className="space-y-1 text-xs font-bold text-stone-700">
@@ -1375,7 +1375,7 @@ export default function ProfitsClientTabs({
                   step="0.001"
                   value={defaultCourierCostInput}
                   onChange={(event) => setDefaultCourierCostInput(event.target.value)}
-                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-[#3F4832]"
+                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-brand"
                 />
               </label>
               <label className="space-y-1 text-xs font-bold text-stone-700">
@@ -1386,7 +1386,7 @@ export default function ProfitsClientTabs({
                   step="0.001"
                   value={defaultEmployeeWeeklyRateInput}
                   onChange={(event) => setDefaultEmployeeWeeklyRateInput(event.target.value)}
-                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-[#3F4832]"
+                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-brand"
                 />
               </label>
               <label className="space-y-1 text-xs font-bold text-stone-700">
@@ -1398,14 +1398,14 @@ export default function ProfitsClientTabs({
                   step="1"
                   value={defaultEmployeeWeeklyHoursInput}
                   onChange={(event) => setDefaultEmployeeWeeklyHoursInput(event.target.value)}
-                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-[#3F4832]"
+                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 font-mono text-sm font-normal text-stone-900 outline-none focus:border-brand"
                 />
               </label>
             </div>
 
             <div className="flex flex-col-reverse gap-2 border-t border-stone-100 pt-3 sm:flex-row sm:justify-end">
               <button type="button" onClick={() => setProfitSettingsModal(false)} className="rounded-xl bg-stone-100 px-4 py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-200">إلغاء</button>
-              <button type="button" onClick={handleSaveProfitSettings} disabled={isPending} className="rounded-xl bg-[#3F4832] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#2d3424] disabled:opacity-50">
+              <button type="button" onClick={handleSaveProfitSettings} disabled={isPending} className="rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-hover disabled:opacity-50">
                 {isPending ? 'جاري الحفظ...' : 'حفظ إعدادات الأرباح'}
               </button>
             </div>
@@ -1729,7 +1729,7 @@ export default function ProfitsClientTabs({
                 <button
                   onClick={handleSaveAgreement}
                   disabled={isPending}
-                  className="w-full sm:flex-1 py-2.5 rounded-xl bg-[#3F4832] hover:bg-[#2d3424] text-white font-bold transition flex items-center justify-center gap-2 text-xs min-h-[42px] sm:min-h-0"
+                  className="w-full sm:flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold transition flex items-center justify-center gap-2 text-xs min-h-[42px] sm:min-h-0"
                 >
                   {isPending ? 'جاري الحفظ...' : 'حفظ الاتفاقية وتحديث الراتب'}
                 </button>

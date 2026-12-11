@@ -152,7 +152,7 @@ export default function CreatePOForm({ suppliers }: { suppliers: Supplier[] }) {
           <button 
             type="submit" 
             disabled={loading}
-            className="rounded bg-[#3F4832] px-6 py-2 font-bold text-white disabled:opacity-50"
+            className="rounded bg-brand px-6 py-2 font-bold text-white disabled:opacity-50"
           >
             {loading ? 'جاري الحفظ...' : 'إنشاء أمر الشراء'}
           </button>

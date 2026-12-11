@@ -36,7 +36,7 @@ export default async function PurchaseOrderDetailsPage({ params }: { params: Pro
       <main className="min-w-0 max-w-full w-full flex-1 space-y-6 overflow-y-auto p-4 md:p-8">
         <header>
           <div className="flex items-center gap-4">
-            <h1 className="font-heading text-3xl font-bold text-[#3F4832]">تفاصيل أمر الشراء</h1>
+            <h1 className="font-heading text-3xl font-bold text-brand">تفاصيل أمر الشراء</h1>
             <span className={`px-3 py-1 rounded-full text-sm font-bold ${
               po.status === 'DRAFT' ? 'bg-gray-200 text-gray-800' :
               po.status === 'SENT' ? 'bg-blue-200 text-blue-800' :
@@ -81,7 +81,7 @@ export default async function PurchaseOrderDetailsPage({ params }: { params: Pro
                   <tfoot className="border-t font-bold">
                     <tr>
                       <td colSpan={4} className="py-3">المجموع الكلي:</td>
-                      <td className="py-3 text-[#3F4832] text-lg">{(po.totalAmount / 1000).toFixed(3)} د.أ</td>
+                      <td className="py-3 text-brand text-lg">{(po.totalAmount / 1000).toFixed(3)} د.أ</td>
                     </tr>
                   </tfoot>
                 </table>

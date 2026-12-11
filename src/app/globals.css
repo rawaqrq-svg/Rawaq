@@ -1217,3 +1217,74 @@ textarea {
     line-height: 1.3;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ADMIN — Buqja theme
+   The admin screens use Tailwind's default palettes; re-pointing those
+   variables recolours every page. On <body> so modals and portals match.
+   ═══════════════════════════════════════════════════════════ */
+body:has(.buqja-admin) {
+  --font-sans: var(--font-body);
+  background-color: var(--color-bg);
+
+  /* Neutrals: warm instead of grey */
+  --color-zinc-50: #FAF5EC;  --color-stone-50: #FAF5EC;  --color-gray-50: #FAF5EC;  --color-neutral-50: #FAF5EC;  --color-slate-50: #FAF5EC;
+  --color-zinc-100: #F3EADB; --color-stone-100: #F3EADB; --color-gray-100: #F3EADB; --color-neutral-100: #F3EADB; --color-slate-100: #F3EADB;
+  --color-zinc-200: #E8DAC3; --color-stone-200: #E8DAC3; --color-gray-200: #E8DAC3; --color-neutral-200: #E8DAC3; --color-slate-200: #E8DAC3;
+  --color-zinc-300: #D5C1A2; --color-stone-300: #D5C1A2; --color-gray-300: #D5C1A2; --color-neutral-300: #D5C1A2; --color-slate-300: #D5C1A2;
+  --color-zinc-400: #9C8877; --color-stone-400: #9C8877; --color-gray-400: #9C8877; --color-neutral-400: #9C8877; --color-slate-400: #9C8877;
+  --color-zinc-500: #7A685B; --color-stone-500: #7A685B; --color-gray-500: #7A685B; --color-neutral-500: #7A685B; --color-slate-500: #7A685B;
+  --color-zinc-600: #6B5A50; --color-stone-600: #6B5A50; --color-gray-600: #6B5A50; --color-neutral-600: #6B5A50; --color-slate-600: #6B5A50;
+  --color-zinc-700: #503F35; --color-stone-700: #503F35; --color-gray-700: #503F35; --color-neutral-700: #503F35; --color-slate-700: #503F35;
+  --color-zinc-800: #3B2A22; --color-stone-800: #3B2A22; --color-gray-800: #3B2A22; --color-neutral-800: #3B2A22; --color-slate-800: #3B2A22;
+  --color-zinc-900: #2B1D17; --color-stone-900: #2B1D17; --color-gray-900: #2B1D17; --color-neutral-900: #2B1D17; --color-slate-900: #2B1D17;
+  --color-zinc-950: #1A100C; --color-stone-950: #1A100C; --color-gray-950: #1A100C; --color-neutral-950: #1A100C; --color-slate-950: #1A100C;
+
+  /* Success: brand olive */
+  --color-emerald-50: #F4F6EC;  --color-green-50: #F4F6EC;  --color-teal-50: #F4F6EC;
+  --color-emerald-100: #E4E8D8; --color-green-100: #E4E8D8; --color-teal-100: #E4E8D8;
+  --color-emerald-200: #CDD5B6; --color-green-200: #CDD5B6; --color-teal-200: #CDD5B6;
+  --color-emerald-300: #AEBB8B; --color-green-300: #AEBB8B; --color-teal-300: #AEBB8B;
+  --color-emerald-400: #8A9A60; --color-green-400: #8A9A60; --color-teal-400: #8A9A60;
+  --color-emerald-500: #6C7C42; --color-green-500: #6C7C42; --color-teal-500: #6C7C42;
+  --color-emerald-600: #5C6B37; --color-green-600: #5C6B37; --color-teal-600: #5C6B37;
+  --color-emerald-700: #4F5D2F; --color-green-700: #4F5D2F; --color-teal-700: #4F5D2F;
+  --color-emerald-800: #3F4A26; --color-green-800: #3F4A26; --color-teal-800: #3F4A26;
+  --color-emerald-900: #333C1F; --color-green-900: #333C1F; --color-teal-900: #333C1F;
+  --color-emerald-950: #1E240F; --color-green-950: #1E240F; --color-teal-950: #1E240F;
+
+  /* Waiting / warning: saffron */
+  --color-amber-50: #FDF6E8;
+  --color-amber-100: #F9EACB;
+  --color-amber-200: #F3D596;
+  --color-amber-300: #EBBD63;
+  --color-amber-400: #E0A43A;
+  --color-amber-500: #CC8F27;
+  --color-amber-600: #A06B18;
+  --color-amber-700: #855918;
+  --color-amber-800: #6B4715;
+  --color-amber-900: #573A13;
+  --color-amber-950: #321F08;
+}
+
+body:has(.buqja-admin) h2,
+body:has(.buqja-admin) h3 {
+  font-family: var(--font-body);
+}
+
+body:has(.buqja-admin) :focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+body:has(.buqja-admin) :is(input, select, textarea):focus {
+  border-color: var(--color-brand);
+}
+
+/* Tailwind v4 draws an uncoloured `border` in the text colour. In the base
+   layer so any border-* utility still wins. */
+@layer base {
+  body:has(.buqja-admin) * {
+    border-color: var(--color-line);
+  }
+}

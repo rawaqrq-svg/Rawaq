@@ -158,7 +158,7 @@ export default async function AdminProductEditPage({
             <span className="text-zinc-300">/</span>
             <span className="text-sm font-bold text-zinc-700">تعديل المنتج</span>
           </div>
-          <h1 className="text-3xl font-bold font-heading text-[#3F4832]">
+          <h1 className="text-3xl font-bold font-heading text-brand">
             تعديل: {product.nameAr}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">
@@ -190,7 +190,7 @@ export default async function AdminProductEditPage({
                 المورد والكلفة ونسبة المشاركة تُحفظ مع كل طلب. حالة التوفر تُدار يدوياً من كل درجة أعلاه.
               </p>
             </div>
-            <Link className="text-sm underline text-[#3F4832] font-semibold" href="/admin/suppliers">
+            <Link className="text-sm underline text-brand font-semibold" href="/admin/suppliers">
               إدارة الموردين
             </Link>
           </div>
@@ -238,7 +238,7 @@ export default async function AdminProductEditPage({
             </div>
             <Link
               href={`/admin/logs?type=products&entityId=${product.id}`}
-              className="text-sm font-semibold underline text-[#3F4832]"
+              className="text-sm font-semibold underline text-brand"
             >
               عرض كل السجل
             </Link>

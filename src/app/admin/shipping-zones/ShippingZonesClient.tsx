@@ -33,7 +33,7 @@ export default function ShippingZonesClient({ initialZones }: { initialZones: Zo
         {!isAdding && !editingZone && (
           <div className="flex flex-wrap items-center gap-2"><Link href="/admin/settings/delivery-pricing" className="rounded-xl border border-emerald-800 px-4 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-50">إدارة تعرفة الشركات حسب عدد المحلات</Link><button
             onClick={() => setIsAdding(true)}
-            className="rounded-xl bg-zinc-900 hover:bg-zinc-800 px-4 py-2 text-white font-bold text-xs transition"
+            className="rounded-xl bg-brand hover:bg-brand-hover px-4 py-2 text-white font-bold text-xs transition"
           >
             + إضافة منطقة
           </button>

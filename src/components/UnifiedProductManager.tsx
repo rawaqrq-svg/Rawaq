@@ -723,7 +723,7 @@ export function UnifiedProductManager({
           <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-zinc-100 p-6 md:p-8 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-6 border-b border-zinc-100">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#3F4832] bg-[#3F4832]/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand bg-brand/10 px-3 py-1 rounded-full">
                   الخطوة 0: اختيار نوع المنتج
                 </span>
                 <h2 className="text-2xl font-bold font-heading text-zinc-900 mt-2">ماذا تريد أن تضيف إلى متجر بُقجة؟</h2>
@@ -753,12 +753,12 @@ export function UnifiedProductManager({
                     onClick={() => requestTemplateChange(tmpl.id)}
                     className={`flex flex-col items-center justify-center text-center p-5 rounded-2xl border-2 transition-all group ${
                       isSelected
-                        ? 'border-[#3F4832] bg-[#3F4832]/5 shadow-md shadow-[#3F4832]/10 scale-[1.02]'
-                        : 'border-zinc-200 hover:border-[#3F4832]/40 hover:bg-zinc-50/80'
+                        ? 'border-brand bg-brand/5 shadow-md shadow-brand/10 scale-[1.02]'
+                        : 'border-zinc-200 hover:border-brand/40 hover:bg-zinc-50/80'
                     }`}
                   >
                     <span className="text-3xl mb-3 transform group-hover:scale-110 transition-transform">{icon}</span>
-                    <span className="font-bold text-sm text-zinc-900 group-hover:text-[#3F4832]">{tmpl.nameAr}</span>
+                    <span className="font-bold text-sm text-zinc-900 group-hover:text-brand">{tmpl.nameAr}</span>
                     <span className="text-[10px] text-zinc-400 mt-0.5">{tmpl.nameEn || tmpl.code}</span>
                     <span className="mt-2 text-[10px] bg-zinc-100 group-hover:bg-zinc-200 text-zinc-600 px-2 py-0.5 rounded-full">
                       {tmpl.fields.length} حقول تخصصية
@@ -821,7 +821,7 @@ export function UnifiedProductManager({
         {/* Banner: Template Info & Switcher */}
         <div className="bg-white rounded-3xl p-5 border border-zinc-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#3F4832]/10 text-[#3F4832] flex items-center justify-center text-2xl">
+            <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center text-2xl">
               {activeTemplate ? (TEMPLATE_ICONS[activeTemplate.code] || '✨') : '📦'}
             </div>
             <div>
@@ -848,7 +848,7 @@ export function UnifiedProductManager({
             <button
               type="button"
               onClick={() => setShowTemplateSelector(true)}
-              className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 hover:bg-[#3F4832]/20 px-4 py-2 rounded-xl transition-colors"
+              className="text-xs font-bold text-brand bg-brand/10 hover:bg-brand/20 px-4 py-2 rounded-xl transition-colors"
             >
               🔄 تغيير نوع المنتج
             </button>
@@ -903,7 +903,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="مثال: عطر بُقجة الملكي، عباية حرير مطرزة"
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none"
               />
             </div>
 
@@ -917,7 +917,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="Example: Buqja Royal Oud Eau De Parfum"
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none"
                 dir="ltr"
               />
             </div>
@@ -930,7 +930,7 @@ export function UnifiedProductManager({
                   <span className="text-red-500">*</span>
                 </label>
                 {categoryBreadcrumbs.length > 0 && (
-                  <div className="text-[11px] font-bold text-[#3F4832] bg-white px-3 py-1 rounded-full border border-[#3F4832]/20 flex items-center gap-1.5 shadow-sm">
+                  <div className="text-[11px] font-bold text-brand bg-white px-3 py-1 rounded-full border border-brand/20 flex items-center gap-1.5 shadow-sm">
                     <span className="text-zinc-400">المسار:</span>
                     {categoryBreadcrumbs.map((crumb, idx) => (
                       <React.Fragment key={crumb}>
@@ -954,7 +954,7 @@ export function UnifiedProductManager({
                   <select
                     value={selectedL1}
                     onChange={e => handleSelectL1(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs focus:border-[#3F4832] outline-none bg-white font-medium"
+                    className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs focus:border-brand outline-none bg-white font-medium"
                   >
                     <option value="">-- اختر القسم الرئيسي --</option>
                     {level1Categories.map(c => (
@@ -972,7 +972,7 @@ export function UnifiedProductManager({
                     disabled={!selectedL1 || level2Categories.length === 0}
                     value={selectedL2}
                     onChange={e => handleSelectL2(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs focus:border-[#3F4832] outline-none bg-white disabled:bg-zinc-100 disabled:text-zinc-400 font-medium"
+                    className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs focus:border-brand outline-none bg-white disabled:bg-zinc-100 disabled:text-zinc-400 font-medium"
                   >
                     <option value="">
                       {!selectedL1 ? '-- اختر القسم الرئيسي أولاً --' : level2Categories.length === 0 ? '-- لا توجد أقسام فرعية --' : '-- اختر القسم الفرعي --'}
@@ -992,7 +992,7 @@ export function UnifiedProductManager({
                     disabled={!selectedL2 || level3Categories.length === 0}
                     value={selectedL3}
                     onChange={e => handleSelectL3(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs focus:border-[#3F4832] outline-none bg-white disabled:bg-zinc-100 disabled:text-zinc-400 font-medium"
+                    className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs focus:border-brand outline-none bg-white disabled:bg-zinc-100 disabled:text-zinc-400 font-medium"
                   >
                     <option value="">
                       {!selectedL2 ? '-- اختر القسم الفرعي أولاً --' : level3Categories.length === 0 ? '-- مباشر تحت الفرعي --' : '-- اختر الصنف المتخصص --'}
@@ -1021,7 +1021,7 @@ export function UnifiedProductManager({
                   setBrandId(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none bg-white"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none bg-white"
               >
                 <option value="">-- علامة خاصة بـ بُقجة (Private Label) أو بدون --</option>
                 {brands.map(b => (
@@ -1042,7 +1042,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="وصف مختصر يظهر في بطاقات المتجر ونتائج البحث وموجز المنتج..."
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none"
               />
             </div>
 
@@ -1056,7 +1056,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="اكتب تفاصيل المنتج، مميزاته، الإلهام خلف تصميمه، والمزايا التنافسية..."
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-[#3F4832] focus:ring-1 focus:ring-[#3F4832] outline-none"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none"
               />
             </div>
           </div>
@@ -1079,7 +1079,7 @@ export function UnifiedProductManager({
             <Link
               href="/admin/product-templates"
               target="_blank"
-              className="text-xs text-[#3F4832] hover:underline font-semibold"
+              className="text-xs text-brand hover:underline font-semibold"
             >
               إعدادات القوالب المتقدمة ↗
             </Link>
@@ -1091,7 +1091,7 @@ export function UnifiedProductManager({
               <button
                 type="button"
                 onClick={() => setShowTemplateSelector(true)}
-                className="mt-3 px-4 py-2 bg-[#3F4832] text-white text-xs font-bold rounded-xl"
+                className="mt-3 px-4 py-2 bg-brand text-white text-xs font-bold rounded-xl"
               >
                 اختر نوع المنتج الآن
               </button>
@@ -1130,7 +1130,7 @@ export function UnifiedProductManager({
                           setTemplateValues(curr => ({ ...curr, [field.attributeDefinitionId]: e.target.value }));
                           setIsDirty(true);
                         }}
-                        className="w-full rounded-xl border border-zinc-200 p-2.5 text-sm bg-white focus:border-[#3F4832] outline-none"
+                        className="w-full rounded-xl border border-zinc-200 p-2.5 text-sm bg-white focus:border-brand outline-none"
                       >
                         <option value="">-- اختر {def.nameAr} --</option>
                         {options.map(opt => (
@@ -1149,7 +1149,7 @@ export function UnifiedProductManager({
                               key={opt}
                               className={`text-xs px-3 py-1.5 rounded-lg cursor-pointer border transition-colors ${
                                 checked
-                                  ? 'bg-[#3F4832] text-white border-[#3F4832]'
+                                  ? 'bg-brand text-white border-brand'
                                   : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-300'
                               }`}
                             >
@@ -1185,7 +1185,7 @@ export function UnifiedProductManager({
                           setIsDirty(true);
                         }}
                         placeholder={`أدخل ${def.nameAr}...`}
-                        className="w-full rounded-xl border border-zinc-200 p-2.5 text-sm focus:border-[#3F4832] outline-none"
+                        className="w-full rounded-xl border border-zinc-200 p-2.5 text-sm focus:border-brand outline-none"
                       />
                     ) : def.inputType === 'BOOLEAN' ? (
                       <label className="flex items-center gap-2 p-2 bg-zinc-50 rounded-xl border border-zinc-200 cursor-pointer">
@@ -1199,7 +1199,7 @@ export function UnifiedProductManager({
                             }));
                             setIsDirty(true);
                           }}
-                          className="w-4 h-4 text-[#3F4832] rounded focus:ring-0"
+                          className="w-4 h-4 text-brand rounded focus:ring-0"
                         />
                         <span className="text-xs font-semibold text-zinc-700">تفعيل هذه الخاصية</span>
                       </label>
@@ -1222,7 +1222,7 @@ export function UnifiedProductManager({
                             setIsDirty(true);
                           }}
                           placeholder="#000000 أو اسم اللون"
-                          className="flex-1 rounded-xl border border-zinc-200 p-2 text-sm focus:border-[#3F4832] outline-none"
+                          className="flex-1 rounded-xl border border-zinc-200 p-2 text-sm focus:border-brand outline-none"
                         />
                       </div>
                     ) : (
@@ -1234,7 +1234,7 @@ export function UnifiedProductManager({
                           setIsDirty(true);
                         }}
                         placeholder={`أدخل ${def.nameAr}...`}
-                        className="w-full rounded-xl border border-zinc-200 p-2.5 text-sm focus:border-[#3F4832] outline-none"
+                        className="w-full rounded-xl border border-zinc-200 p-2.5 text-sm focus:border-brand outline-none"
                       />
                     )}
                   </div>
@@ -1276,7 +1276,7 @@ export function UnifiedProductManager({
               <button
                 type="button"
                 onClick={() => addVariant('size')}
-                className="text-xs font-bold text-white bg-[#3F4832] hover:bg-[#2d3623] px-3.5 py-2 rounded-xl transition-colors shadow-sm flex items-center gap-1.5"
+                className="text-xs font-bold text-white bg-brand hover:bg-brand-hover px-3.5 py-2 rounded-xl transition-colors shadow-sm flex items-center gap-1.5"
                 title="إضافة مقاس أو حجم جديد"
               >
                 <span>📏 + إضافة مقاس</span>
@@ -1308,7 +1308,7 @@ export function UnifiedProductManager({
                   placeholder="عود, مسك, لافندر, ياسمين, كاكاو..."
                   value={matrixScents}
                   onChange={e => setMatrixScents(e.target.value)}
-                  className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-[#3F4832]"
+                  className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-brand"
                 />
               </div>
               <div>
@@ -1318,7 +1318,7 @@ export function UnifiedProductManager({
                   placeholder="400 مل, 100ml أو S, M, L..."
                   value={matrixSizes}
                   onChange={e => setMatrixSizes(e.target.value)}
-                  className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-[#3F4832]"
+                  className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-brand"
                 />
               </div>
               <div>
@@ -1328,7 +1328,7 @@ export function UnifiedProductManager({
                   placeholder="أحمر, بيج, وردي..."
                   value={matrixColors}
                   onChange={e => setMatrixColors(e.target.value)}
-                  className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-[#3F4832]"
+                  className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-brand"
                 />
               </div>
               <div>
@@ -1340,7 +1340,7 @@ export function UnifiedProductManager({
                     placeholder="4.000"
                     value={bulkPriceJOD}
                     onChange={e => setBulkPriceJOD(e.target.value)}
-                    className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-[#3F4832] font-mono"
+                    className="w-full bg-white rounded-xl border border-zinc-200 p-2 text-xs outline-none focus:border-brand font-mono"
                     dir="ltr"
                   />
                   <button
@@ -1356,7 +1356,7 @@ export function UnifiedProductManager({
                 <button
                   type="button"
                   onClick={generateMatrix}
-                  className="w-full bg-[#3F4832] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#2d3623] transition-colors shadow-sm"
+                  className="w-full bg-brand text-white text-xs font-bold py-2.5 rounded-xl hover:bg-brand-hover transition-colors shadow-sm"
                 >
                   ⚡ توليد الخيارات في المنتج
                 </button>
@@ -1393,7 +1393,7 @@ export function UnifiedProductManager({
                           value={v.name || ''}
                           onChange={e => updateVariant(index, { name: e.target.value })}
                           placeholder="اسم الرائحة أو الخيار (مثال: ياسمين، فانيليا، عود...)"
-                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-[#3F4832] outline-none font-medium text-zinc-800"
+                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-brand outline-none font-medium text-zinc-800"
                         />
                       </td>
                       <td className="p-3">
@@ -1403,7 +1403,7 @@ export function UnifiedProductManager({
                           value={v.size}
                           onChange={e => updateVariant(index, { size: e.target.value })}
                           placeholder="مثال: 400 مل، 100ml، Large..."
-                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-[#3F4832] outline-none"
+                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-brand outline-none"
                         />
                       </td>
                       <td className="p-3">
@@ -1416,7 +1416,7 @@ export function UnifiedProductManager({
                             const val = parseFloat(e.target.value);
                             updateVariant(index, { price: isNaN(val) ? 0 : Math.round(val * 1000) });
                           }}
-                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-[#3F4832] outline-none font-mono font-bold text-zinc-900"
+                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-brand outline-none font-mono font-bold text-zinc-900"
                           dir="ltr"
                         />
                       </td>
@@ -1432,7 +1432,7 @@ export function UnifiedProductManager({
                             });
                           }}
                           placeholder="اختياري"
-                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-[#3F4832] outline-none font-mono"
+                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-brand outline-none font-mono"
                           dir="ltr"
                         />
                       </td>
@@ -1457,7 +1457,7 @@ export function UnifiedProductManager({
                           value={v.supplierUnitCost || ''}
                           onChange={e => updateVariant(index, { supplierUnitCost: e.target.value })}
                           placeholder="0.000"
-                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-[#3F4832] outline-none font-mono"
+                          className="w-full rounded-lg border border-zinc-200 p-2 text-xs focus:border-brand outline-none font-mono"
                           dir="ltr"
                         />
                       </td>
@@ -1507,8 +1507,8 @@ export function UnifiedProductManager({
 
           {financialPreview ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#3F4832]/5 border border-[#3F4832]/20 rounded-2xl p-4">
-                <span className="text-[11px] font-bold text-[#3F4832] block mb-1">سعر البيع للعميل</span>
+              <div className="bg-brand/5 border border-brand/20 rounded-2xl p-4">
+                <span className="text-[11px] font-bold text-brand block mb-1">سعر البيع للعميل</span>
                 <span className="text-2xl font-bold font-mono text-zinc-900">
                   {(financialPreview.priceFils / 1000).toFixed(3)} <span className="text-xs text-zinc-500">د.أ</span>
                 </span>
@@ -1568,7 +1568,7 @@ export function UnifiedProductManager({
                   <select
                     value={v.supplierId || ''}
                     onChange={e => updateVariant(i, { supplierId: e.target.value })}
-                    className="rounded-xl border border-zinc-200 p-2 text-xs bg-white outline-none focus:border-[#3F4832]"
+                    className="rounded-xl border border-zinc-200 p-2 text-xs bg-white outline-none focus:border-brand"
                   >
                     <option value="">-- اختر المورد --</option>
                     {suppliers.map(s => (
@@ -1615,7 +1615,7 @@ export function UnifiedProductManager({
                   setInventoryMode(e.target.value);
                   setIsDirty(true);
                 }}
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm bg-white outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm bg-white outline-none focus:border-brand"
               >
                 <option value="FINISHED_PRODUCT">منتج نهائي معبأ وجاهز للشحن (قطعة / علبة)</option>
                 <option value="LIQUID_BULK">سائل خام / زيوت عطرية بالمليلتر (تركيب وتعبئة فورية)</option>
@@ -1633,7 +1633,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="مثال: 6291100000000"
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832] font-mono"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand font-mono"
                 dir="ltr"
               />
             </div>
@@ -1653,7 +1653,7 @@ export function UnifiedProductManager({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="text-xs font-bold text-[#3F4832] bg-[#3F4832]/10 hover:bg-[#3F4832]/20 px-4 py-2 rounded-xl transition-colors"
+              className="text-xs font-bold text-brand bg-brand/10 hover:bg-brand/20 px-4 py-2 rounded-xl transition-colors"
             >
               + رفع صور جديدة
             </button>
@@ -1670,7 +1670,7 @@ export function UnifiedProductManager({
           {images.length === 0 ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-zinc-200 hover:border-[#3F4832] rounded-3xl p-12 text-center cursor-pointer transition-colors bg-zinc-50/50"
+              className="border-2 border-dashed border-zinc-200 hover:border-brand rounded-3xl p-12 text-center cursor-pointer transition-colors bg-zinc-50/50"
             >
               <span className="text-4xl block mb-3">🖼️</span>
               <p className="text-sm font-bold text-zinc-700">اضغط لرفع صور المنتج أو اسحبها إلى هنا</p>
@@ -1682,14 +1682,14 @@ export function UnifiedProductManager({
                 <div
                   key={img.id || img.url || idx}
                   className={`group relative rounded-2xl overflow-hidden border-2 aspect-square bg-zinc-100 shadow-sm transition-all ${
-                    img.isMain ? 'border-[#3F4832] ring-2 ring-[#3F4832]/30' : 'border-zinc-200'
+                    img.isMain ? 'border-brand ring-2 ring-brand/30' : 'border-zinc-200'
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={normalizeMediaUrl(img.url)} alt="Product media" className="w-full h-full object-cover" />
 
                   {img.isMain && (
-                    <span className="absolute top-2 right-2 bg-[#3F4832] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                    <span className="absolute top-2 right-2 bg-brand text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
                       رئيسية ⭐
                     </span>
                   )}
@@ -1752,7 +1752,7 @@ export function UnifiedProductManager({
               <input
                 type="number"
                 placeholder="مثال: 350"
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand"
               />
             </div>
             <div className="space-y-1.5">
@@ -1760,13 +1760,13 @@ export function UnifiedProductManager({
               <input
                 type="text"
                 placeholder="15 × 10 × 5"
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand"
                 dir="ltr"
               />
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-zinc-700">شروط الشحن والحفظ</label>
-              <select className="w-full rounded-xl border border-zinc-200 p-3 text-sm bg-white outline-none focus:border-[#3F4832]">
+              <select className="w-full rounded-xl border border-zinc-200 p-3 text-sm bg-white outline-none focus:border-brand">
                 <option value="NORMAL">شحن عادي قياسي</option>
                 <option value="FRAGILE">قابل للكسر (زجاج / عطور فاخرة)</option>
                 <option value="TEMPERATURE_CONTROLLED">يحتاج تبريد / عناية بالحرارة</option>
@@ -1787,7 +1787,7 @@ export function UnifiedProductManager({
 
           {/* Badges Toggle */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-            <label className={`p-3 rounded-2xl border cursor-pointer flex items-center justify-between transition-colors ${isFeatured ? 'bg-[#3F4832]/5 border-[#3F4832]' : 'bg-zinc-50 border-zinc-200'}`}>
+            <label className={`p-3 rounded-2xl border cursor-pointer flex items-center justify-between transition-colors ${isFeatured ? 'bg-brand/5 border-brand' : 'bg-zinc-50 border-zinc-200'}`}>
               <span className="text-xs font-bold text-zinc-800">منتج مميز ⭐</span>
               <input
                 type="checkbox"
@@ -1796,7 +1796,7 @@ export function UnifiedProductManager({
                   setIsFeatured(e.target.checked);
                   setIsDirty(true);
                 }}
-                className="w-4 h-4 text-[#3F4832] rounded focus:ring-0"
+                className="w-4 h-4 text-brand rounded focus:ring-0"
               />
             </label>
 
@@ -1809,7 +1809,7 @@ export function UnifiedProductManager({
                   setIsBestSeller(e.target.checked);
                   setIsDirty(true);
                 }}
-                className="w-4 h-4 text-[#3F4832] rounded focus:ring-0"
+                className="w-4 h-4 text-brand rounded focus:ring-0"
               />
             </label>
 
@@ -1822,7 +1822,7 @@ export function UnifiedProductManager({
                   setIsNew(e.target.checked);
                   setIsDirty(true);
                 }}
-                className="w-4 h-4 text-[#3F4832] rounded focus:ring-0"
+                className="w-4 h-4 text-brand rounded focus:ring-0"
               />
             </label>
 
@@ -1835,7 +1835,7 @@ export function UnifiedProductManager({
                   setIsTrending(e.target.checked);
                   setIsDirty(true);
                 }}
-                className="w-4 h-4 text-[#3F4832] rounded focus:ring-0"
+                className="w-4 h-4 text-brand rounded focus:ring-0"
               />
             </label>
           </div>
@@ -1851,7 +1851,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="عطور, بخور, هدايا, مسك, عود (مفصولة بفواصل)"
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand"
               />
             </div>
 
@@ -1918,7 +1918,7 @@ export function UnifiedProductManager({
             </ul>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#3F4832]/5 border border-[#3F4832]/20">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-brand/5 border border-brand/20">
             <div>
               <span className="text-xs font-bold text-zinc-900 block">حالة المنتج الحالية في النظام</span>
               <span className="text-[11px] text-zinc-500">
@@ -1938,7 +1938,7 @@ export function UnifiedProductManager({
                 type="button"
                 disabled={pending}
                 onClick={() => handleSubmit(true)}
-                className="px-6 py-2.5 rounded-xl bg-[#3F4832] hover:bg-[#2d3623] text-xs font-bold text-white transition-colors shadow-sm disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-xs font-bold text-white transition-colors shadow-sm disabled:opacity-50"
               >
                 🚀 {productId ? 'حفظ ونشر التعديلات' : 'نشر المنتج الآن'}
               </button>
@@ -1967,7 +1967,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="قائمة المكونات الفعالة والزيوت الطبيعية..."
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand"
               />
             </div>
 
@@ -1981,7 +1981,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="إرشادات وضع العطر، أو غسل الثوب والعباية، أو روتين السيروم..."
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand"
               />
             </div>
 
@@ -1995,7 +1995,7 @@ export function UnifiedProductManager({
                   setIsDirty(true);
                 }}
                 placeholder="للاستخدام الخارجي فقط، يُحفظ بعيداً عن متناول الأطفال، تجنب ملامسة العين..."
-                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-[#3F4832]"
+                className="w-full rounded-xl border border-zinc-200 p-3 text-sm outline-none focus:border-brand"
               />
             </div>
           </div>
@@ -2008,12 +2008,12 @@ export function UnifiedProductManager({
         <div className="bg-white rounded-3xl p-5 border border-zinc-200/80 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-zinc-700">معدل اكتمال البيانات</span>
-            <span className="text-xs font-mono font-bold text-[#3F4832]">{completionStats.percent}%</span>
+            <span className="text-xs font-mono font-bold text-brand">{completionStats.percent}%</span>
           </div>
 
           <div className="w-full bg-zinc-100 rounded-full h-2 overflow-hidden mb-3">
             <div
-              className="bg-[#3F4832] h-full rounded-full transition-all duration-300"
+              className="bg-brand h-full rounded-full transition-all duration-300"
               style={{ width: `${completionStats.percent}%` }}
             />
           </div>
@@ -2037,7 +2037,7 @@ export function UnifiedProductManager({
               }}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all text-right ${
                 activeSection === sec.id
-                  ? 'bg-[#3F4832] text-white shadow-sm'
+                  ? 'bg-brand text-white shadow-sm'
                   : 'text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
               }`}
             >
@@ -2055,7 +2055,7 @@ export function UnifiedProductManager({
             type="button"
             disabled={pending}
             onClick={() => handleSubmit(true)}
-            className="w-full py-3 bg-[#3F4832] hover:bg-[#2d3623] text-white font-bold text-xs rounded-2xl shadow-sm transition-colors disabled:opacity-50"
+            className="w-full py-3 bg-brand hover:bg-brand-hover text-white font-bold text-xs rounded-2xl shadow-sm transition-colors disabled:opacity-50"
           >
             {pending ? 'جارِ الحفظ...' : productId ? 'حفظ ونشر التعديلات' : 'نشر المنتج للمتجر'}
           </button>

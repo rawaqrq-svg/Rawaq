@@ -575,7 +575,7 @@ export function ProductEditForm({
         <Link href="/admin/products" className="px-6 py-2 border rounded font-bold text-zinc-600 hover:bg-zinc-50 transition-colors text-sm">
           إلغاء
         </Link>
-        <button type="submit" disabled={pending} className="bg-[#3F4832] text-white px-8 py-2 rounded font-bold hover:bg-[#2d3623] transition-colors text-sm shadow-sm disabled:opacity-60 flex items-center gap-2">
+        <button type="submit" disabled={pending} className="bg-brand text-white px-8 py-2 rounded font-bold hover:bg-brand-hover transition-colors text-sm shadow-sm disabled:opacity-60 flex items-center gap-2">
           {pending && <Loader2 className="w-4 h-4 animate-spin" />}
           {pending ? 'جاري الحفظ...' : 'حفظ التعديلات'}
         </button>

@@ -476,7 +476,7 @@ export function AuditLogsClient({
           onClick={() => updateFilters({ view: 'all' })}
           className={`flex items-center justify-between rounded-2xl p-4 border text-right transition-all cursor-pointer ${
             activeView === 'all'
-              ? 'border-[#2d3623] bg-[#2d3623] text-white shadow-md'
+              ? 'border-brand-hover bg-brand-hover text-white shadow-md'
               : 'border-stone-200 bg-white text-stone-800 hover:border-stone-300 hover:bg-stone-50/80 shadow-xs'
           }`}
         >
@@ -568,14 +568,14 @@ export function AuditLogsClient({
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && applySearch()}
               placeholder="البحث في السجلات: رقم الطلب، اسم العميلة، اسم الموظف، اسم المحل، رقم الفاتورة..."
-              className="w-full rounded-2xl border border-stone-300 bg-stone-50/50 py-2.5 ps-10 pe-4 text-xs md:text-sm text-stone-900 placeholder-stone-400 focus:border-[#2d3623] focus:bg-white focus:outline-none"
+              className="w-full rounded-2xl border border-stone-300 bg-stone-50/50 py-2.5 ps-10 pe-4 text-xs md:text-sm text-stone-900 placeholder-stone-400 focus:border-brand-hover focus:bg-white focus:outline-none"
             />
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={applySearch}
-              className="flex-1 sm:flex-none rounded-2xl bg-[#2d3623] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#3F4832] transition-colors shadow-xs"
+              className="flex-1 sm:flex-none rounded-2xl bg-brand-hover px-5 py-2.5 text-xs font-bold text-white hover:bg-brand transition-colors shadow-xs"
             >
               بحث في السجلات
             </button>
@@ -677,7 +677,7 @@ export function AuditLogsClient({
                   setEmployeeId(e.target.value);
                   updateFilters({ employeeId: e.target.value });
                 }}
-                className="w-full rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-[#2d3623] focus:outline-none"
+                className="w-full rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-brand-hover focus:outline-none"
               >
                 <option value="">كافة الموظفين</option>
                 {employees.map((emp) => (
@@ -696,7 +696,7 @@ export function AuditLogsClient({
                   setSeverity(e.target.value);
                   updateFilters({ severity: e.target.value });
                 }}
-                className="w-full rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-[#2d3623] focus:outline-none"
+                className="w-full rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-brand-hover focus:outline-none"
               >
                 <option value="">كافة الدرجات</option>
                 <option value="CRITICAL">حرجة (إلغاءات، مبالغ، صلاحيات)</option>
@@ -713,7 +713,7 @@ export function AuditLogsClient({
                   setOutcome(e.target.value);
                   updateFilters({ outcome: e.target.value });
                 }}
-                className="w-full rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-[#2d3623] focus:outline-none"
+                className="w-full rounded-xl border border-stone-300 p-2 text-xs bg-white focus:border-brand-hover focus:outline-none"
               >
                 <option value="">كافة النتائج</option>
                 <option value="SUCCESS">ناجحة ومعتمدة</option>
@@ -746,7 +746,7 @@ export function AuditLogsClient({
             onClick={() => updateFilters({ category: '' })}
             className={`shrink-0 flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition-all border ${
               !activeCategory
-                ? 'bg-[#2d3623] text-white border-[#2d3623] shadow-xs'
+                ? 'bg-brand-hover text-white border-brand-hover shadow-xs'
                 : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
             }`}
           >
@@ -952,7 +952,7 @@ export function AuditLogsClient({
                     <button
                       type="button"
                       onClick={() => setActiveLog(log)}
-                      className="rounded-xl bg-[#2d3623] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#3F4832] transition-colors flex items-center gap-1 shadow-xs"
+                      className="rounded-xl bg-brand-hover px-3.5 py-1.5 text-xs font-bold text-white hover:bg-brand transition-colors flex items-center gap-1 shadow-xs"
                     >
                       <span>عرض التفاصيل الكاملة</span>
                       <ArrowLeft className="w-3.5 h-3.5" />
@@ -1189,7 +1189,7 @@ export function AuditLogsClient({
                     onClick={() => {
                       setTimelineOrderRef(activeLog.correlationId || activeLog.entityId);
                     }}
-                    className="rounded-2xl bg-stone-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-stone-800 transition-colors flex items-center gap-1.5 shadow-xs"
+                    className="rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-hover transition-colors flex items-center gap-1.5 shadow-xs"
                   >
                     <Clock className="w-4 h-4 text-amber-400" />
                     <span>عرض التسلسل الزمني الكامل للطلب 🕒</span>
@@ -1200,7 +1200,7 @@ export function AuditLogsClient({
                 {getLinkedResource(activeLog) && (
                   <Link
                     href={getLinkedResource(activeLog)!.href}
-                    className="rounded-2xl bg-[#2d3623] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#3F4832] transition-colors flex items-center gap-1.5 shadow-xs"
+                    className="rounded-2xl bg-brand-hover px-4 py-2.5 text-xs font-bold text-white hover:bg-brand transition-colors flex items-center gap-1.5 shadow-xs"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>فتح السجل الأصلي ({getLinkedResource(activeLog)?.label}) ↗</span>

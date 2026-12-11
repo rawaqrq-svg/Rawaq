@@ -19,16 +19,16 @@ export default function AdminLoginPage() {
   }, [state]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--color-ivory-100)] px-4 font-sans" dir="rtl">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg border border-zinc-100">
+    <div className="min-h-screen flex items-center justify-center bg-linen px-4 font-sans" dir="rtl">
+      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-3xl shadow-sm border border-line">
         <div className="flex flex-col items-center">
           <div className="flex items-center justify-center w-28 h-28 mb-4">
             <img src="/brand/buqja-mark-burgundy.svg" alt="بُقجة" className="object-contain w-full h-full drop-shadow-md" />
           </div>
-          <h2 className="text-center text-3xl font-heading font-extrabold text-[#3F4832]">
+          <h2 className="text-center text-3xl font-heading font-extrabold text-brand">
             بُقجة
           </h2>
-          <p className="mt-2 text-center text-sm text-[#B7935F] font-bold">
+          <p className="mt-2 text-center text-sm text-amber-700 font-bold">
             لوحة الإدارة والتحكم
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 required
                 dir="ltr"
-                className="appearance-none relative block w-full px-3 py-2 border border-zinc-300 text-zinc-900 rounded-md focus:outline-none focus:ring-[#B7935F] focus:border-[#B7935F] sm:text-sm"
+                className="appearance-none relative block w-full px-3 py-2 border border-zinc-300 text-zinc-900 rounded-md focus:outline-none focus:ring-accent focus:border-accent sm:text-sm"
               />
             </div>
             <div>
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
                   autoComplete="current-password"
                   required
                   dir="ltr"
-                  className="appearance-none relative block w-full pl-10 pr-3 py-2 border border-zinc-300 text-zinc-900 rounded-md focus:outline-none focus:ring-[#B7935F] focus:border-[#B7935F] sm:text-sm"
+                  className="appearance-none relative block w-full pl-10 pr-3 py-2 border border-zinc-300 text-zinc-900 rounded-md focus:outline-none focus:ring-accent focus:border-accent sm:text-sm"
                 />
                 <button
                   type="button"
@@ -89,7 +89,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isPending}
-              className="group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-bold rounded-md text-white bg-[#3F4832] hover:bg-[#2d3623] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#3F4832] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-bold rounded-md text-white bg-brand hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isPending ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
             </button>

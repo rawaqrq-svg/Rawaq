@@ -87,7 +87,7 @@ export default function DeliveryTariffManager({ initialVersions, now }: { initia
         </div>
         <label className="block text-xs font-bold text-stone-700">ملاحظة للإصدار (اختياري)<input maxLength={300} value={note} onChange={event => setNote(event.target.value)} className="mt-1 w-full rounded-lg border border-stone-300 p-2.5 text-sm font-normal" /></label>
         {message && <p role="status" className="rounded-lg bg-stone-50 p-3 text-xs font-bold text-stone-700">{message}</p>}
-        <button disabled={pending} className="rounded-xl bg-[#3F4832] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{pending ? 'جارٍ اعتماد التعرفة...' : 'اعتماد إصدار التعرفة'}</button>
+        <button disabled={pending} className="rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{pending ? 'جارٍ اعتماد التعرفة...' : 'اعتماد إصدار التعرفة'}</button>
       </form>
 
       <aside className="space-y-4 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-6">
